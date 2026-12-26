@@ -15,7 +15,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WouldfailError } from "../core/errors.ts";
 
-export const DEMO_LAST_LINE = "Run it on your own repo: npx wouldfail (or wouldfail doctor first)";
+export const DEMO_LAST_LINE =
+  "Run it on your own repo: https://github.com/thatditsyboy/wouldfail#try-it";
 
 export interface DemoDeps {
   /** Where `examples/retry` is: inside the installed package. */

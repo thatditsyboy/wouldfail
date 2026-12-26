@@ -31,7 +31,7 @@ const ALLOWED_KEYS = new Set(["decision", "reason", "systemMessage"]);
 
 export const NOTICES = Object.freeze({
   notInstalled:
-    "wouldfail: not installed in this project, so the stop was allowed. Add it as an exact-version devDependency (npm i -D -E wouldfail); /wouldfail:check explains the setup.",
+    "wouldfail: not installed in this project, so the stop was allowed. It is not on npm yet: https://github.com/thatditsyboy/wouldfail#try-it says how to run it; /wouldfail:check explains the setup.",
   noProject: "wouldfail: the project directory is unknown, so the stop was allowed.",
   unsupported: "wouldfail: this platform is not supported by the hook, so the stop was allowed.",
   startFailed: "wouldfail: the hook could not start, so the stop was allowed.",

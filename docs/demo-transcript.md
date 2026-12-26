@@ -41,5 +41,5 @@ Next: add assertions that pin the exact behaviour of the lines above.
 
 FAIL 2/14 (14%) · fails below 60%
 
-Run it on your own repo: npx wouldfail (or wouldfail doctor first)
+Run it on your own repo: https://github.com/thatditsyboy/wouldfail#try-it
 ```

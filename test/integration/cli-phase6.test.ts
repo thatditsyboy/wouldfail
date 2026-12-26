@@ -95,7 +95,7 @@ describe("wf demo (TC-DEM-001, TC-DEM-003, TC-DEM-008 shape)", () => {
     // FR-90: at least one tamper finding (the example's test with no assertion is T04).
     expect(out.stdout).toMatch(/^ {2}warn {3}T04 {2}src\/retry\.test\.ts:\d+ /m);
     expect(out.stdout.trimEnd().split("\n").at(-1)).toBe(
-      "Run it on your own repo: npx wouldfail (or wouldfail doctor first)",
+      "Run it on your own repo: https://github.com/thatditsyboy/wouldfail#try-it",
     );
     expect(out.stderr).not.toContain("ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING");
     expect(out.stdout).toContain(`demo working directory: ${tmp}/wouldfail-demo-`);

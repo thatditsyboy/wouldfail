@@ -77,7 +77,7 @@ describe("launcher: binary missing or unusable (TC-HK-035, W-17)", () => {
     const run = launch(project());
     expect(run.status).toBe(0);
     expect(JSON.parse(run.stdout)).toEqual({ systemMessage: NOTICES.notInstalled });
-    expect(NOTICES.notInstalled).toContain("devDependency");
+    expect(NOTICES.notInstalled).toContain("not on npm yet");
     expect(NOTICES.notInstalled).toContain("/wouldfail:check");
   });
 

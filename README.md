@@ -210,7 +210,7 @@ Updated 2026-12-26. This table changes as the work does.
 - **Flaky or red suites can't be measured.** That's by design: a result on top of flaky tests would be noise.
 - **Fork PRs get no comment** in v0.1, only the summary and annotations. `merge_group` isn't supported yet.
 
-The full list, including what a test running as you can still reach, is in [SECURITY.md](SECURITY.md#known-limits).
+More limits, including what a test running as you can still reach, are in [SECURITY.md](SECURITY.md#known-limits).
 
 ## How it compares
 

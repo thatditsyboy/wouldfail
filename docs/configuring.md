@@ -1,5 +1,8 @@
 # Configuring wouldfail
 
+> [!NOTE]
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+
 wouldfail needs no config. This page is a walkthrough of the settings people change most, and of
 where a setting is read from, which matters more than its value. Every key, type and default is in
 the generated [config reference](config.md); every flag is in the [CLI reference](cli.md).

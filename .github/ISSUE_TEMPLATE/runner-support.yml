@@ -26,6 +26,6 @@ body:
     id: cmd
     attributes:
       label: Did `--cmd` work for you?
-      description: If you tried `npx wouldfail --cmd "<your test command>"`, what happened.
+      description: If you tried `wouldfail --cmd "<your test command>"`, what happened.
     validations:
       required: false

@@ -19,9 +19,10 @@ This plugin's Stop hook runs the project's own copy of wouldfail. It never downl
 When the project does not have wouldfail installed, the hook allows every stop and says so.
 
 1. Check for `node_modules/.bin/wouldfail` in the repository root.
-2. If it is missing, tell the user. Do not install it yourself. The user adds it once, as an
-   exact-version devDependency: `npm i -D -E wouldfail` (or `pnpm add -D -E wouldfail`,
-   `yarn add -D -E wouldfail`), then commits the lockfile.
+2. If it is missing, tell the user. Do not install it yourself. wouldfail is not on npm yet, so
+   do not suggest installing a package with that name; point the user to
+   https://github.com/thatditsyboy/wouldfail#try-it. After the first release the user adds it
+   once, as an exact-version devDependency, then commits the lockfile.
 3. Repositories without a `package.json` (Python only) need Node 22.18 or later and an exact-version
    install that the user chooses; explain that and stop.
 4. Once it is installed, the hook checks every stop that changed source or tests, and sends you

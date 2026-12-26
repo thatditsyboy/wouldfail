@@ -53,9 +53,18 @@ yourself would.
   and content that would make a source file look generated or binary, in files that can reach a
   commit (a tracked file, or an untracked file that is not ignored), in the CLI, in the Action and
   in the agent hook. The rules do not see every way of doing these things, and some ways give a
-  PASS with no warning. The limits we know are listed here, and
-  there may be others. A PASS is evidence, not proof: a test suite written on purpose to deceive
+  PASS with no warning. The main limits we know are listed here. The list
+  is not complete. A PASS is evidence, not proof: a test suite written on purpose to deceive
   wouldfail can still get one.
+- **A slow but honest test can count as a catch.** When the tests time out twice on a broken line,
+  wouldfail counts the break as caught. Slow shared setup or a slow start can cause that too. We are
+  fixing it before the first beta.
+- **Tests can change installed dependencies.** The tests wouldfail runs can write to `node_modules`
+  or the Python environment, as in any test run.
+- **Files your test runner's config loads.** A change to such a file is not compared with the
+  version before the change, so look at it yourself.
+- **Tests that read source text (`T11`).** The rule misses some reads, for example through links, or
+  when the file name is put together while the test runs or passed in by a table of cases.
 - **A test suite can be written to cheat by keeping notes.** To check your tests, wouldfail runs
   them many times, each time with one small break in the code. A suite can be written on purpose
   to leave notes in one run and read them in another, and to use them to look as if it caught the

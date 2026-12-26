@@ -12,7 +12,7 @@ body:
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `npx wouldfail doctor --issue`
+      label: Output of `wouldfail doctor --issue`
       description: It holds versions and counts only, never paths, environment values or code. It works outside a repository and with a broken config too.
       render: text
     validations:

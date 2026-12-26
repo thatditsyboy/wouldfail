@@ -35,6 +35,6 @@ body:
     id: version
     attributes:
       label: wouldfail version
-      description: Output of `npx wouldfail --version`.
+      description: Output of `wouldfail --version`.
     validations:
       required: true

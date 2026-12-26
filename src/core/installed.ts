@@ -178,7 +178,7 @@ function binaryNotice(fs: FsPort, root: string): string {
       ? "the wouldfail Stop hook runs node_modules/.bin/wouldfail, which is missing, so agent stops are not checked; install the dependencies again"
       : `the wouldfail Stop hook runs node_modules/.bin/wouldfail, which is missing because this project installs with Plug'n'Play (${pnp.why}), so agent stops are not checked; ${pnp.fix}`;
   }
-  return "the wouldfail Stop hook runs node_modules/.bin/wouldfail, which is not this project's wouldfail package; reinstall it with `npm i -D -E wouldfail`";
+  return "the wouldfail Stop hook runs node_modules/.bin/wouldfail, which is not this project's wouldfail package; see https://github.com/thatditsyboy/wouldfail#try-it for how to install it";
 }
 
 /** The Stop handlers that are a real `wouldfail hook` entry, with their timeouts. */

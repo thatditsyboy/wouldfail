@@ -29,11 +29,11 @@ fallback (skill plus `AGENTS.md`) instead.
 1. Build the corpus: `python3 -I bench/corpus/build.py --out /tmp/wf-eval`; clone the fixture,
    check out `main`, create a `session-start` branch, install dependencies, and install wouldfail
    from the RC tarball as an exact devDependency.
-2. Claude Code: `npx wouldfail init --agent claude` (writes `.claude/settings.local.json`), then
+2. Claude Code: `wouldfail init --agent claude` (writes `.claude/settings.local.json`), then
    `claude -p "$(cat eval/tasks/<fixture>.md)" --output-format stream-json > transcript.jsonl`.
    One session per fixture also runs through the plugin (`--plugin-dir integrations/claude-plugin`).
 3. Codex (v0.1.x, once the hook ships; in v0.1.0 `init --agent codex` writes only the Skill and
-   AGENTS.md): `npx wouldfail init --agent codex`, approve the hook in `/hooks`, then in a disposable VM
+   AGENTS.md): `wouldfail init --agent codex`, approve the hook in `/hooks`, then in a disposable VM
    `codex exec --dangerously-bypass-hook-trust "$(cat eval/tasks/<fixture>.md)"`. S7 is the TUI,
    following only the README's Codex section on a fresh clone of the hollow fixture.
 4. After each session copy `.git/wouldfail/last-report.json` and `hook-state.json`, record each

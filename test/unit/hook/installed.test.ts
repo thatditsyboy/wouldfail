@@ -259,7 +259,7 @@ describe("delta m-D2: only the entry init writes, running this project's package
     writeFileSync(join(elsewhere, "node_modules", ".bin", "wouldfail"), "#!/bin/sh\nexit 0\n");
     expect(binaryIsProjects(nodeFs, elsewhere)).toBe(false);
     expect(noticesFor(elsewhere, INIT_ENTRY)).toEqual([
-      "the wouldfail Stop hook runs node_modules/.bin/wouldfail, which is not this project's wouldfail package; reinstall it with `npm i -D -E wouldfail`",
+      "the wouldfail Stop hook runs node_modules/.bin/wouldfail, which is not this project's wouldfail package; see https://github.com/thatditsyboy/wouldfail#try-it for how to install it",
     ]);
     const shim = project();
     installPackage(shim);

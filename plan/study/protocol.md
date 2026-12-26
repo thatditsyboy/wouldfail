@@ -7,7 +7,6 @@ Owner: research lead (Track S). Status: **draft v3, 2026-12-12, for owner review
 **Companion files:**
 - [preregistration.md](preregistration.md): the public text.
 - [rater-guide.md](rater-guide.md), [audit-sheet-template.csv](audit-sheet-template.csv) and [relabel-sheet-template.csv](relabel-sheet-template.csv): the hand audit.
-- [compute-budget.md](compute-budget.md): wall-clock on the owner's Mac.
 - [r9-timestamp.md](r9-timestamp.md): the bench-corpus timestamp (a separate Track B item).
 
 **Changes from 03 §5**, each with its reason:

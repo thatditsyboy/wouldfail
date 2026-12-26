@@ -1,6 +1,6 @@
 # retry example
 
-The bundled demo for `wouldfail demo` (`npx wouldfail --demo`, FR-90, R26). It is a small
+The bundled demo for `wouldfail demo` (also `wouldfail --demo`). It is a small
 retry-with-backoff module, `nextDelay(attempt, { baseMs, maxMs, maxAttempts })`, tested with
 `node:test` and run through Node's built-in type stripping, so it needs no install and no network.
 
