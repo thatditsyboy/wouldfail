@@ -182,7 +182,7 @@ function runInstall(plan: InitPlan, options: InitOptions, deps: InitDeps): strin
     return [];
   }
   const install = plan.install;
-  // Before the first release the name on npm is not ours, so init never installs or suggests it.
+  // Until the first release the npm package is only a placeholder, so init never installs it.
   if (deps.version === UNPUBLISHED_VERSION && (install === null || install.existing === null)) {
     if (options.dryRun || options.noInstall || install === null) {
       return [`wouldfail is not on npm yet, so nothing was installed. ${UNPUBLISHED_FIX}`];

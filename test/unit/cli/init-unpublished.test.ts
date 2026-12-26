@@ -1,4 +1,4 @@
-// Until the first release the name on npm is not ours: init must never install or suggest it.
+// Until the first release the npm package is a placeholder: init must never install or suggest it.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFixture, type Fixture } from "./init-fixture.ts";
 
