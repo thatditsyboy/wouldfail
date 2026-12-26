@@ -1,7 +1,7 @@
 # Getting started
 
 > [!NOTE]
-> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) since the `wouldfail` package on npm is only a placeholder.
 
 This page takes you from nothing to a first result on your own branch, then points at the next
 step: the pull request check, the agent hook, or a config file.

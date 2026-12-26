@@ -1,7 +1,7 @@
 # wouldfail for coding agents
 
 > [!NOTE]
-> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) since the `wouldfail` package on npm is only a placeholder.
 
 Coding agents write code and the tests that grade it. wouldfail tells the agent, in its own loop,
 which breaks in its change no test noticed, and asks it to fix the tests before it stops. This

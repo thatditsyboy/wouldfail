@@ -1,7 +1,7 @@
 # Troubleshooting
 
 > [!NOTE]
-> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) since the `wouldfail` package on npm is only a placeholder.
 
 Every problem wouldfail reports has a code, one line saying what happened and one `fix:` line.
 This page goes one step further for each code: what usually causes it and what to try. The short

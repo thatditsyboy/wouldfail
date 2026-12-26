@@ -16,7 +16,7 @@
 **Find the changed lines no test would catch, and the tests a PR weakened, before you merge.**
 
 > [!WARNING]
-> **Pre-release, and not on npm yet.** Don't run `npx wouldfail --demo`, `npx wouldfail` or `wouldfail init` until this note is gone: any package with that name on npm today isn't ours. [Run it from source](#try-it) instead.
+> **Pre-release.** The `wouldfail` package on npm is only our placeholder: `npx wouldfail --demo` and `npx wouldfail` just say it isn't released yet. [Run it from source](#try-it) for now.
 
 ![Terminal output of the bundled demo. Verdict FAIL: tests caught 2 of 14 small breaks. Two tampering warnings, then a list of broken lines that no test noticed.](docs/assets/demo.svg)
 
@@ -191,6 +191,7 @@ Updated 2026-12-26. This table changes as the work does.
 | Linux test run | 🔧 First full run found test failures; fixes in progress |
 | Slow runs miscounted as catches | 🔧 Being fixed, blocks the beta |
 | Time limits for `--cmd` | 🔧 Being fixed, blocks the beta |
+| npm name | ✅ Reserved, placeholder only |
 | First beta on npm | ⏳ After everything above |
 
 ## Known limits

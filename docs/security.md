@@ -1,7 +1,7 @@
 # Security and verifying a release
 
 > [!NOTE]
-> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) since the `wouldfail` package on npm is only a placeholder.
 
 How to check that the wouldfail you installed is the one built from this repository, and how its
 CI setup compares with similar tools. To report a vulnerability, or for the threat model and the
