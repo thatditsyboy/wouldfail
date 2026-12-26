@@ -40,8 +40,8 @@ Run `npx --no -- wouldfail --format agent` from the repository root. It can take
 minutes. Exit code 0 means pass, 1 means FAIL or WARN, 3 means it could not measure the change.
 
 - Treat FAIL, WARN and "could not measure" as unfinished work.
-- If the command is not found, tell the user. wouldfail is not on npm yet, so do not suggest a
-  package with that name; https://github.com/thatditsyboy/wouldfail#try-it says how to run it. Do
+- If the command is not found, tell the user. The npm package is only a placeholder until the
+  first release, so do not suggest installing it; https://github.com/thatditsyboy/wouldfail#try-it says how to run it. Do
   not install or download it yourself: `--no` is what stops npx from downloading it.
 - Do not pass a range, `--config`, `--policy-from` or threshold flags to change the result.
 
