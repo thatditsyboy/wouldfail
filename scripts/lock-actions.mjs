@@ -1,11 +1,13 @@
-// REL-10 workflow lockfile. `gh actions-lock` (github/gh-actions-lock) expects tag refs in
-// `uses:`, while REL-10 and zizmor require full-SHA pins. This script bridges the two: it copies
-// .github/workflows into a temp root with each `owner/repo@<sha> # vX.Y.Z` written as
-// `owner/repo@vX.Y.Z`, runs `gh actions-lock` there, and copies the lockfile back.
+// REL-10 workflow lockfile, written by GitHub's own tool `gh actions-lock` (github/gh-actions-lock).
+// GitHub looks a full-SHA pin up by the SHA as written, so the lockfile must be keyed by
+// `owner/repo@<sha>`; an entry keyed by the tag does not cover it and the run ends in
+// startup_failure before any job. This script copies .github/workflows unchanged into a temp root,
+// runs `gh actions-lock --no-narrow` there, refuses if the tool changed any workflow, and copies
+// only the lockfile back.
 //   node scripts/lock-actions.mjs            regenerate .github/workflows/actions.lock
-//   node scripts/lock-actions.mjs --verify   online check: every tag still resolves to the locked
-//                                            commit (catches moved tags and impostor commits)
-// `npm run check:actions` then checks offline that every SHA pin matches its lockfile entry.
+//   node scripts/lock-actions.mjs --verify   online frozen check: the lockfile covers every pin and
+//                                            the runner would accept each one
+// `npm run check:actions` then checks offline that every SHA pin has its SHA-keyed entry.
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
@@ -15,23 +17,11 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
-  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LOCKFILE } from "./check-actions.mjs";
 import { finish, isMain, ROOT } from "./lib/common.mjs";
-
-/**
- * Rewrites SHA pins with a version comment to the tag the comment names.
- * @param {string} content
- */
-export function toTagRefs(content) {
-  return content.replace(
-    /^(\s*(?:-\s+)?uses:\s*)([^@\s#]+)@[0-9a-f]{40}\s+#\s*(v\d+(?:\.\d+){0,2})\b.*$/gm,
-    "$1$2@$3",
-  );
-}
 
 function main() {
   const verify = process.argv.includes("--verify");
@@ -40,11 +30,9 @@ function main() {
   try {
     const tempWorkflows = join(temp, ".github", "workflows");
     mkdirSync(tempWorkflows, { recursive: true });
-    for (const name of readdirSync(workflowsDir).filter((n) => /\.ya?ml$/.test(n))) {
-      writeFileSync(
-        join(tempWorkflows, name),
-        toTagRefs(readFileSync(join(workflowsDir, name), "utf8")),
-      );
+    const names = readdirSync(workflowsDir).filter((n) => /\.ya?ml$/.test(n));
+    for (const name of names) {
+      copyFileSync(join(workflowsDir, name), join(tempWorkflows, name));
     }
     const lock = join(ROOT, LOCKFILE);
     if (existsSync(lock)) {
@@ -52,12 +40,22 @@ function main() {
     }
     const args = verify
       ? ["actions-lock", "--verify", "--no-interactive"]
-      : ["actions-lock", "--no-interactive"];
+      : ["actions-lock", "--no-interactive", "--no-narrow"];
     execFileSync("gh", args, {
       cwd: temp,
       env: { ...process.env, GH_ACTIONS_LOCK_REPO_ROOT: temp },
       stdio: "inherit",
     });
+    const changed = names.filter(
+      (name) =>
+        readFileSync(join(tempWorkflows, name), "utf8") !==
+        readFileSync(join(workflowsDir, name), "utf8"),
+    );
+    if (changed.length > 0) {
+      return finish("lock-actions", [
+        `gh actions-lock rewrote ${changed.join(", ")}; pin those by hand, then run again`,
+      ]);
+    }
     if (!verify) {
       copyFileSync(join(temp, LOCKFILE), lock);
     }

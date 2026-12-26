@@ -5,10 +5,12 @@
 // - top-level `permissions` is exactly `{}`;
 // - every job declares its own `permissions`;
 // - no job grants `write-all` / `read-all`, or any write scope missing from WRITE_ALLOWLIST;
-// - every pinned `uses: owner/repo@<sha> # vX.Y.Z` in .github/workflows has a matching entry in
-//   the workflow lockfile .github/workflows/actions.lock (REL-10), with the same tag and commit,
-//   and the lockfile lists nothing the workflows no longer use. `scripts/lock-actions.mjs`
-//   regenerates the lockfile and verifies it online with `gh actions-lock`.
+// - every pinned `uses: owner/repo@<sha> # vX.Y.Z` in .github/workflows has an entry in the
+//   workflow lockfile .github/workflows/actions.lock (REL-10) keyed by that SHA exactly as written
+//   (`owner/repo@<sha>`), locked at that commit with the tag the comment names, and the lockfile
+//   lists nothing the workflows no longer use. GitHub looks a SHA pin up by the SHA, so an entry
+//   keyed by the tag does not cover it and the run fails to start (startup_failure).
+//   `scripts/lock-actions.mjs` regenerates the lockfile and verifies it online with `gh actions-lock`.
 //
 // The parser is line based and only understands the style our own workflows use. Known limits:
 // no YAML anchors, aliases or merge keys; no multi-document files; flow mappings (`{ a: b }`) must
@@ -297,12 +299,17 @@ export function checkWorkflow(file, content, allowlist = WRITE_ALLOWLIST, option
 export const LOCKFILE = ".github/workflows/actions.lock";
 
 /**
- * Locked dependencies from `actions.lock`: "owner/repo@vX.Y.Z" → commit SHA, per workflow.
+ * @typedef {{ commit: string, ref: string }} LockedDep
+ */
+
+/**
+ * Locked dependencies from `actions.lock`: entry key → commit SHA and ref, plus the keys listed
+ * per workflow.
  * @param {string} text
- * @returns {{ deps: Map<string, string>, workflows: Map<string, string[]> }}
+ * @returns {{ deps: Map<string, LockedDep>, workflows: Map<string, string[]> }}
  */
 export function parseLockfile(text) {
-  /** @type {Map<string, string>} */
+  /** @type {Map<string, LockedDep>} */
   const deps = new Map();
   /** @type {Map<string, string[]>} */
   const workflows = new Map();
@@ -319,6 +326,8 @@ export function parseLockfile(text) {
       current = key[1] ?? "";
       if (section === "workflows") {
         workflows.set(current, []);
+      } else if (section === "dependencies") {
+        deps.set(current, { commit: "", ref: "" });
       }
       continue;
     }
@@ -326,16 +335,24 @@ export function parseLockfile(text) {
     if (item !== null && section === "workflows") {
       workflows.get(current)?.push(item[1] ?? "");
     }
+    const dep = section === "dependencies" ? deps.get(current) : undefined;
     const commit = /^ {8}commit: 'sha1-([0-9a-f]{40})'$/.exec(raw);
-    if (commit !== null && section === "dependencies") {
-      deps.set(current, commit[1] ?? "");
+    if (commit !== null && dep !== undefined) {
+      dep.commit = commit[1] ?? "";
+    }
+    const ref = /^ {8}ref: '([^']+)'$/.exec(raw);
+    if (ref !== null && dep !== undefined) {
+      dep.ref = ref[1] ?? "";
     }
   }
   return { deps, workflows };
 }
 
 /**
- * Pinned remote `uses:` in one workflow as "owner/repo@vX.Y.Z" → SHA.
+ * Pinned remote `uses:` in one workflow as lockfile key "owner/repo@<sha>" → the version its
+ * comment names. The key keeps the SHA exactly as written, because that is how GitHub looks the
+ * action up; a sub-path action (`owner/repo/path@<sha>`) is keyed under `owner/repo`, as
+ * `gh actions-lock` writes it.
  * @param {string} content
  * @returns {Map<string, string>}
  */
@@ -352,8 +369,7 @@ export function pinnedUses(content) {
     const version = /^(v\d+(?:\.\d+){0,2})\b/.exec(comment)?.[1];
     if (SHA_PIN.test(ref) && version !== undefined) {
       const [name = "", sha = ""] = ref.split("@");
-      // `gh actions-lock` locks `owner/repo/sub/path` actions under `owner/repo`.
-      out.set(`${name.split("/").slice(0, 2).join("/")}@${version}`, sha);
+      out.set(`${name.split("/").slice(0, 2).join("/")}@${sha}`, version);
     }
   }
   return out;
@@ -377,10 +393,18 @@ export function checkLockfile(workflows, lockText) {
   for (const [file, content] of Object.entries(workflows)) {
     const used = pinnedUses(content);
     const listed = new Set(lock.workflows.get(file) ?? []);
-    for (const [dep, sha] of used) {
-      if (lock.deps.get(dep) !== sha || !listed.has(dep)) {
+    for (const [dep, version] of used) {
+      const sha = dep.slice(dep.indexOf("@") + 1);
+      const entry = lock.deps.get(dep);
+      if (entry === undefined || !listed.has(dep)) {
         problems.push(
-          `${file}: ${dep} (${sha.slice(0, 12)}) is not locked at that commit in ${LOCKFILE} (REL-10)`,
+          `${file}: ${dep} has no entry keyed by that SHA in ${LOCKFILE}; GitHub would not start the run (REL-10)`,
+        );
+      } else if (entry.commit !== sha) {
+        problems.push(`${file}: ${dep} is locked at a different commit in ${LOCKFILE} (REL-10)`);
+      } else if (entry.ref !== version) {
+        problems.push(
+          `${file}: ${dep} is locked as ${entry.ref || "no ref"} but its comment says ${version} (REL-10)`,
         );
       }
     }

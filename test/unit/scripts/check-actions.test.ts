@@ -11,7 +11,6 @@ import {
   splitComment,
 } from "../../../scripts/check-actions.mjs";
 import { ROOT } from "../../../scripts/lib/common.mjs";
-import { toTagRefs } from "../../../scripts/lock-actions.mjs";
 
 const CI = ".github/workflows/ci.yml";
 const ciText = readFileSync(join(ROOT, CI), "utf8");
@@ -127,23 +126,48 @@ describe("check-actions (REL-10, REL-12)", () => {
 describe("workflow lockfile (REL-10, review M9)", () => {
   const sha = "3d3c42e5aac5ba805825da76410c181273ba90b1";
   const workflow = `name: x\non: push\npermissions: {}\njobs:\n  a:\n    runs-on: ubuntu-24.04\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@${sha} # v7.0.1\n`;
+  const entry = (key: string, commit: string, ref = "v7.0.1") =>
+    `    '${key}':\n        ref: '${ref}'\n        commit: 'sha1-${commit}'\n`;
+  const lockfile = (key: string, deps: string, extra = "") =>
+    `version: 'v0.0.3'\nworkflows:\n    '.github/workflows/ci.yml':\n        - '${key}'\n${extra}dependencies:\n${deps}`;
   const lock = (commit: string, extra = "") =>
-    `version: 'v0.0.3'\nworkflows:\n    '.github/workflows/ci.yml':\n        - 'actions/checkout@v7.0.1'\n${extra}dependencies:\n    'actions/checkout@v7.0.1':\n        ref: 'v7.0.1'\n        commit: 'sha1-${commit}'\n`;
+    lockfile(`actions/checkout@${sha}`, entry(`actions/checkout@${sha}`, commit), extra);
+  const ci = (content: string, text: string | null) =>
+    checkLockfile({ ".github/workflows/ci.yml": content }, text);
 
-  it("passes when every SHA pin is locked at that commit", () => {
-    expect(pinnedUses(workflow)).toEqual(new Map([["actions/checkout@v7.0.1", sha]]));
-    expect(checkLockfile({ ".github/workflows/ci.yml": workflow }, lock(sha))).toEqual([]);
+  it("passes when every SHA pin has an entry keyed by that SHA, at that commit and tag", () => {
+    expect(pinnedUses(workflow)).toEqual(new Map([[`actions/checkout@${sha}`, "v7.0.1"]]));
+    expect(ci(workflow, lock(sha))).toEqual([]);
   });
 
-  it("fails on a missing lockfile, a different commit, or a stale entry", () => {
-    expect(checkLockfile({ ".github/workflows/ci.yml": workflow }, null)).toHaveLength(1);
-    expect(
-      checkLockfile({ ".github/workflows/ci.yml": workflow }, lock("f".repeat(40))),
-    ).toHaveLength(1);
-    const stale = lock(sha, "        - 'actions/setup-node@v7.2.0'\n");
-    expect(checkLockfile({ ".github/workflows/ci.yml": workflow }, stale).join("\n")).toContain(
-      "no longer used",
+  it("fails on a lockfile keyed by the tag, which GitHub refuses with startup_failure", () => {
+    // The lockfile main carried until Dec 26: right commit, but keyed `owner/repo@vX.Y.Z`.
+    const byTag = lockfile("actions/checkout@v7.0.1", entry("actions/checkout@v7.0.1", sha));
+    expect(ci(workflow, byTag).join("\n")).toContain(
+      `actions/checkout@${sha} has no entry keyed by that SHA`,
     );
+  });
+
+  it("keys a sub-path action under owner/repo with the SHA as written", () => {
+    const codeql = "915412ff23e8b7659517e607487dbeae018f2934";
+    const sub = workflow.replace(
+      `actions/checkout@${sha} # v7.0.1`,
+      `github/codeql-action/init@${codeql} # v4.39.5`,
+    );
+    expect(pinnedUses(sub)).toEqual(new Map([[`github/codeql-action@${codeql}`, "v4.39.5"]]));
+    const key = `github/codeql-action@${codeql}`;
+    expect(ci(sub, lockfile(key, entry(key, codeql, "v4.39.5")))).toEqual([]);
+  });
+
+  it("fails on a missing lockfile, a different commit, another tag, or a stale entry", () => {
+    expect(ci(workflow, null)).toHaveLength(1);
+    expect(ci(workflow, lock("f".repeat(40))).join("\n")).toContain("at a different commit");
+    const key = `actions/checkout@${sha}`;
+    expect(ci(workflow, lockfile(key, entry(key, sha, "v7.0.0"))).join("\n")).toContain(
+      "its comment says v7.0.1",
+    );
+    const stale = lock(sha, "        - 'actions/setup-node@v7.2.0'\n");
+    expect(ci(workflow, stale).join("\n")).toContain("no longer used");
   });
 
   it("the repo's workflows are covered by the committed lockfile", () => {
@@ -154,9 +178,5 @@ describe("workflow lockfile (REL-10, review M9)", () => {
         readFileSync(join(ROOT, LOCKFILE), "utf8"),
       ),
     ).toEqual([]);
-  });
-
-  it("lock-actions rewrites SHA pins to the tags their comments name", () => {
-    expect(toTagRefs(workflow)).toContain("      - uses: actions/checkout@v7.0.1\n");
   });
 });
