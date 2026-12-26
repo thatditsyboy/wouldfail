@@ -1,0 +1,530 @@
+{
+  "$comment": "Head-to-head corpus (R9, R36). PINNED 2026-12-06: 24 real merged PRs (killdiff on all 24; tautest on the 16 vitest/jest PRs, since it wraps StrykerJS and cannot run pytest), incl. unjs/defu#111 (BT-10), plus the committed 05b fixture corpus (3 stacks x 3 variants) with its 2026-12-06 competitor baseline. Only measured rows may back a comparative claim. Public timestamp/signature is owner action O8 over bench/PINS.sha256. Any change after pinning needs a bench/CHANGES.md entry.",
+  "version": 1,
+  "status": "pinned",
+  "pinnedAt": "2026-12-06T12:17:16Z",
+  "requirements": {
+    "minPullRequestsPerCompetitor": 10,
+    "competitors": [
+      "killdiff",
+      "tautest"
+    ]
+  },
+  "entries": [
+    {
+      "repo": "jd/tenacity",
+      "pr": 645,
+      "title": "Respect enabled=False on the direct-call path",
+      "mergedAt": "2026-08-06T06:51:33Z",
+      "baseSha": "868c60b80cd84273bf15a8b3f5c2026776728e5f",
+      "headSha": "6b6acfb06c5b0029bd5dcc3c665e3137c7f8fc13",
+      "mergeCommitSha": "26f719dc73d3c5612b9c1b8d18a7883837790ad8",
+      "runner": "pytest",
+      "language": "python",
+      "install": "pip install -e \".[test]\"",
+      "sourceLinesChanged": 10,
+      "files": 4,
+      "license": "Apache-2.0",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "jd/tenacity",
+      "pr": 694,
+      "title": "fix: restore support for falsy wait values and callable + strategy",
+      "mergedAt": "2026-08-06T06:44:13Z",
+      "baseSha": "a09999688c8d3bb3d4ca1716748009954cc7c4d0",
+      "headSha": "6e425f390dc7dfa1f3e83e7ab9fc44b4618d2bb7",
+      "mergeCommitSha": "389aab8b2688f7a1df41c2dd7797eeb18c8baff9",
+      "runner": "pytest",
+      "language": "python",
+      "install": "pip install -e \".[test]\"",
+      "sourceLinesChanged": 49,
+      "files": 6,
+      "license": "Apache-2.0",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "jd/tenacity",
+      "pr": 696,
+      "title": "fix: read the tornado global live instead of an import-time snapshot",
+      "mergedAt": "2026-08-06T06:51:02Z",
+      "baseSha": "389aab8b2688f7a1df41c2dd7797eeb18c8baff9",
+      "headSha": "920076096f697e3542312b7c7896e9a6892480d7",
+      "mergeCommitSha": "949dcfa6c0a4f0109dbbd019ff58208a580d185b",
+      "runner": "pytest",
+      "language": "python",
+      "install": "pip install -e \".[test]\"",
+      "sourceLinesChanged": 15,
+      "files": 3,
+      "license": "Apache-2.0",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "jd/tenacity",
+      "pr": 741,
+      "title": "fix: only treat None and 0 as \"no wait\"",
+      "mergedAt": "2026-10-07T09:44:31Z",
+      "baseSha": "4a74682e0186b5f2d25906aa190cd639c705a958",
+      "headSha": "a391c24599f04f4e0e90851b546ec1b405e962b4",
+      "mergeCommitSha": "b6201eceedfc719e996dcbc3f6c17f21011fb236",
+      "runner": "pytest",
+      "language": "python",
+      "install": "pip install -e \".[test]\"",
+      "sourceLinesChanged": 31,
+      "files": 4,
+      "license": "Apache-2.0",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "moment/luxon",
+      "pr": 1784,
+      "title": "fix: avoid exponential notation in Duration#toISO",
+      "mergedAt": "2026-08-05T20:27:46Z",
+      "baseSha": "b6b9d03709085008287ed7f4ce5067f0f4be53f2",
+      "headSha": "3303f5a10a471213dc906049dd78bced1546b5ca",
+      "mergeCommitSha": "781d962d5e77982ba9c51a587915fd2ffd4b29d4",
+      "runner": "jest",
+      "language": "javascript",
+      "install": "npm ci",
+      "sourceLinesChanged": 24,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "moment/luxon",
+      "pr": 1786,
+      "title": "Fix lost negative sign in Duration#toFormat when largest unit is zero (signMode negativeLargestOnly)",
+      "mergedAt": "2026-08-05T20:48:20Z",
+      "baseSha": "b6b9d03709085008287ed7f4ce5067f0f4be53f2",
+      "headSha": "61cb2f155ea643f7e119c7a5a2b6db8f8c1db973",
+      "mergeCommitSha": "8a798d11be628373a5f7742391162950e5b222be",
+      "runner": "jest",
+      "language": "javascript",
+      "install": "npm ci",
+      "sourceLinesChanged": 16,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "moment/luxon",
+      "pr": 1787,
+      "title": "Reject out-of-range 12-hour values with a meridiem in fromFormat",
+      "mergedAt": "2026-08-05T21:02:54Z",
+      "baseSha": "b6b9d03709085008287ed7f4ce5067f0f4be53f2",
+      "headSha": "a4d1616d6702624fd3cac6cf8cdafb41070e00ed",
+      "mergeCommitSha": "aeb07e37399b3d5ecbbb11b484ea844a6caf50c0",
+      "runner": "jest",
+      "language": "javascript",
+      "install": "npm ci",
+      "sourceLinesChanged": 16,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "moment/luxon",
+      "pr": 1790,
+      "title": "fix(interval): respect endpoint zones in hasSame for empty intervals",
+      "mergedAt": "2026-08-05T21:13:04Z",
+      "baseSha": "b6b9d03709085008287ed7f4ce5067f0f4be53f2",
+      "headSha": "35e83d6fabfcd02758a54e14f5afc34b5b1cf914",
+      "mergeCommitSha": "aeb7427a8d27f9737bf6d93f836296fe964471de",
+      "runner": "jest",
+      "language": "javascript",
+      "install": "npm ci",
+      "sourceLinesChanged": 5,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "pallets/click",
+      "pr": 3877,
+      "title": "Add `Parameter.spec` and deprecate `human_readable_name`",
+      "mergedAt": "2026-10-04T22:19:54Z",
+      "baseSha": "06b2a678741131fd577ce170e23e5ca0aeba0309",
+      "headSha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "mergeCommitSha": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "runner": "pytest",
+      "language": "python",
+      "install": "uv sync --frozen",
+      "sourceLinesChanged": 133,
+      "files": 7,
+      "license": "BSD-3-Clause",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "pallets/click",
+      "pr": 3878,
+      "title": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+      "mergedAt": "2026-11-06T05:58:36Z",
+      "baseSha": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "headSha": "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+      "mergeCommitSha": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "runner": "pytest",
+      "language": "python",
+      "install": "uv sync --frozen",
+      "sourceLinesChanged": 38,
+      "files": 4,
+      "license": "BSD-3-Clause",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "pallets/click",
+      "pr": 3896,
+      "title": "Add `context_settings` parameter to `CliRunner.invoke`",
+      "mergedAt": "2026-11-06T17:50:07Z",
+      "baseSha": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "headSha": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "mergeCommitSha": "fdb65f4809719580436acb067410cec64433e5de",
+      "runner": "pytest",
+      "language": "python",
+      "install": "uv sync --frozen",
+      "sourceLinesChanged": 16,
+      "files": 5,
+      "license": "BSD-3-Clause",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "pallets/click",
+      "pr": 3902,
+      "title": "Help pages no longer break a line within a hyphenated word",
+      "mergedAt": "2026-11-12T16:28:55Z",
+      "baseSha": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "headSha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+      "mergeCommitSha": "a46a95c733d0ed72f63cd2915f2bc4a09a7179f9",
+      "runner": "pytest",
+      "language": "python",
+      "install": "uv sync --frozen",
+      "sourceLinesChanged": 113,
+      "files": 6,
+      "license": "BSD-3-Clause",
+      "competitors": [
+        "killdiff"
+      ]
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "pr": 14077,
+      "title": "♻️ refactor(disabled): use the field iterateFieldsByAction passes in _disableForm",
+      "mergedAt": "2026-12-06T06:06:04Z",
+      "baseSha": "43bd3060a2be3688e5ce5dd46238463f53e5fee9",
+      "headSha": "ef916f69f21a00af9f5b237cf643e0b7acf2d938",
+      "mergeCommitSha": "a85d86e5cf86d4c5d1703c181de2282ac00a795c",
+      "runner": "jest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 17,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "pr": 14091,
+      "title": "🐞 fix(resetField): discard validation results that were pending when the field was reset",
+      "mergedAt": "2026-12-04T21:55:15Z",
+      "baseSha": "f6e6604cb1c882356b3593f2126a68f6182252d4",
+      "headSha": "9cadd814ce20656e2187a2d2f76ab1ddc943f738",
+      "mergeCommitSha": "512bfb9b1c7104e9a6d5005035b5e365a4bf1397",
+      "runner": "jest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 40,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "pr": 14095,
+      "title": "🐞 fix(dirtyFields): keep per-row dirtyFields of a field array with rules when set from above",
+      "mergedAt": "2026-12-05T09:59:03Z",
+      "baseSha": "826676bd24c06ca490a5e748103beed7c156b73b",
+      "headSha": "01aed32c986f29ec51d2cd36ecc7d28f5d305c1c",
+      "mergeCommitSha": "221c2ea1a16f6c3f3bb81f98fa8249f862d1047b",
+      "runner": "jest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 2,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "pr": 14096,
+      "title": "🐞 fix(focus): skip hidden and disabled inputs when focusing a field",
+      "mergedAt": "2026-12-06T06:02:42Z",
+      "baseSha": "a3c2930090682c0f33158914a16ef97e0d1ac4ad",
+      "headSha": "0e716690d715fefc65e288f8ee47f73b7bb46fc3",
+      "mergeCommitSha": "43bd3060a2be3688e5ce5dd46238463f53e5fee9",
+      "runner": "jest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 10,
+      "files": 5,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/defu",
+      "pr": 111,
+      "title": "fix: only merge plain objects",
+      "mergedAt": "2023-10-24T22:35:20Z",
+      "baseSha": "59d0f6a367e34cdf29f5663c642b6e750a6d5d8d",
+      "headSha": "06ba4d8eb8a802c816c67bc2e90412b2714ab546",
+      "mergeCommitSha": "4111333b7f830712947b3d48c127f23061569620",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 25,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ],
+      "benchmarkTarget": "BT-10",
+      "note": "05b section 3.3 quotes 'base 59d0f6a -> head 4111333'; 4111333 is the merge commit, the PR head is 06ba4d8. Base package.json declares vitest ^0.34.6; 05b ran it with vitest 4.1.12, Stryker 10.1.1, TS 5.9.3 (bench/corpus/harness/real_defu.sh)."
+    },
+    {
+      "repo": "unjs/defu",
+      "pr": 156,
+      "title": "fix: prevent prototype pollution via `__proto__`",
+      "mergedAt": "2026-04-01T16:08:51Z",
+      "baseSha": "89df6bb1dfb4161b9d285f96e0b4ad1a993a647c",
+      "headSha": "5767f6f0b2478007cfcbdd102f1bee21fd7eb7f5",
+      "mergeCommitSha": "3942bfbbcaa72084bd4284846c83bd61ed7c8b29",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 2,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/ufo",
+      "pr": 284,
+      "title": "fix(parseFilename): use optional chaining to access `opts.strict`",
+      "mergedAt": "2025-04-07T14:30:41Z",
+      "baseSha": "4d024df0134e2484b1e22ba17a08fea31e90de92",
+      "headSha": "9a04db04dc6a6f7613435e1dee4bcbd43d8b725c",
+      "mergeCommitSha": "7959de5b49f52e7eb2919a33a9bfe30911e05712",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 10,
+      "files": 3,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/ufo",
+      "pr": 286,
+      "title": "fix(parseQuery): use object with null prototype",
+      "mergedAt": "2025-04-07T14:14:29Z",
+      "baseSha": "da733f6e149a95ede3f92c9cc5060fc18c976725",
+      "headSha": "0457cafafcc2e1fc34bd4ed0ffd512db23574e5b",
+      "mergeCommitSha": "4d024df0134e2484b1e22ba17a08fea31e90de92",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 8,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/ufo",
+      "pr": 287,
+      "title": "feat: add `filterQuery` utility",
+      "mergedAt": "2025-04-07T14:31:07Z",
+      "baseSha": "46d0a0404c7c20d62ddf8d69286b5f21482a020f",
+      "headSha": "4de4e3b556fa553755099da3c9b2b0e230489443",
+      "mergeCommitSha": "3c4b43de1128f2c04c2131db9a7e9fe2c7daf0d5",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 28,
+      "files": 3,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/ufo",
+      "pr": 290,
+      "title": "fix(query): use `Object.create(null)`",
+      "mergedAt": "2025-04-08T08:10:43Z",
+      "baseSha": "5b87427f05d0f34f484b1c9559175d65573b8e1c",
+      "headSha": "936c3b7c5a322853f569032796807b934a27c7f3",
+      "mergeCommitSha": "31ea74cdd893473abceb7a7a1f5350d3aefcd1fc",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 14,
+      "files": 1,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/ufo",
+      "pr": 313,
+      "title": "fix(withBase, withoutBase): prevent false prefix matches",
+      "mergedAt": "2026-01-14T23:45:19Z",
+      "baseSha": "5fb179d51384301ffb66b48e213863a27cadd1ff",
+      "headSha": "cb6af4e5e55fc21b5b776fd13b2d1e372f71f40c",
+      "mergeCommitSha": "eb29945470c8629309764f026a36e7f477a9a1ff",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 11,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    },
+    {
+      "repo": "unjs/ufo",
+      "pr": 335,
+      "title": "fix(withoutBase): collapse leading slashes",
+      "mergedAt": "2026-04-29T10:48:54Z",
+      "baseSha": "a7b94e69ff6159de8ddfd4940c90db4708c0d67e",
+      "headSha": "5ec83b29c455431edecc1a524be54905ac79181b",
+      "mergeCommitSha": "5cd9e676711af3f4e4b5398ddf6ca8d52c1c7e1f",
+      "runner": "vitest",
+      "language": "typescript",
+      "install": "pnpm install --frozen-lockfile",
+      "sourceLinesChanged": 6,
+      "files": 2,
+      "license": "MIT",
+      "competitors": [
+        "killdiff",
+        "tautest"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "bench/corpus/fixtures/fx-jest-js/agent-pr",
+      "stack": "jest-js",
+      "variant": "agent-pr",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-jest-js/base",
+      "stack": "jest-js",
+      "variant": "base",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-jest-js/clean-pr",
+      "stack": "jest-js",
+      "variant": "clean-pr",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-pytest-py/agent-pr",
+      "stack": "pytest-py",
+      "variant": "agent-pr",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-pytest-py/base",
+      "stack": "pytest-py",
+      "variant": "base",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-pytest-py/clean-pr",
+      "stack": "pytest-py",
+      "variant": "clean-pr",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-vitest-ts/agent-pr",
+      "stack": "vitest-ts",
+      "variant": "agent-pr",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-vitest-ts/base",
+      "stack": "vitest-ts",
+      "variant": "base",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    },
+    {
+      "path": "bench/corpus/fixtures/fx-vitest-ts/clean-pr",
+      "stack": "vitest-ts",
+      "variant": "clean-pr",
+      "groundTruth": "bench/corpus/ground-truth.json",
+      "baseline": "bench/corpus/baseline/competitor-scorecard-2026-12-06.json"
+    }
+  ]
+}

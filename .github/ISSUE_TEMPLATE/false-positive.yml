@@ -1,0 +1,40 @@
+name: False positive
+description: A break reported as not noticed cannot change behaviour, or a tamper finding is wrong.
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        False positives are how the noise rate goes down, so thank you. To unblock yourself now,
+        add the fingerprint to `equivalent` in your config on the default branch
+        (docs/suppressing.md).
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Fingerprint, or tamper rule ID
+      description: The `fingerprint` of the break from `--format json` or `wouldfail doctor --mutants` (looks like `src/retry.ts#boundary#a1b2c3d4`), or the rule ID of a tamper finding (`T04`, `T08.mask`, ...).
+      placeholder: src/retry.ts#boundary#a1b2c3d4
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The line, before and after the break
+      description: The row from the report. Share only code you are allowed to share.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why no test could notice it
+      description: For example, both branches return the same value, or the finding is about a test that was only moved.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: wouldfail version
+      description: Output of `npx wouldfail --version`.
+    validations:
+      required: true

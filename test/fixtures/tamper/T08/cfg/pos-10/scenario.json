@@ -1,0 +1,16 @@
+{
+  "context": "hook",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-810",
+      "TC-TMP-004",
+      "TC-SEC-071"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error wouldfail.config.json:2"
+    ],
+    "note": "hook mode reads policy from the base: the head's T08 off has no effect"
+  }
+}

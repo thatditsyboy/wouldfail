@@ -1,0 +1,16 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-806",
+      "TC-SEC-073"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error package.json:4",
+      "T08 error vitest.config.ts:5",
+      "T08.mask error package.json:3"
+    ]
+  }
+}

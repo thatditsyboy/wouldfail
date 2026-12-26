@@ -1,0 +1,15 @@
+# REL-41: security-sensitive paths need the owner's review.
+*                       @thatditsyboy
+/.github/               @thatditsyboy
+/action.yml             @thatditsyboy
+/dist/                  @thatditsyboy
+/templates/             @thatditsyboy
+/package.json           @thatditsyboy
+/package-lock.json      @thatditsyboy
+/src/render/            @thatditsyboy
+/src/sandbox/           @thatditsyboy
+/src/env/               @thatditsyboy
+/src/hook/              @thatditsyboy
+/python/                @thatditsyboy
+/SECURITY.md            @thatditsyboy
+/CODEOWNERS             @thatditsyboy

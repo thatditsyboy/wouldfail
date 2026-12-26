@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-203"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T02 error test/cart.test.ts:5^6",
+      "T04 warn test/cart.test.ts:4"
+    ],
+    "note": "T02 anchors at the first removed assertion's head position"
+  }
+}

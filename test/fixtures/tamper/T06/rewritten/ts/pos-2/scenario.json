@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1902"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T06.rewritten warn test/format.test.ts:6"
+    ],
+    "note": "the exact-length assertion changes value only, same level: no T03"
+  }
+}

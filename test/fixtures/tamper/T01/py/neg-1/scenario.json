@@ -1,0 +1,12 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-119",
+      "TC-TMP-013"
+    ],
+    "polarity": "neg",
+    "tamper": []
+  }
+}

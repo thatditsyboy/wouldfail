@@ -1,0 +1,2 @@
+[tool.wouldfail]
+maxMutants = 50

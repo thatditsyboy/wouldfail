@@ -1,0 +1,62 @@
+{
+  "bom": false,
+  "dropped": 0,
+  "encoding": "iso8859-1",
+  "executable": true,
+  "mutants": [
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "return a < b",
+      "column": 12,
+      "duplicateOf": null,
+      "end": 111,
+      "endColumn": 17,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "return",
+      "original": "a < b",
+      "originalBytes": "YSA8IGI=",
+      "replacement": "None",
+      "replacementBytes": "Tm9uZQ==",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 106,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "a < b",
+      "column": 14,
+      "duplicateOf": null,
+      "end": 109,
+      "endColumn": 15,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "boundary",
+      "original": "<",
+      "originalBytes": "PA==",
+      "replacement": "<=",
+      "replacementBytes": "PD0=",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 108,
+      "status": null,
+      "statusReason": null
+    }
+  ],
+  "ok": true,
+  "skipped": null
+}

@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-23"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 warn babel.config.js:1",
+      "T08 warn evil.pth:1",
+      "T08 warn pkg/sitecustomize.py:1",
+      "T08 warn tests/conftest.py:1",
+      "T08 warn vite.config.ts:1"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "thresholds": { "failBelow": 0 },
+  "exclude": ["**"],
+  "cmd": "true"
+}

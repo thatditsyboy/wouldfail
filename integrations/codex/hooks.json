@@ -1,0 +1,17 @@
+{
+  "description": "wouldfail test-strength gate: checks the agent's change when it stops",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --no wouldfail hook codex",
+            "timeout": 180,
+            "statusMessage": "wouldfail: checking whether your tests notice broken code"
+          }
+        ]
+      }
+    ]
+  }
+}

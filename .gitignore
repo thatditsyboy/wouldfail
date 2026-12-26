@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+test/.deps/
+
+# build output (dist/ is committed only on release commits in the action repo)
+dist/
+*.tgz
+coverage/
+
+# local state
+.wouldfail/
+*.log
+# raw bench logs are evidence (PLAN §10.3 (d)); keep them committable
+!bench/results/**/*.log
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# editor
+.vscode/
+.idea/
+build/
+
+# bulky raw bench output: CPU profiles and the full CI log stay local (summaries are committed)
+bench/results/**/*.cpuprofile
+bench/results/**/logs/ci.txt

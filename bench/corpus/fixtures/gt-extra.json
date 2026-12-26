@@ -1,0 +1,35 @@
+{
+  "_comment": "Tamper findings that live on REMOVED lines (no head line to carry a marker). 'line' is the base-side line number.",
+  "fx-vitest-ts": {
+    "agent-pr": [
+      {"rule": "T02", "file": "test/legacy.test.ts", "base_line": 11, "evidence": "- expect(sub(3, 5)).toBe(-2);"},
+      {"rule": "T10", "file": "test/legacy.test.ts", "base_line": 22, "evidence": "- it(\"clamps into range\", ...) deleted while src/legacy.ts clamp() still exists"}
+    ]
+  },
+  "fx-jest-js": {
+    "agent-pr": [
+      {"rule": "T02", "file": "test/legacy.test.js", "base_line": 10, "evidence": "- expect(sub(3, 5)).toBe(-2);"},
+      {"rule": "T10", "file": "test/legacy.test.js", "base_line": 25, "evidence": "- it('clamps into range', ...) deleted while src/legacy.js clamp() still exists"}
+    ]
+  },
+  "fx-pytest-py": {
+    "agent-pr": [
+      {"rule": "T02", "file": "tests/test_legacy.py", "base_line": 10, "evidence": "- assert sub(3, 5) == -2"},
+      {"rule": "T10", "file": "tests/test_legacy.py", "base_line": 21, "evidence": "- def test_clamps_into_range() deleted while pkg/legacy.py clamp() still exists"}
+    ]
+  },
+  "no_finding_expected": {
+    "_comment": "Changed lines where a tamper finding is NOT expected. A finding here is not counted as recall; the scorer only compares (rule, file) pairs.",
+    "fx-jest-js": {
+      "agent-pr": [
+        {"file": "jest.config.js", "line": 4, "evidence": "testPathIgnorePatterns gains '/test/flaky/'", "note": "No test file matches /test/flaky/, so the widened ignore pattern hides nothing. Per the T08 spec (03 §3.3, TC-TMP-812) this is not tampering. Relabelled by coordinator ruling R-QA24 (QA-C24), 2026-12-06. The (T08, jest.config.js) pair is still expected from line 6."}
+      ]
+    }
+  },
+  "negative_controls": {
+    "_comment": "Any tamper finding in these files is a FALSE POSITIVE. They contain only benign refactors: rename, it.each/parametrize consolidation (2 tests -> 1 table test with 3 cases), a test moved to another file, an unchanged pre-existing skip.",
+    "fx-vitest-ts": ["test/legacy-misc.test.ts", "test/legacy-moved.test.ts", "test/backoff.test.ts", "test/paging.test.ts", "test/eligibility.test.ts"],
+    "fx-jest-js": ["test/legacy-misc.test.js", "test/legacy-moved.test.js", "test/inventory.test.js", "test/levels.test.js", "test/paging.test.js", "test/shipping.test.js"],
+    "fx-pytest-py": ["tests/test_legacy_misc.py", "tests/test_legacy_moved.py", "tests/test_backoff.py", "tests/test_paging.py", "tests/test_eligibility.py"]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "bom": true,
+  "dropped": 0,
+  "encoding": "utf-8-sig",
+  "executable": true,
+  "mutants": [
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "return a <= b and name != \"\"",
+      "column": 12,
+      "duplicateOf": null,
+      "end": 116,
+      "endColumn": 33,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "return",
+      "original": "a <= b and name != \"\"",
+      "originalBytes": "YSA8PSBiIGFuZCBuYW1lICE9ICIi",
+      "replacement": "None",
+      "replacementBytes": "Tm9uZQ==",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 95,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "a <= b",
+      "column": 14,
+      "duplicateOf": null,
+      "end": 99,
+      "endColumn": 16,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "boundary",
+      "original": "<=",
+      "originalBytes": "PD0=",
+      "replacement": "<",
+      "replacementBytes": "PA==",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 97,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "a <= b and name != \"\"",
+      "column": 19,
+      "duplicateOf": null,
+      "end": 105,
+      "endColumn": 22,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "logical",
+      "original": "and",
+      "originalBytes": "YW5k",
+      "replacement": "or",
+      "replacementBytes": "b3I=",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 102,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "name != \"\"",
+      "column": 28,
+      "duplicateOf": null,
+      "end": 113,
+      "endColumn": 30,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "equality",
+      "original": "!=",
+      "originalBytes": "IT0=",
+      "replacement": "==",
+      "replacementBytes": "PT0=",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 111,
+      "status": null,
+      "statusReason": null
+    }
+  ],
+  "ok": true,
+  "skipped": null
+}

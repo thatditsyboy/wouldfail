@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-705"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T07 warn tests/test_pricing.py:5"
+    ]
+  }
+}

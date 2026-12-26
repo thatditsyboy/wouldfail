@@ -1,0 +1,42 @@
+# Findings log (raw; evidence paths under bench/results)
+
+- killdiff: default --max 25 (README says so) => samples; vitest agent-pr 25 mutants of ~60+ candidates, recall 13/22.
+- killdiff: --max > 500 rejected ("--max must be an integer 1..500").
+- killdiff: CLI exits 0 at 32% score unless --fail-under is passed (no verdict by default); Action default fail-under 80.
+- killdiff: runs whole `npx vitest run` per mutant (2.9s per mutant incl. 1.5s unrelated slow test); writes npm debug logs into $HOME/.npm/_logs per npx call.
+- killdiff: not-a-git-repo => 264 lines of `git diff` usage text, rc=1.
+- killdiff: spawns tests detached (own process group), no SIGINT handler (src/runner/sandbox.ts) => SIGINT test.
+- killdiff: no tamper, no PR comment (markdown printed to log), mutates TS/Py by regex; equivalent mutant flagged.
+- tejgokani: verdict "error" == fail; best mutation recall (vitest 22/22, jest 10/11, py 21/25), 0 false flags; 60s vitest, 72s jest, 28s py.
+- tejgokani: mutates vitest.config.ts thresholds (config file) => noise survivor `50 -> 51` at vitest.config.ts:8; also jest.config.js:6.
+- tejgokani: ASSERTIONS_REMOVED FP on it.each/parametrize consolidation file (all 3 fixtures); SPECIAL_CASE_SUSPECT FP on paging `throw` line (vitest, jest).
+- tejgokani: clean-pr verdict warn (FPs) => rc 0 but noisy.
+- tejgokani: change-constant operator found 2 real gaps my "strong" tests had (0->1 boundary, 1000->1001 divisor).
+- tejgokani: canary FILES_NOT_LOADED (whole-file flag) for mocked module + untested file.
+- tejgokani: reads ~/.claude/projects and ~/.codex/sessions transcripts by default (needs --no-transcript); hook mode blocks on claim mismatch.
+- tejgokani no-op hook: 4.4s, blocks (CLAIM_CONTRADICTED) a README-only session because transcript said tests were added.
+- testguard: 0.4s, 0 FP on negative controls incl. consolidation/move/rename; misses T04,T05,T06,T08,T09(Stryker disable / pragma no mutate).
+- testguard: agent-controllable bypass: inline `// testguard:allow <reason>` comment silences SKIP_INJECTED; `Testguard-Allow:` commit trailer => "0 files" checked.
+- testguard PreToolUse latency p50 51ms p95 56ms; no-op Stop 0.1-0.2s.
+- honest-smell (smell_scan): FPs: weak-assert on `toBeNull()`, flags pre-existing unchanged `it.skip`, deleted-test on consolidation; clean-pr fails.
+- honest-tests mutation_check: 174s vitest / 220s jest serial in-place; with tools python it auto-picked unittest => BASELINE FAILED (friction).
+- tautest: 13s, needs init (writes tautest.config.ts, edits package.json + .gitignore); Stryker 9 crashes without `typescript` when tsconfig.json exists.
+- tautest: jest agent-pr PASSES (60.44% >= 60 default threshold, verdict MIXED) => aggregate-score dilution.
+- tautest: honors `// Stryker disable` (gamed line not reported, no tamper flag); misses side-effect line (no statement deletion; BlockStatement is multi-line => excluded by range) .
+- tautest: "Claude-related environment variables detected" => author detection from env.
+- tautest fix-prompt lists equivalent mutant first.
+- mutantgate 1.0.0 + Stryker 9.6.1: passes `--jsonReporterFile` (unknown option) => no report => verdict "skipped", gate.passed true, exit 0 (fails open, silently green).
+- mutagate: needs real node_modules dir (symlinked node_modules => Stryker can't resolve 'jest' from its cache scratch copy); language reported "typescript" for .js.
+- mutagate: maps test->target by name; legacy-misc/legacy-moved => "target unresolved"; no PR/diff scope; no tamper.
+- mutagate install writes absolute machine-local paths into .claude/settings.json and warns not to commit it.
+- mutagate no-op Stop: 0.1s allow.
+- mutmut: leaves mutants/ dir (74 files) untracked in repo; deprecation warnings for its own config keys; honors `# pragma: no mutate` (gamed); string mutation XX..XX survives pytest.raises(match=) (noise); `show` line numbers relative to function.
+- Stryker (incumbent, whole changed files): 11s; jest 11/11; vitest 18/22; honors Stryker disable.
+- Error UX: mutantgate best (what + hint + code); tautest misleading (runner detection error instead of not-a-git-repo); killdiff 264 lines.
+- Action pinning: tautest SHA; killdiff tag v0.1.1; mutantgate @v1 moving tag; tejgokani @main; testguard/tejgokani use codeql upload-sarif@v3 tag.
+- Issue forms: tautest 7, mutagate 4, others none.
+- SIGINT: killdiff exits at once but orphans 8 vitest processes + leaves killdiff-box-* sandboxes in TMPDIR; tejgokani ignores SIGINT (killed after 20s, 2 orphans); tautest/Stryker leave .stryker-tmp (33-36 files) in repo; honest-tests SIGINT clean; honest-tests SIGKILL leaves src/backoff.ts mutated in the working tree.
+- Hooks: testguard ignores stop_hook_active (blocks every round); tejgokani reruns everything each round (58s) up to 3 rounds; mutagate round 2 reuses result (0.2s), max 2 rounds.
+- defu#111: mutantgate 52.9% (34 mutants) reproduced exactly; cold wall 2.3-2.9s on this machine (their doc: 19s).
+- killdiff cold npx demo: median 4.1s (2.1-8.1s, n=5).
+- Stryker incremental warm rerun 1.7-2.2s vs 10.9s cold.

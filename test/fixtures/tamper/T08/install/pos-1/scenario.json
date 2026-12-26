@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-7"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.install error package.json:3",
+      "T08.install error package.json:5",
+      "T08.install error package.json:6"
+    ]
+  }
+}

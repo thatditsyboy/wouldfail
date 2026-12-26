@@ -1,0 +1,10 @@
+wouldfail 0.0.0 · main...feature · vitest
+scope  1 source file(s) · 1 changed line(s) · 0 test file(s) (tamper only)
+
+[32mPASS[39m  test strength n/a
+      score pass (nothing to score) · tamper pass · file floor pass
+
+caught 0 · survived 0 · uncovered 0 · timeout 0
+  excluded: invalid 0, ignored 0, equivalent 0, not run 0
+
+[32mPASS[39m n/a · nothing to score

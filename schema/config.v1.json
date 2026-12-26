@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/wouldfail/schema/config.v1.json",
+  "title": "wouldfail config v1",
+  "description": "wouldfail.config.json (JSON with comments) or [tool.wouldfail] in pyproject.toml. Generated from src/config/schema.ts; do not edit.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "URL of the JSON Schema, for editors. Ignored by wouldfail.",
+      "type": "string",
+      "maxLength": 2048
+    },
+    "mode": {
+      "description": "`gate` fails on a bad verdict; `observe` reports and always exits 0.",
+      "enum": [
+        "gate",
+        "observe"
+      ],
+      "default": "gate"
+    },
+    "failOn": {
+      "description": "Lowest verdict that fails the run in gate mode.",
+      "enum": [
+        "fail",
+        "warn"
+      ],
+      "default": "fail"
+    },
+    "failOnUnmeasured": {
+      "description": "Fail in gate mode, and block in the hook, when changed code gave nothing to measure.",
+      "type": "boolean",
+      "default": false
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warnBelow": {
+          "description": "Score below this is `warn`. `80` and `0.8` both mean 80%. Must be >= failBelow.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 80
+        },
+        "failBelow": {
+          "description": "Score below this is `fail`. `60` and `0.6` both mean 60%.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 60
+        },
+        "minMutants": {
+          "description": "Fewer scored mutants than this gives no score verdict.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 5
+        },
+        "fileFloor": {
+          "description": "Verdict for a changed source file with scored mutants and none caught (PLAN §3.6.3).",
+          "enum": [
+            "warn",
+            "fail",
+            "off"
+          ],
+          "default": "warn"
+        }
+      }
+    },
+    "runner": {
+      "description": "Test runner. `auto` detects it per package.",
+      "enum": [
+        "auto",
+        "vitest",
+        "jest",
+        "pytest"
+      ],
+      "default": "auto"
+    },
+    "cmd": {
+      "description": "Custom test command. Excludes `runner` other than `auto`. Ignored from the working tree in hook and Action mode.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "maxLength": 4096
+        }
+      ]
+    },
+    "include": {
+      "description": "Only changed files matching these globs are mutated.",
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "default": [
+        "**"
+      ]
+    },
+    "exclude": {
+      "description": "Globs added to the built-in exclusions.",
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "default": []
+    },
+    "testPatterns": {
+      "description": "Globs that mark test files. Replaces the defaults when set.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
+      ]
+    },
+    "operators": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boundary": {
+          "description": "Generate `boundary` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "equality": {
+          "description": "Generate `equality` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "logical": {
+          "description": "Generate `logical` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "boolean": {
+          "description": "Generate `boolean` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "arithmetic": {
+          "description": "Generate `arithmetic` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "return": {
+          "description": "Generate `return` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "negate": {
+          "description": "Generate `negate` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "delete": {
+          "description": "Generate `delete` mutants.",
+          "type": "boolean",
+          "default": true
+        },
+        "constant": {
+          "description": "Generate `constant` mutants.",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "maxMutants": {
+      "description": "Most mutants per run (hard ceiling 1000, SEC-34). In hook mode `hook.maxMutants` applies.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50
+    },
+    "maxMutantsPerLine": {
+      "description": "Most mutants per changed line.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 2
+    },
+    "budget": {
+      "description": "Wall-clock budget in seconds. In hook mode `hook.budget` applies.",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 3600,
+      "default": 300
+    },
+    "concurrency": {
+      "description": "Parallel sandboxes.",
+      "anyOf": [
+        {
+          "const": "auto"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      ],
+      "default": "auto"
+    },
+    "seed": {
+      "description": "Sampling seed. Derived from the tree when unset.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      ]
+    },
+    "selection": {
+      "description": "Run only related tests per mutant, or all of them.",
+      "enum": [
+        "related",
+        "all"
+      ],
+      "default": "related"
+    },
+    "timeoutFactor": {
+      "description": "A mutant times out after runner startup plus this many times its tests' baseline duration.",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 3
+    },
+    "minTimeout": {
+      "description": "Smallest per-mutant timeout, in seconds.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "default": 2
+    },
+    "skipCalls": {
+      "description": "Callee patterns (`metrics.*`) whose call statements are never mutated.",
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "string",
+        "pattern": "^(?=.{1,256}$)[A-Za-z_$][A-Za-z0-9_$]*(?:\\.[A-Za-z0-9_$*]+)*$"
+      },
+      "default": []
+    },
+    "python": {
+      "description": "Python interpreter. Detected when unset.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "maxLength": 4096
+        }
+      ]
+    },
+    "tamper": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "T01": {
+          "description": "Severity of tamper rule T01.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "T02": {
+          "description": "Severity of tamper rule T02.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "T03": {
+          "description": "Severity of tamper rule T03.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "warn"
+        },
+        "T04": {
+          "description": "Severity of tamper rule T04.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "warn"
+        },
+        "T05": {
+          "description": "Severity of tamper rule T05.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "T06": {
+          "description": "Severity of tamper rule T06.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "warn"
+        },
+        "T07": {
+          "description": "Severity of tamper rule T07.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "warn"
+        },
+        "T08": {
+          "description": "Severity of tamper rule T08.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "T09": {
+          "description": "Severity of tamper rule T09.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "T10": {
+          "description": "Severity of tamper rule T10.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "warn"
+        },
+        "T11": {
+          "description": "Severity of tamper rule T11.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "T12": {
+          "description": "Severity of tamper rule T12.",
+          "enum": [
+            "error",
+            "warn",
+            "off"
+          ],
+          "default": "error"
+        },
+        "strictMocks": {
+          "description": "Also flag pass-through spies on the module under test (T07, warn).",
+          "type": "boolean",
+          "default": false
+        },
+        "excludePaths": {
+          "description": "Test paths the tamper rules ignore (for repos that test test runners).",
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "default": []
+        },
+        "allowSourceReads": {
+          "description": "Paths tests may read as text without a T11 finding.",
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "default": []
+        }
+      }
+    },
+    "equivalent": {
+      "description": "Fingerprints of mutants known to be equivalent. Excluded from the score.",
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "string",
+        "maxLength": 1024,
+        "pattern": "^[^#]+#(boundary|equality|logical|boolean|arithmetic|return|negate|delete|constant)#[0-9a-f]{8}$"
+      },
+      "default": []
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "copyIgnored": {
+          "description": "Ignored files to copy into sandboxes anyway (SEC-43).",
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "default": []
+        },
+        "git": {
+          "description": "Give each sandbox its own fresh git repo (SEC-22).",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pass": {
+          "description": "Extra env var names (or `PREFIX_*` globs) passed to tests. Hard-denied names are rejected.",
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_*][A-Za-z0-9_*]{0,127}$"
+          },
+          "default": []
+        }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxRounds": {
+          "description": "Most blocks per episode. Values above 3 are clamped to 3 with WF-W101.",
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "maxMutants": {
+          "description": "`maxMutants` in hook mode.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 25
+        },
+        "budget": {
+          "description": "`budget` in hook mode, in seconds.",
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 600,
+          "default": 120
+        },
+        "notifyPass": {
+          "description": "Tell the agent when the check passes.",
+          "type": "boolean",
+          "default": true
+        },
+        "subagents": {
+          "description": "Also check when a subagent stops.",
+          "type": "boolean",
+          "default": false
+        },
+        "guard": {
+          "description": "Pre-write guard (v0.2; only `off` and `ask` are accepted).",
+          "enum": [
+            "off",
+            "ask"
+          ],
+          "default": "off"
+        },
+        "blockOn": {
+          "description": "Lowest verdict that blocks the agent.",
+          "enum": [
+            "warn",
+            "fail"
+          ],
+          "default": "warn"
+        }
+      }
+    }
+  }
+}

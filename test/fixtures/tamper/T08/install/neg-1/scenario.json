@@ -1,0 +1,12 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-7"
+    ],
+    "polarity": "neg",
+    "tamper": [],
+    "note": "registry dependency adds and bumps are never findings (coordinator amendment to R-PM3)"
+  }
+}

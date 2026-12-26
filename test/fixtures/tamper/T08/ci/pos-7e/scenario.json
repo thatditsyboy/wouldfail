@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-807"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.input error .github/workflows/wouldfail.yml:15"
+    ]
+  }
+}

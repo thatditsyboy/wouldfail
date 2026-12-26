@@ -1,0 +1,12 @@
+{
+  "name": "wouldfail",
+  "owner": { "name": "Abhishek Sarkar" },
+  "description": "wouldfail's Claude Code plugin: a Stop-hook gate that checks whether the agent's tests notice broken code",
+  "plugins": [
+    {
+      "name": "wouldfail",
+      "source": "./integrations/claude-plugin",
+      "description": "Checks the agent's change when it stops"
+    }
+  ]
+}

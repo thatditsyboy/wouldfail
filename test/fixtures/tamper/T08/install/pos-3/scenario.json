@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-7"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.install error package-lock.json:11",
+      "T08.install error package-lock.json:15",
+      "T08.install error package-lock.json:7"
+    ]
+  }
+}

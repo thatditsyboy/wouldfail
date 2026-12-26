@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "test": "pytest --cov=pkg --cov-fail-under=50"
+  }
+}

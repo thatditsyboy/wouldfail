@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test": "vitest run",
+    "test:ci": "pytest",
+    "test:unit": "jest",
+    "lint": "eslint ."
+  }
+}

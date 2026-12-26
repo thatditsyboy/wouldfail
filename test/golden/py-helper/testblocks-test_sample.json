@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "skipped": null,
+  "tests": [
+    {
+      "assertCount": 1,
+      "assertions": [
+        {
+          "kind": "assert",
+          "line": 8,
+          "text": "assert compute(2) == 4",
+          "trivial": false
+        }
+      ],
+      "async": false,
+      "bodyHash": "800c5c266ff7ef0e1cba02a46f139fc2472e0840a15a8af22d50ccdb686edc0a",
+      "class": null,
+      "end": 180,
+      "endLine": 8,
+      "fixtures": [],
+      "id": "test_plain",
+      "line": 7,
+      "markers": [],
+      "mocks": [],
+      "name": "test_plain",
+      "parametrize": [],
+      "start": 136,
+      "startLine": 7
+    },
+    {
+      "assertCount": 1,
+      "assertions": [
+        {
+          "kind": "assert",
+          "line": 13,
+          "text": "assert True",
+          "trivial": true
+        }
+      ],
+      "async": false,
+      "bodyHash": "ac9020bd8f73687359db5d70a05cd6fc524d3a5714e2b144cf85703bce2420b1",
+      "class": null,
+      "end": 258,
+      "endLine": 13,
+      "fixtures": [],
+      "id": "test_skipped",
+      "line": 12,
+      "markers": [
+        {
+          "line": 11,
+          "name": "skip",
+          "source": "decorator",
+          "text": "pytest.mark.skip(reason=\"flaky on CI\")"
+        }
+      ],
+      "mocks": [],
+      "name": "test_skipped",
+      "parametrize": [],
+      "start": 183,
+      "startLine": 11
+    },
+    {
+      "assertCount": 1,
+      "assertions": [
+        {
+          "kind": "assert",
+          "line": 18,
+          "text": "assert a < b",
+          "trivial": false
+        }
+      ],
+      "async": false,
+      "bodyHash": "79f75cd2a752eb2749b15b58f71f6e8896501f96be17e6c0af348899caeb28ee",
+      "class": null,
+      "end": 349,
+      "endLine": 18,
+      "fixtures": ["a", "b"],
+      "id": "test_table",
+      "line": 17,
+      "markers": [],
+      "mocks": [],
+      "name": "test_table",
+      "parametrize": [
+        {
+          "argnames": ["a", "b"],
+          "cases": 2,
+          "ids": null,
+          "line": 16
+        }
+      ],
+      "start": 261,
+      "startLine": 16
+    },
+    {
+      "assertCount": 1,
+      "assertions": [
+        {
+          "kind": "raises",
+          "line": 23,
+          "text": "pytest.raises(ValueError)",
+          "trivial": false
+        }
+      ],
+      "async": false,
+      "bodyHash": "451552baa12ef150d8b91ecf1177db28b2ab4f4e1a75fca368071278ee7845ff",
+      "class": null,
+      "end": 473,
+      "endLine": 24,
+      "fixtures": ["m"],
+      "id": "test_mocked",
+      "line": 22,
+      "markers": [],
+      "mocks": [
+        {
+          "kind": "patch",
+          "line": 21,
+          "target": "pkg.quota.remaining"
+        }
+      ],
+      "name": "test_mocked",
+      "parametrize": [],
+      "start": 352,
+      "startLine": 21
+    },
+    {
+      "assertCount": 1,
+      "assertions": [
+        {
+          "kind": "assert",
+          "line": 29,
+          "text": "assert self.x == self.x",
+          "trivial": true
+        }
+      ],
+      "async": false,
+      "bodyHash": "674201934c6ce2e9a294818f1d0b1f485a6f5230f97a454d62c85d3049276b23",
+      "class": "TestGroup",
+      "end": 551,
+      "endLine": 29,
+      "fixtures": [],
+      "id": "TestGroup::test_method",
+      "line": 28,
+      "markers": [],
+      "mocks": [],
+      "name": "test_method",
+      "parametrize": [],
+      "start": 493,
+      "startLine": 28
+    }
+  ]
+}

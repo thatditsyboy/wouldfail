@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-23"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 warn test/setup.ts:1",
+      "T08.redirect error test/setup.ts:2"
+    ],
+    "note": "the setup file also runs inside the test process (warn)"
+  }
+}

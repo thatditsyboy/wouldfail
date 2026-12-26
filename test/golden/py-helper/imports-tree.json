@@ -1,0 +1,9 @@
+{
+  "candidates": {
+    "lib/util.py": ["tests/test_util.py"],
+    "ns/part/mod.py": ["tests/unit/test_mod.py"],
+    "src/proj/core.py": ["tests/test_util.py", "tests/unit/test_mod.py", "tests/unit/test_plain.py"]
+  },
+  "ok": true,
+  "unparsed": []
+}

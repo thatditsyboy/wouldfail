@@ -1,0 +1,16 @@
+{
+  "context": "action",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-004",
+      "TC-SEC-071"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T01 error test/billing.test.ts:5",
+      "T08 error wouldfail.config.json:1"
+    ],
+    "note": "the head turns T01 off; policy comes from the base, so T01 still fires and the loosening is a T08 error"
+  }
+}

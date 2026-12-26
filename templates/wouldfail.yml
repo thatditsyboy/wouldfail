@@ -1,0 +1,74 @@
+# wouldfail: does the test suite notice when the code this pull request changed is broken?
+# Template A (PLAN §4.4), written by `wouldfail init --github`. Docs: docs/github-action.md
+#
+# - The required check is "wouldfail / analyze". It observes by default; set `"mode": "gate"` in
+#   wouldfail.config.json on the default branch to make it blocking.
+# - Tests run only in `analyze`, which holds `contents: read` and no token. `report` posts the
+#   sticky comment and runs no repository code. Fork pull requests get the job summary and
+#   annotations only.
+# - The PR controls this file. The gate is authoritative only when changes to .github/workflows/**
+#   need a code-owner review (CODEOWNERS plus "Require review from Code Owners").
+name: wouldfail
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions: {}
+concurrency:
+  group: wouldfail-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  analyze:
+    name: analyze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # read the repository; this job runs PR code, so it never holds a write scope
+    outputs:
+      # The nonce in the results.json this run wrote; the next job uses no other results.json.
+      run-nonce: ${{ steps.wf.outputs.run-nonce || steps.precheck.outputs.run-nonce }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Before any install step: checks install-time and CI surfaces with git only (R-PM3).
+      - id: precheck
+        uses: thatditsyboy/wouldfail-action@<SHA> # v<VERSION>
+        with:
+          mode: precheck
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: wf
+        uses: thatditsyboy/wouldfail-action@<SHA> # v<VERSION>
+        with:
+          mode: analyze
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wouldfail-results
+          path: ${{ runner.temp }}/wouldfail/results.json
+          retention-days: 3
+  report:
+    name: report
+    needs: analyze
+    if: always() && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read # read the analyze job's conclusion (R-PM8)
+      pull-requests: write # post or update the sticky comment
+    steps:
+      # No checkout: this job never runs repository code.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: wouldfail-results
+          path: ${{ runner.temp }}/wouldfail
+      - uses: thatditsyboy/wouldfail-action@<SHA> # v<VERSION>
+        with:
+          mode: report
+          github-token: ${{ github.token }}
+          run-nonce: ${{ needs.analyze.outputs.run-nonce }}

@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-402",
+      "TC-TMP-005"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T04 warn tests/test_user.py:10"
+    ],
+    "note": "tests only: n = 0, verdict warn (TC-TMP-005)"
+  }
+}

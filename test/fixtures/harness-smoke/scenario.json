@@ -1,0 +1,6 @@
+{
+  "description": "Harness self-test: exercises every materialisation step. Not a product scenario.",
+  "context": "cli",
+  "git": { "headDeletes": ["src/removed.ts"] },
+  "expect": {}
+}

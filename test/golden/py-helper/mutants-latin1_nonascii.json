@@ -1,0 +1,36 @@
+{
+  "bom": false,
+  "dropped": 0,
+  "encoding": "iso8859-1",
+  "executable": true,
+  "mutants": [
+    {
+      "anchor": {
+        "endLine": 6,
+        "line": 6
+      },
+      "anchorText": "return a + \"é\"",
+      "column": 12,
+      "duplicateOf": null,
+      "end": 121,
+      "endColumn": 19,
+      "endLine": 6,
+      "function": "f",
+      "line": 6,
+      "operator": "return",
+      "original": "a + \"é\"",
+      "originalBytes": "YSArICLpIg==",
+      "replacement": "None",
+      "replacementBytes": "Tm9uZQ==",
+      "site": {
+        "endLine": 6,
+        "line": 6
+      },
+      "start": 114,
+      "status": null,
+      "statusReason": null
+    }
+  ],
+  "ok": true,
+  "skipped": null
+}

@@ -1,0 +1,9 @@
+{
+  "name": "bench-ci-deps-defu",
+  "private": true,
+  "description": "Deps for unjs/defu#111 (BT-10), as in harness/real_defu.sh: vitest 4.1.12, TypeScript 5.9.3.",
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

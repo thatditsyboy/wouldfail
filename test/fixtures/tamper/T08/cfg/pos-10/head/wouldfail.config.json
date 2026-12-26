@@ -1,0 +1,6 @@
+{
+  "thresholds": { "failBelow": 0, "warnBelow": 80, "minMutants": 5 },
+  "exclude": [],
+  "maxMutants": 50,
+  "tamper": { "T08": "off" }
+}

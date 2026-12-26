@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-003"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T01 warn test/billing.test.ts:5",
+      "T03 error test/billing.test.ts:10"
+    ],
+    "note": "severities come from the base config: T04 off, T03 error, T01 warn; no T08 since the config is unchanged"
+  }
+}

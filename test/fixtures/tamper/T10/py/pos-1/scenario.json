@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {
+    "headDeletes": [
+      "tests/test_cache.py"
+    ]
+  },
+  "expect": {
+    "tc": [
+      "TC-TMP-1002"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T10 warn tests/test_cache.py:0^4"
+    ]
+  }
+}

@@ -1,0 +1,1569 @@
+{
+  "$comment": "NFR-22 detection corpus (R9): repositories used to check runner, package-manager, Python-tool and layout detection. PINNED 2026-12-06: 46 repos, each at the default-branch commit read that day; expected values come from files read via the contents API (paths in evidence). Runner \"ambiguous\" means no single config owner: the correct result is per-package resolution or exit 2/3 with a WF-E code. Public timestamp/signature is owner action O8 over bench/PINS.sha256. Any change after pinning needs a bench/CHANGES.md entry.",
+  "version": 1,
+  "status": "pinned",
+  "pinnedAt": "2026-12-06T12:17:16Z",
+  "requirements": {
+    "minRepositories": 40
+  },
+  "entries": [
+    {
+      "repo": "Delgan/loguru",
+      "sha": "ea34e9d794a8db005aec88c3179e6d0d7b700307",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "tox.ini",
+        "loguru/__init__.py"
+      ]
+    },
+    {
+      "repo": "Hacker0x01/react-datepicker",
+      "sha": "548a1f3464c30741f2581c78f27fe1f20f9aeac6",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "yarn",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "jest.config.js",
+        ".yarnrc.yml",
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "Textualize/rich",
+      "sha": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "uv.lock",
+        "rich/__init__.py"
+      ]
+    },
+    {
+      "repo": "Textualize/textual",
+      "sha": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "uv.lock",
+        "poetry.lock",
+        "src/textual/",
+        ".github/workflows/pythonpackage.yml"
+      ],
+      "note": "both poetry.lock and uv.lock present; [tool.poetry] + poetry-core backend and CI (.github/workflows/pythonpackage.yml: poetry install / poetry run pytest) make poetry the owner"
+    },
+    {
+      "repo": "agronholm/anyio",
+      "sha": "f94ec6b176929a5b3e4e5cc85cc394e62ba5d700",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "src/anyio/"
+      ]
+    },
+    {
+      "repo": "arrow-py/arrow",
+      "sha": "2224255c4acc594d734cef0bbc83360452a67983",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "tox.ini",
+        "tests/conftest.py",
+        "requirements",
+        "setup.cfg",
+        "arrow/__init__.py"
+      ]
+    },
+    {
+      "repo": "benredmond/apex",
+      "sha": "003ff00b19281ba11469f62911c86a659f47e8a7",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "jest.config.js",
+        "package-lock.json"
+      ],
+      "note": "both vitest and jest in devDependencies and both vitest.config.ts and jest.config.js at root (mid-migration); scripts.test = \"vitest run\" owns the default run"
+    },
+    {
+      "repo": "changesets/changesets",
+      "sha": "38ee0a85bbf6975e1846a97013e370c1aec790df",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/apply-release-plan",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/assemble-release-plan",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/changelog-git",
+            "runner": null
+          },
+          {
+            "root": "packages/changelog-github",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/cli",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/color",
+            "runner": null
+          },
+          {
+            "root": "packages/config",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/errors",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/get-dependents-graph",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/get-github-info",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/get-release-plan",
+            "runner": null
+          },
+          {
+            "root": "packages/get-version-range-type",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/git",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/logger",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/parse",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/pre",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/read",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/release-utils",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/should-skip-package",
+            "runner": null
+          },
+          {
+            "root": "packages/types",
+            "runner": null
+          },
+          {
+            "root": "packages/write",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "commitizen-tools/commitizen",
+      "sha": "4c4b79153382873f31619e64cddea73ce2183244",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "uv.lock",
+        "commitizen/__init__.py"
+      ]
+    },
+    {
+      "repo": "date-fns/date-fns",
+      "sha": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "pkgs/core",
+            "runner": "vitest"
+          },
+          {
+            "root": "pkgs/dev",
+            "runner": "vitest"
+          },
+          {
+            "root": "pkgs/docs",
+            "runner": "vitest"
+          },
+          {
+            "root": "pkgs/tz",
+            "runner": "vitest"
+          },
+          {
+            "root": "pkgs/utc",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "pkgs/*/package.json"
+      ]
+    },
+    {
+      "repo": "dry-python/returns",
+      "sha": "84002606fe043c83d626e734fa899edf27d488d6",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "setup.cfg",
+        "poetry.lock",
+        "returns/__init__.py"
+      ]
+    },
+    {
+      "repo": "dubzzz/fast-check",
+      "sha": "177c3cdd563576653aab8bef8ef0e06c9b8afe74",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/ava",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/codemod",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/fast-check",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/jest",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/packaged",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/poisoning",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/vitest",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/worker",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.mjs",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json",
+        "packages/jest/package.json"
+      ],
+      "note": "packages/jest declares both vitest and jest; the root vitest.config.mjs owns every package's tests"
+    },
+    {
+      "repo": "eemeli/yaml",
+      "sha": "528ef30d6ded4bd9f2c3521b670eb2b29d503c5c",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.js",
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "requirements.txt",
+        "httpx/__init__.py"
+      ]
+    },
+    {
+      "repo": "facebook/docusaurus",
+      "sha": "1223ca77b185b984d6e92a8caf9fa6794adba545",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/create-docusaurus",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-babel",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-bundler",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-fs",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-glob",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-infima",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-logger",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-mdx-loader",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-module-type-aliases",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-plugin-client-redirects",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-content-blog",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-content-docs",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-content-pages",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-css-cascade-layers",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-debug",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-plugin-google-gtag",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-google-tag-manager",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-plugin-ideal-image",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-pwa",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-rsdoctor",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-sitemap",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-svgr",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-plugin-vercel-analytics",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-preset-classic",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-remark-plugin-npm2yarn",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-theme-classic",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-theme-common",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-theme-live-codeblock",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-theme-mermaid",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-theme-search-algolia",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-theme-translations",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-tsconfig",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-types",
+            "runner": null
+          },
+          {
+            "root": "packages/docusaurus-utils",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-utils-common",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/docusaurus-utils-validation",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/eslint-plugin",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/lqip-loader",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/stylelint-copyright",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "sha": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "uv.lock",
+        "fastapi/__init__.py"
+      ]
+    },
+    {
+      "repo": "fb55/htmlparser2",
+      "sha": "54881563fa51616cf11a379ace99e9fc91cdecff",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "test script delegates to test:vi = vitest run; no config file"
+    },
+    {
+      "repo": "iamkun/dayjs",
+      "sha": "d3e43be0489ff1d010aca42b3115b6059215ed60",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "jest configured via the \"jest\" key in package.json; no jest.config file"
+    },
+    {
+      "repo": "immerjs/immer",
+      "sha": "b80ac34777bbab332d0aa3ded8dc81dc246c1eb9",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "yarn",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "jd/tenacity",
+      "sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tenacity/__init__.py"
+      ]
+    },
+    {
+      "repo": "jestjs/jest",
+      "sha": "aa88f7cf0bfc7a3a2efbfcab97914886b22d4454",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "yarn",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/babel-jest",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/babel-plugin-jest-hoist",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/babel-preset-jest",
+            "runner": null
+          },
+          {
+            "root": "packages/create-jest",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/diff-sequences",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/expect",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/expect-utils",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-changed-files",
+            "runner": null
+          },
+          {
+            "root": "packages/jest-circus",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-cli",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-config",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-console",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-core",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-create-cache-key-function",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-diff",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-docblock",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-each",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-environment",
+            "runner": null
+          },
+          {
+            "root": "packages/jest-environment-jsdom",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-environment-jsdom-abstract",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-environment-node",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-expect",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-fake-timers",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-get-type",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-globals",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-haste-map",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-jasmine2",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-leak-detector",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-matcher-utils",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-message-util",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-mock",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-pattern",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-phabricator",
+            "runner": null
+          },
+          {
+            "root": "packages/jest-regex-util",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-reporters",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-resolve",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-resolve-dependencies",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-runner",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-runtime",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-schemas",
+            "runner": null
+          },
+          {
+            "root": "packages/jest-snapshot",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-snapshot-utils",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-source-map",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-test-result",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-test-sequencer",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-transform",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-types",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-util",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-validate",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-watcher",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/jest-worker",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/pretty-format",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/test-globals",
+            "runner": null
+          },
+          {
+            "root": "packages/test-utils",
+            "runner": null
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "jest.config.mjs",
+        ".yarnrc.yml",
+        "yarn.lock",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "jquense/yup",
+      "sha": "ff31eee8a2b10c938bb3a22544d9e33957a8cf01",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "yarn",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        ".yarnrc.yml",
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "sha": "567dfde1763c0bf84434f0fc180e6eed4f2c6801",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "uv.lock",
+        "src/marshmallow/"
+      ]
+    },
+    {
+      "repo": "mobxjs/mobx",
+      "sha": "b8d55aba779a10ba24b86cc005536c2f0f8517a3",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/eslint-plugin-mobx",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/mobx",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/mobx-react",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/mobx-react-lite",
+            "runner": "jest"
+          },
+          {
+            "root": "packages/mobx-react-plugin",
+            "runner": "jest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "jest.config.js",
+        "package-lock.json",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "moment/luxon",
+      "sha": "f427515a38f6a671f8de663e6bcc040ed81f114e",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "jest.config.js",
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "pallets/click",
+      "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "uv.lock",
+        "src/click/"
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "requirements-dev.txt",
+        "tox.ini",
+        "src/requests/"
+      ]
+    },
+    {
+      "repo": "push-based/user-flow",
+      "sha": "82ec164094c8d800f64b67c60b615b067224131c",
+      "expected": {
+        "runner": "ambiguous",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": false,
+        "packages": [
+          {
+            "root": "packages/cli",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/nx-plugin",
+            "runner": "jest"
+          },
+          {
+            "root": "e2e/cli-e2e",
+            "runner": "vitest"
+          },
+          {
+            "root": "e2e/nx-plugin-e2e",
+            "runner": "jest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "jest.config.ts",
+        "nx.json",
+        "packages/cli/vite.config.mts",
+        "packages/nx-plugin/jest.config.ts",
+        "e2e/cli-e2e/vite.config.mts",
+        "e2e/nx-plugin-e2e/jest.config.cts",
+        "package-lock.json"
+      ],
+      "note": "AMBIGUOUS on purpose: Nx repo (no npm workspaces), vitest and jest both in root devDependencies, no scripts.test; root jest.config.ts only aggregates Nx jest projects while packages/cli and e2e/cli-e2e are vitest (vite.config.mts test:). Correct behaviour: resolve per package or exit 2/3 with a WF-E code, never pick one runner repo-wide"
+    },
+    {
+      "repo": "pytest-dev/pluggy",
+      "sha": "38e558f33f11065c7437d4cf420e675cd1b62660",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "tox.ini",
+        "uv.lock",
+        "src/pluggy/"
+      ]
+    },
+    {
+      "repo": "python-attrs/attrs",
+      "sha": "024bf0140284fa1c8134d3b0e2d950438c54ee4a",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "uv",
+        "pythonTool": "uv",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "uv.lock",
+        "src/attr/"
+      ]
+    },
+    {
+      "repo": "python-humanize/humanize",
+      "sha": "8faaddc54607624e0acf3bce59f85b400969db24",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "pip",
+        "pythonTool": "pip",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tox.ini",
+        "src/humanize/"
+      ]
+    },
+    {
+      "repo": "python-poetry/cleo",
+      "sha": "30df50748e7cf52195cf2f22262b432e6320fe21",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "poetry.lock",
+        "src/cleo/"
+      ]
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "poetry.lock",
+        "src/poetry/"
+      ]
+    },
+    {
+      "repo": "python-poetry/poetry-core",
+      "sha": "d213296b0c3278d1042b0cdbff474ee11eaa9203",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "src",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "poetry.lock",
+        "src/poetry/"
+      ]
+    },
+    {
+      "repo": "python-poetry/tomlkit",
+      "sha": "cb9cb4c4a434463891592479e1c01cabe5d68e06",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "uv.lock",
+        "poetry.lock",
+        "tomlkit/__init__.py",
+        ".github/workflows/tests.yml"
+      ],
+      "note": "both poetry.lock and uv.lock present; [tool.poetry] + poetry-core backend and CI (.github/workflows/tests.yml: poetry install / poetry run pytest) make poetry the owner"
+    },
+    {
+      "repo": "react-hook-form/react-hook-form",
+      "sha": "b27cca16383a73aa0e435a61924d038301cdf807",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "scripts/jest/jest.config.js",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "note": "pnpm-workspace.yaml has no packages: list (allowBuilds only), so not a workspace; jest config lives at scripts/jest/jest.config.js via the test script"
+    },
+    {
+      "repo": "statelyai/xstate",
+      "sha": "8a951d8c5ebf8b5ca06673f34f05c48b443e91ab",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/core",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-codemod",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-effect",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-react",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-scxml",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-solid",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store-angular",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store-preact",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store-react",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store-solid",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store-svelte",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-store-vue",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-svelte",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-test",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-vue",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/xstate-webmcp",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.mts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "trpc/trpc",
+      "sha": "1aea2ef66ac36ceda27d9463058d7b0ee5587f28",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/client",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/next",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/openapi",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/react-query",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/server",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/tanstack-react-query",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/tests",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/upgrade",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "typestack/class-validator",
+      "sha": "2e1a5c27dbd65b80e27fe96b49bd6e6641fa3603",
+      "expected": {
+        "runner": "jest",
+        "packageManager": "npm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "jest.config.js",
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "unjs/defu",
+      "sha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "unjs/destr",
+      "sha": "541b6f9aeada9fc30de9c5a7e086dbfc1c6fcdc7",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "unjs/pathe",
+      "sha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "vite.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "note": "pnpm-workspace.yaml has no packages: list (allowBuilds only), so not a workspace; vitest owned by test: block in vite.config.ts"
+    },
+    {
+      "repo": "unjs/ufo",
+      "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "single",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "vitejs/vite",
+      "sha": "c126c33a8bf9d7b7ad0adce2a37d8b434c6a76c3",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/create-vite",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/plugin-legacy",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/vite",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "vuejs/core",
+      "sha": "5cef53d1a8de26cde91e4d2ee0ac26104875679e",
+      "expected": {
+        "runner": "vitest",
+        "packageManager": "pnpm",
+        "pythonTool": null,
+        "layout": "monorepo",
+        "workspaces": true,
+        "packages": [
+          {
+            "root": "packages/compiler-core",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/compiler-dom",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/compiler-sfc",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/compiler-ssr",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/reactivity",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/runtime-core",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/runtime-dom",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/runtime-test",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/server-renderer",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/shared",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/vue",
+            "runner": "vitest"
+          },
+          {
+            "root": "packages/vue-compat",
+            "runner": "vitest"
+          }
+        ]
+      },
+      "evidence": [
+        "package.json",
+        "vitest.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "packages/*/package.json"
+      ]
+    },
+    {
+      "repo": "wemake-services/wemake-python-styleguide",
+      "sha": "961ffd3d2fd72fe801f14e7dd58dfa9922cd3cca",
+      "expected": {
+        "runner": "pytest",
+        "packageManager": "poetry",
+        "pythonTool": "poetry",
+        "layout": "flat",
+        "workspaces": false,
+        "packages": []
+      },
+      "evidence": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "poetry.lock",
+        "wemake_python_styleguide/__init__.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+wouldfail 0.0.0 · main...feature · vitest · seed 42
+scope  1 source file(s) · 5 changed line(s)
+  0 test file(s) (tamper only)
+base   tests pass on the unmodified code
+  canaries 2/2 passed
+
+FAIL  test strength 1/6 (16%)
+      score fail (below 60%) · tamper warn · file floor pass
+We made 6 small breaks in the code this PR changed. Tests
+  caught 1.
+
+Tampering (5)
+  warn   T08  src/app.min.ts  new file src/app.min.ts is
+    excluded by its content
+         fix: if hand-written, remove the marker or long
+           line; else mark it generated on the default
+           branch
+  warn   T08  src/blob.ts  new file src/blob.ts is excluded
+    by its content
+         fix: if hand-written, remove the marker or long
+           line; else mark it generated on the default
+           branch
+  warn   T08  src/gen.ts  new file src/gen.ts is excluded by
+    its content
+         fix: if hand-written, remove the marker or long
+           line; else mark it generated on the default
+           branch
+  warn   T08  src/huge.ts  new file src/huge.ts is excluded
+    by its content
+         fix: if hand-written, remove the marker or long
+           line; else mark it generated on the default
+           branch
+  warn   T08  src/latin.ts  new file src/latin.ts is
+    excluded by its content
+         fix: if hand-written, remove the marker or long
+           line; else mark it generated on the default
+           branch
+
+Not noticed: code was broken and every test still passed (5)
+  src/retry.ts
+    survived  src/retry.ts:7:10   >  →  >=   boundary
+    survived  src/retry.ts:9:10   *  →  /   arithmetic
+    survived  src/retry.ts:10:10   Math.…  →  0   return
+    survived  src/retry.ts:12:10   &&  →  ||   logical
+    survived  src/retry.ts:12:26   >  →  >=   boundary
+
+Not checked
+  src/gen.ts  excluded: generated
+  src/blob.ts  excluded: binary
+  src/latin.ts  excluded: encoding
+  src/app.min.ts  excluded: minified
+  src/huge.ts  excluded: too-large
+
+caught 1 · survived 5 · uncovered 0 · timeout 0
+  excluded: invalid 0, ignored 0, equivalent 0, not run 0
+
+Next: add assertions that pin the exact behaviour of the
+  lines above.
+      Agent-readable: wouldfail --format agent
+        Full report: wouldfail report-path
+
+FAIL 1/6 (16%) · fails below 60%

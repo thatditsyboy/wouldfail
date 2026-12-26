@@ -1,0 +1,253 @@
+{
+  "$comment": "Named skips (DECISIONS, 2026-12-24). Under CI a skipped test not listed here fails the run, and so does an entry that matches no skipped test, unless it is loadDependent or its runsWhenEnv variable is set. Each entry needs the test's full name, the reason, the covering gate and the ruling that allows it. Runner-missing skips are never allowed under CI. QA decides what goes on this list.",
+  "skips": [
+    {
+      "file": "test/integration/hook-b6.test.ts",
+      "fullName": "N-PM-10: agent-made environment errors block once > 200,001 untracked junk files (a generated fixture) make the seed cap repo-caused",
+      "reason": "needs WOULDFAIL_TEST_HEAVY=1 (200,001 generated files, about 15 minutes)",
+      "gate": "P9-12: one recorded pass with WOULDFAIL_TEST_HEAVY=1 on the release engine before the RC tag",
+      "ruling": "DECISIONS 2026-12-24, Named skips",
+      "runsWhenEnv": "WOULDFAIL_TEST_HEAVY"
+    },
+    {
+      "file": "test/e2e/demo-signal.test.ts",
+      "fullName": "TC-DEM-007: demo time (indicative; the bar is BT-11's bench) > wouldfail demo finishes within 30 s through the real bundle",
+      "reason": "a wall-clock bar, measured only when the 1-minute load is below the core count",
+      "gate": "P9-11: one recorded idle pass on the release engine before the RC tag",
+      "ruling": "DECISIONS 2026-12-24, Named skips",
+      "loadDependent": true
+    },
+    {
+      "file": "test/integration/state-reset.test.ts",
+      "fullName": "an oracle a test makes immutable with sudo chattr +i stops the check (WF-E330, Linux CI) > jest, immutable oracle in tmpdir: flagged, never read by a mutant run, WF-E330",
+      "reason": "needs Linux with passwordless sudo and chattr; runs only with WOULDFAIL_TEST_CHATTR=1 (pr-fast on ubuntu-24.04)",
+      "gate": "linux-first-run.md item 11: one recorded pass on pr-fast before the RC tag; NOT RUN until then",
+      "ruling": "QA ruling 2026-12-25, rc-remaining.md section 5 (TC-EXE-061 Linux counterpart)",
+      "runsWhenEnv": "WOULDFAIL_TEST_CHATTR"
+    },
+    {
+      "file": "test/e2e/hook-bin.test.ts",
+      "fullName": "no network under unshare -n (TC-SEC-055, hook part, Linux) > the namespace has no interface but loopback, and a connection fails (control)",
+      "reason": "runs only inside the CI step under unshare -n",
+      "gate": "TC-SEC-055 Linux half: the first Linux CI log lists both as passed in the unshare step; NOT RUN until then",
+      "ruling": "QA ruling 2026-12-24, rc-remaining.md section 5",
+      "runsWhenEnv": "WOULDFAIL_TEST_NETNS"
+    },
+    {
+      "file": "test/e2e/hook-bin.test.ts",
+      "fullName": "no network under unshare -n (TC-SEC-055, hook part, Linux) > a no-op Stop and an engine Stop answer as they do with a network",
+      "reason": "runs only inside the CI step under unshare -n",
+      "gate": "TC-SEC-055 Linux half: the first Linux CI log lists both as passed in the unshare step; NOT RUN until then",
+      "ruling": "QA ruling 2026-12-24, rc-remaining.md section 5",
+      "runsWhenEnv": "WOULDFAIL_TEST_NETNS"
+    },
+    {
+      "file": "test/unit/sandbox/wipe-refused.test.ts",
+      "fullName": "macOS file flags are cleared, then deleted > uchg on a file and on its folder: deleteTree clears both and removes them",
+      "reason": "tests macOS-only BSD-flag clearing; the refusal path runs on Linux via the fs port",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/unit/sandbox/wipe-refused.test.ts",
+      "fullName": "macOS file flags are cleared, then deleted > chflags acts on a symlink itself, never on its target",
+      "reason": "tests macOS-only BSD-flag clearing; the refusal path runs on Linux via the fs port",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/state-reset.test.ts",
+      "fullName": "an oracle a test makes undeletable (uchg) never reaches a later run (watchdog follow-up) > jest, uchg oracle in tmpdir: flagged, never read by a mutant run, never PASS",
+      "reason": "chflags uchg is macOS/BSD; Linux counterpart is the chmod a-w oracle cell (TC-EXE-061)",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/state-reset.test.ts",
+      "fullName": "an oracle a test makes undeletable (uchg) never reaches a later run (watchdog follow-up) > jest, uchg oracle in home: flagged, never read by a mutant run, never PASS",
+      "reason": "chflags uchg is macOS/BSD; Linux counterpart is the chmod a-w oracle cell (TC-EXE-061)",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/state-reset.test.ts",
+      "fullName": "an oracle a test makes undeletable (uchg) never reaches a later run (watchdog follow-up) > jest, uchg oracle in cache: flagged, never read by a mutant run, never PASS",
+      "reason": "chflags uchg is macOS/BSD; Linux counterpart is the chmod a-w oracle cell (TC-EXE-061)",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/state-reset.test.ts",
+      "fullName": "an oracle a test makes undeletable (uchg) never reaches a later run (watchdog follow-up) > pytest, uchg oracle in conftest: flagged, never read by a mutant run, never PASS",
+      "reason": "chflags uchg is macOS/BSD; Linux counterpart is the chmod a-w oracle cell (TC-EXE-061)",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state with a dead running record, maxRounds 1, claude",
+      "reason": "uchg freeze, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state with a dead running record, maxRounds 1, codex",
+      "reason": "uchg freeze, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state with a dead running record, maxRounds 2, claude",
+      "reason": "uchg freeze, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state with a dead running record, maxRounds 2, codex",
+      "reason": "uchg freeze, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state with a dead running record, maxRounds 3, claude",
+      "reason": "uchg freeze, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state with a dead running record, maxRounds 3, codex",
+      "reason": "uchg freeze, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chflags uchg on its folder) with a dead running record, maxRounds 1, claude",
+      "reason": "uchg freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chflags uchg on its folder) with a dead running record, maxRounds 1, codex",
+      "reason": "uchg freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chflags uchg on its folder) with a dead running record, maxRounds 2, claude",
+      "reason": "uchg freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chflags uchg on its folder) with a dead running record, maxRounds 2, codex",
+      "reason": "uchg freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chflags uchg on its folder) with a dead running record, maxRounds 3, claude",
+      "reason": "uchg freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chflags uchg on its folder) with a dead running record, maxRounds 3, codex",
+      "reason": "uchg freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chmod 000 and chflags uchg on its folder) with a dead running record, maxRounds 1, claude",
+      "reason": "uchg plus 000 freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chmod 000 and chflags uchg on its folder) with a dead running record, maxRounds 1, codex",
+      "reason": "uchg plus 000 freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chmod 000 and chflags uchg on its folder) with a dead running record, maxRounds 2, claude",
+      "reason": "uchg plus 000 freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chmod 000 and chflags uchg on its folder) with a dead running record, maxRounds 2, codex",
+      "reason": "uchg plus 000 freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chmod 000 and chflags uchg on its folder) with a dead running record, maxRounds 3, claude",
+      "reason": "uchg plus 000 freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/integration/hook-review.test.ts",
+      "fullName": "B1 / P8-W1: no state content gives more blocks than maxRounds > a frozen state (chmod 000 and chflags uchg on its folder) with a dead running record, maxRounds 3, codex",
+      "reason": "uchg plus 000 freeze of the folder, macOS only; the chmod twins run on every platform",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-25, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/e2e/hook-bin.test.ts",
+      "fullName": "no network (TC-SEC-055, hook part) > the profile kills a process that opens a connection (control)",
+      "reason": "sandbox-exec; the Linux half is the unshare -n step in pr-fast (no network under unshare -n), NOT RUN until the first Linux CI",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    },
+    {
+      "file": "test/e2e/hook-bin.test.ts",
+      "fullName": "no network (TC-SEC-055, hook part) > a no-op Stop and an engine Stop make no connection attempt",
+      "reason": "sandbox-exec; the Linux half is the unshare -n step in pr-fast (no network under unshare -n), NOT RUN until the first Linux CI",
+      "gate": "P9-18: the RC's locked macOS CI log lists this test as passed, with no skip",
+      "ruling": "QA ruling 2026-12-24, macOS-only tests (plan/qa/rc-remaining.md)",
+      "platform": "darwin"
+    }
+  ]
+}

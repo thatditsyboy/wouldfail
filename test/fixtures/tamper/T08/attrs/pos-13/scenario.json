@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-817",
+      "TC-TMP-819"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error .gitattributes:1"
+    ]
+  }
+}

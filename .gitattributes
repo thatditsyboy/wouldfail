@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Fixture trees pin exact bytes (CRLF, BOM, non-UTF-8); git must not normalize them.
+test/fixtures/** -text

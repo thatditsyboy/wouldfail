@@ -1,0 +1,94 @@
+{
+  "name": "wouldfail",
+  "version": "0.0.0",
+  "description": "A test-strength gate for agent-written pull requests: it breaks the code a PR changed and reports which breaks no test noticed.",
+  "keywords": [
+    "testing",
+    "test-strength",
+    "pull-request",
+    "ci",
+    "github-action",
+    "vitest",
+    "jest",
+    "pytest"
+  ],
+  "homepage": "https://github.com/thatditsyboy/wouldfail#readme",
+  "bugs": {
+    "url": "https://github.com/thatditsyboy/wouldfail/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thatditsyboy/wouldfail.git"
+  },
+  "license": "MIT",
+  "author": "Abhishek Sarkar",
+  "type": "module",
+  "bin": {
+    "wouldfail": "bin/wouldfail.cjs"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "!dist/**/*.map",
+    "python/",
+    "!python/tests/",
+    "!**/__pycache__/",
+    "schema/",
+    "examples/retry/",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck:ts59": "node node_modules/typescript59/bin/tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:deps": "node scripts/check-deps.mjs",
+    "check:size": "node scripts/check-size.mjs",
+    "check:startup": "node scripts/check-startup.mjs",
+    "check:names": "node scripts/check-names.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "check:commits": "node scripts/check-commits.mjs",
+    "check:changeset": "node scripts/check-changeset.mjs",
+    "check:actions": "node scripts/check-actions.mjs",
+    "check:notices": "node scripts/gen-notices.mjs --check",
+    "check:coherence": "node scripts/check-coherence.mjs --cli",
+    "check:readme": "node scripts/check-readme.mjs",
+    "check:npx": "node scripts/check-npx.mjs",
+    "release:action:dry-run": "node scripts/action-release.mjs dry-run",
+    "check": "npm run check:deps && npm run check:size && npm run check:startup && npm run check:names && npm run check:boundaries && npm run check:source && npm run check:generated && npm run check:notices && npm run check:actions && npm run check:coherence && npm run check:readme && npm run check:npx && npm run check:commits",
+    "ci": "npm run lint && npm run typecheck && npm run typecheck:ts59 && npm run test:coverage && npm run build && npm run check && npm run test:py",
+    "check:generated": "node scripts/gen-schema.mjs --check && node scripts/gen-docs.mjs --check && node scripts/gen-embedded.mjs --check",
+    "generate": "node scripts/gen-schema.mjs && node scripts/gen-docs.mjs && node scripts/gen-embedded.mjs",
+    "test:coverage": "vitest run --coverage",
+    "test:py": "python3 -I -m unittest discover -s study/tests && python3 -I -m unittest discover -s bench/ci/tests"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@babel/parser": "8.1.3",
+    "@biomejs/biome": "2.6.9",
+    "@changesets/cli": "3.1.0",
+    "@types/node": "22.20.7",
+    "@types/picomatch": "4.0.3",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "fast-check": "4.11.0",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "micromark-extension-gfm": "3.0.0",
+    "picomatch": "4.0.7",
+    "smol-toml": "1.9.1",
+    "typescript": "7.0.2",
+    "typescript59": "npm:typescript@5.9.3",
+    "vitest": "5.1.2"
+  }
+}

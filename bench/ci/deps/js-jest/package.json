@@ -1,0 +1,8 @@
+{
+  "name": "bench-ci-deps-jest",
+  "private": true,
+  "description": "Runner deps for fx-jest-js (jest 29.7.0), the runner subset of bench/corpus/run.sh deps.",
+  "devDependencies": {
+    "jest": "29.7.0"
+  }
+}

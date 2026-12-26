@@ -1,0 +1,6 @@
+{
+  "detail": "not valid utf-8: invalid continuation byte",
+  "mutants": [],
+  "ok": true,
+  "skipped": "encoding"
+}

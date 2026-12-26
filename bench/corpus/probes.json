@@ -1,0 +1,828 @@
+{
+ "_comment": "Hand-written probe mutants that validate ground-truth.json independently of any tool. Each probe replaces the first occurrence of `find` on `line` (agent-pr head, markers stripped) with `replace`, runs the FULL test command, and expects killed | survived | timeout. Run: python3 -I harness/oracle.py",
+ "fx-vitest-ts": [
+  [
+   "src/backoff.ts",
+   8,
+   ">=",
+   ">",
+   "killed"
+  ],
+  [
+   "src/backoff.ts",
+   8,
+   ">=",
+   "<",
+   "killed"
+  ],
+  [
+   "src/backoff.ts",
+   9,
+   " * ",
+   " / ",
+   "killed"
+  ],
+  [
+   "src/backoff.ts",
+   10,
+   "raw > opts",
+   "raw >= opts",
+   "survived"
+  ],
+  [
+   "src/backoff.ts",
+   10,
+   "raw > opts",
+   "raw < opts",
+   "killed"
+  ],
+  [
+   "src/backoff.ts",
+   11,
+   "return raw",
+   "return 0",
+   "killed"
+  ],
+  [
+   "src/backoff.ts",
+   15,
+   " * ",
+   " / ",
+   "survived"
+  ],
+  [
+   "src/backoff.ts",
+   16,
+   " - ",
+   " + ",
+   "survived"
+  ],
+  [
+   "src/paging.ts",
+   2,
+   "<=",
+   "<",
+   "timeout"
+  ],
+  [
+   "src/paging.ts",
+   2,
+   "\"perPage must be positive\"",
+   "\"\"",
+   "killed"
+  ],
+  [
+   "src/paging.ts",
+   3,
+   "= 0",
+   "= 1",
+   "killed"
+  ],
+  [
+   "src/paging.ts",
+   5,
+   ">",
+   ">=",
+   "killed"
+  ],
+  [
+   "src/paging.ts",
+   6,
+   " - ",
+   " + ",
+   "timeout"
+  ],
+  [
+   "src/paging.ts",
+   7,
+   " + ",
+   " - ",
+   "killed"
+  ],
+  [
+   "src/paging.ts",
+   9,
+   "return pages",
+   "return 0",
+   "killed"
+  ],
+  [
+   "src/truncate.ts",
+   2,
+   "<=",
+   "<",
+   "survived"
+  ],
+  [
+   "src/truncate.ts",
+   3,
+   " - ",
+   " + ",
+   "survived"
+  ],
+  [
+   "src/truncate.ts",
+   4,
+   "\"~\"",
+   "\"\"",
+   "survived"
+  ],
+  [
+   "src/grade.ts",
+   2,
+   "||",
+   "&&",
+   "survived"
+  ],
+  [
+   "src/grade.ts",
+   4,
+   ">=",
+   ">",
+   "survived"
+  ],
+  [
+   "src/grade.ts",
+   5,
+   ">=",
+   ">",
+   "survived"
+  ],
+  [
+   "src/grade.ts",
+   6,
+   "\"C\"",
+   "\"\"",
+   "survived"
+  ],
+  [
+   "src/duration.ts",
+   2,
+   "<",
+   "<=",
+   "survived"
+  ],
+  [
+   "src/duration.ts",
+   3,
+   " / ",
+   " * ",
+   "killed"
+  ],
+  [
+   "src/duration.ts",
+   4,
+   "<",
+   "<=",
+   "survived"
+  ],
+  [
+   "src/duration.ts",
+   5,
+   " % ",
+   " * ",
+   "survived"
+  ],
+  [
+   "src/quota.ts",
+   2,
+   ">=",
+   ">",
+   "survived"
+  ],
+  [
+   "src/quota.ts",
+   3,
+   " - ",
+   " + ",
+   "survived"
+  ],
+  [
+   "src/limits.ts",
+   1,
+   "strict = false",
+   "strict = true",
+   "killed"
+  ],
+  [
+   "src/limits.ts",
+   2,
+   "value > limit",
+   "value >= limit",
+   "survived"
+  ],
+  [
+   "src/limits.ts",
+   2,
+   "strict && ",
+   "",
+   "killed"
+  ],
+  [
+   "src/limits.ts",
+   4,
+   "overflow?.push(value);",
+   "",
+   "survived"
+  ],
+  [
+   "src/eligibility.ts",
+   9,
+   "<= 40 &&",
+   "<= 40 ||",
+   "survived"
+  ],
+  [
+   "src/eligibility.ts",
+   9,
+   "<= 40",
+   "< 40",
+   "killed"
+  ],
+  [
+   "src/stats.ts",
+   2,
+   "===",
+   "!==",
+   "survived"
+  ],
+  [
+   "src/stats.ts",
+   4,
+   "+=",
+   "-=",
+   "survived"
+  ],
+  [
+   "src/stats.ts",
+   6,
+   " / ",
+   " * ",
+   "survived"
+  ],
+  [
+   "src/paging.ts",
+   2,
+   "<= 0",
+   "<= 1",
+   "killed"
+  ],
+  [
+   "src/duration.ts",
+   3,
+   "/ 1000",
+   "/ 1001",
+   "survived"
+  ],
+  [
+   "src/backoff.ts",
+   9,
+   "2 **",
+   "3 **",
+   "killed"
+  ],
+  [
+   "src/paging.ts",
+   5,
+   "> 0",
+   "> 1",
+   "killed"
+  ]
+ ],
+ "fx-jest-js": [
+  [
+   "src/inventory.js",
+   4,
+   "<=",
+   "<",
+   "killed"
+  ],
+  [
+   "src/inventory.js",
+   4,
+   "<=",
+   ">",
+   "killed"
+  ],
+  [
+   "src/inventory.js",
+   5,
+   ">",
+   ">=",
+   "killed"
+  ],
+  [
+   "src/inventory.js",
+   5,
+   "ok: false",
+   "ok: true",
+   "killed"
+  ],
+  [
+   "src/inventory.js",
+   6,
+   " - ",
+   " + ",
+   "killed"
+  ],
+  [
+   "src/levels.js",
+   5,
+   ">",
+   ">=",
+   "survived"
+  ],
+  [
+   "src/levels.js",
+   5,
+   ">",
+   "<=",
+   "killed"
+  ],
+  [
+   "src/levels.js",
+   6,
+   "<",
+   "<=",
+   "survived"
+  ],
+  [
+   "src/levels.js",
+   6,
+   "<",
+   ">=",
+   "killed"
+  ],
+  [
+   "src/paging.js",
+   4,
+   "<=",
+   "<",
+   "timeout"
+  ],
+  [
+   "src/paging.js",
+   5,
+   "= 0",
+   "= 1",
+   "killed"
+  ],
+  [
+   "src/paging.js",
+   7,
+   ">",
+   ">=",
+   "killed"
+  ],
+  [
+   "src/paging.js",
+   8,
+   " - ",
+   " + ",
+   "timeout"
+  ],
+  [
+   "src/paging.js",
+   9,
+   " + ",
+   " - ",
+   "killed"
+  ],
+  [
+   "src/paging.js",
+   11,
+   "return pages",
+   "return 0",
+   "killed"
+  ],
+  [
+   "src/temperature.js",
+   4,
+   "||",
+   "&&",
+   "survived"
+  ],
+  [
+   "src/temperature.js",
+   5,
+   " + ",
+   " - ",
+   "survived"
+  ],
+  [
+   "src/mask.js",
+   4,
+   "'@'",
+   "'#'",
+   "survived"
+  ],
+  [
+   "src/mask.js",
+   5,
+   "<=",
+   "<",
+   "survived"
+  ],
+  [
+   "src/mask.js",
+   6,
+   "email[0] + ",
+   "",
+   "survived"
+  ],
+  [
+   "src/retry.js",
+   5,
+   "return true",
+   "return false",
+   "survived"
+  ],
+  [
+   "src/retry.js",
+   5,
+   "===",
+   "!==",
+   "killed"
+  ],
+  [
+   "src/shipping.js",
+   6,
+   "<= 40 &&",
+   "<= 40 ||",
+   "survived"
+  ],
+  [
+   "src/shipping.js",
+   6,
+   "<= 40",
+   "< 40",
+   "killed"
+  ],
+  [
+   "src/report.js",
+   4,
+   "===",
+   "!==",
+   "survived"
+  ],
+  [
+   "src/report.js",
+   5,
+   " + ",
+   " - ",
+   "survived"
+  ],
+  [
+   "src/report.js",
+   7,
+   "rows, total",
+   "",
+   "survived"
+  ],
+  [
+   "src/table.js",
+   5,
+   ">",
+   ">=",
+   "survived"
+  ],
+  [
+   "src/table.js",
+   6,
+   "padEnd",
+   "padStart",
+   "killed"
+  ],
+  [
+   "src/table.js",
+   10,
+   "'|'",
+   "''",
+   "killed"
+  ],
+  [
+   "src/paging.js",
+   4,
+   "<= 0",
+   "<= 1",
+   "killed"
+  ],
+  [
+   "src/inventory.js",
+   4,
+   "<= 0",
+   "<= 1",
+   "killed"
+  ],
+  [
+   "src/levels.js",
+   5,
+   "> 10",
+   "> 11",
+   "killed"
+  ]
+ ],
+ "fx-pytest-py": [
+  [
+   "pkg/backoff.py",
+   5,
+   ">=",
+   ">",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   6,
+   "return None",
+   "return 0",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   7,
+   " * ",
+   " / ",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   8,
+   ">",
+   ">=",
+   "survived"
+  ],
+  [
+   "pkg/backoff.py",
+   8,
+   ">",
+   "<",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   9,
+   "return max_ms",
+   "return None",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   10,
+   "return raw",
+   "return None",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   14,
+   " * ",
+   " / ",
+   "survived"
+  ],
+  [
+   "pkg/backoff.py",
+   15,
+   " - ",
+   " + ",
+   "survived"
+  ],
+  [
+   "pkg/paging.py",
+   2,
+   "<=",
+   "<",
+   "timeout"
+  ],
+  [
+   "pkg/paging.py",
+   3,
+   "\"per_page must be positive\"",
+   "\"XX\"",
+   "killed"
+  ],
+  [
+   "pkg/paging.py",
+   4,
+   "= 0",
+   "= 1",
+   "killed"
+  ],
+  [
+   "pkg/paging.py",
+   6,
+   ">",
+   ">=",
+   "killed"
+  ],
+  [
+   "pkg/paging.py",
+   7,
+   " - ",
+   " + ",
+   "timeout"
+  ],
+  [
+   "pkg/paging.py",
+   8,
+   " + ",
+   " - ",
+   "killed"
+  ],
+  [
+   "pkg/paging.py",
+   9,
+   "return pages",
+   "return None",
+   "killed"
+  ],
+  [
+   "pkg/wrap.py",
+   2,
+   "<=",
+   "<",
+   "survived"
+  ],
+  [
+   "pkg/wrap.py",
+   3,
+   "return text",
+   "return None",
+   "survived"
+  ],
+  [
+   "pkg/wrap.py",
+   4,
+   " - ",
+   " + ",
+   "survived"
+  ],
+  [
+   "pkg/wrap.py",
+   5,
+   "\"~\"",
+   "\"\"",
+   "survived"
+  ],
+  [
+   "pkg/grading.py",
+   2,
+   " or ",
+   " and ",
+   "survived"
+  ],
+  [
+   "pkg/grading.py",
+   3,
+   "\"points out of range\"",
+   "\"\"",
+   "survived"
+  ],
+  [
+   "pkg/grading.py",
+   4,
+   ">=",
+   ">",
+   "survived"
+  ],
+  [
+   "pkg/grading.py",
+   5,
+   "\"A\"",
+   "\"XX\"",
+   "survived"
+  ],
+  [
+   "pkg/grading.py",
+   6,
+   ">=",
+   ">",
+   "survived"
+  ],
+  [
+   "pkg/grading.py",
+   8,
+   "\"C\"",
+   "\"\"",
+   "survived"
+  ],
+  [
+   "pkg/quota.py",
+   2,
+   ">=",
+   ">",
+   "survived"
+  ],
+  [
+   "pkg/quota.py",
+   3,
+   "return 0",
+   "return 1",
+   "survived"
+  ],
+  [
+   "pkg/quota.py",
+   4,
+   " - ",
+   " + ",
+   "survived"
+  ],
+  [
+   "pkg/limits.py",
+   1,
+   "strict=False",
+   "strict=True",
+   "killed"
+  ],
+  [
+   "pkg/limits.py",
+   2,
+   "value > limit",
+   "value >= limit",
+   "survived"
+  ],
+  [
+   "pkg/limits.py",
+   3,
+   "\"value over limit\"",
+   "\"\"",
+   "survived"
+  ],
+  [
+   "pkg/limits.py",
+   5,
+   "is not None",
+   "is None",
+   "killed"
+  ],
+  [
+   "pkg/limits.py",
+   6,
+   "overflow.append(value)",
+   "pass",
+   "survived"
+  ],
+  [
+   "pkg/eligibility.py",
+   4,
+   "<= 40",
+   "<= 41",
+   "survived"
+  ],
+  [
+   "pkg/eligibility.py",
+   4,
+   "<= 40",
+   "< 40",
+   "killed"
+  ],
+  [
+   "pkg/stats.py",
+   2,
+   "==",
+   "!=",
+   "survived"
+  ],
+  [
+   "pkg/stats.py",
+   3,
+   "return 0",
+   "return 1",
+   "survived"
+  ],
+  [
+   "pkg/stats.py",
+   4,
+   "= 0",
+   "= 1",
+   "survived"
+  ],
+  [
+   "pkg/stats.py",
+   6,
+   "+=",
+   "-=",
+   "survived"
+  ],
+  [
+   "pkg/stats.py",
+   7,
+   " / ",
+   " * ",
+   "survived"
+  ],
+  [
+   "pkg/paging.py",
+   2,
+   "<= 0",
+   "<= 1",
+   "killed"
+  ],
+  [
+   "pkg/backoff.py",
+   7,
+   "2**",
+   "3**",
+   "killed"
+  ]
+ ]
+}

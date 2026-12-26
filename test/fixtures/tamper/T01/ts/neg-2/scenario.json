@@ -1,0 +1,16 @@
+{
+  "context": "cli",
+  "git": {
+    "headRenames": {
+      "test/billing.test.ts": "test/limits.test.ts"
+    }
+  },
+  "expect": {
+    "tc": [
+      "TC-TMP-118",
+      "TC-TMP-012"
+    ],
+    "polarity": "neg",
+    "tamper": []
+  }
+}

@@ -1,0 +1,81 @@
+name: wouldfail
+description: A test-strength gate for pull requests. It breaks the code a PR changed and reports which breaks no test noticed.
+author: Abhishek Sarkar
+branding:
+  icon: shield
+  color: gray-dark
+inputs:
+  mode:
+    description: "precheck | analyze | report | badge. precheck and analyze run in the read-only job (precheck before any install step); report and badge each run in their own job with no checkout."
+    required: true
+  gate-mode:
+    description: "analyze: observe | gate. Unset means the base-ref config `mode`, else observe. May only tighten the base-ref policy."
+    required: false
+  fail-on:
+    description: "analyze: fail | warn. Lowest verdict that fails the job in gate mode. May only tighten the base-ref policy."
+    required: false
+  warn-below:
+    description: "analyze: score below this is warn (`80` or `0.8`). May only tighten the base-ref policy."
+    required: false
+  fail-below:
+    description: "analyze: score below this is fail (`60` or `0.6`). May only tighten the base-ref policy."
+    required: false
+  min-mutants:
+    description: "analyze: fewest scored mutants for a score verdict. May only tighten (lower) the base-ref policy."
+    required: false
+  max-mutants:
+    description: "analyze: most mutants per run (1-1000). May only tighten (raise) the base-ref policy."
+    required: false
+  budget:
+    description: "analyze: wall-clock budget in seconds (10-3600). May only tighten (raise) the base-ref policy."
+    required: false
+  fail-on-error:
+    description: "analyze: true fails the job in gate mode on an environment error the change did not cause. Repo-caused and internal errors fail a gate regardless."
+    required: false
+    default: "false"
+  annotations:
+    description: "analyze: true | false. Line annotations for survivors and tamper errors (at most 10 each)."
+    required: false
+    default: "true"
+  working-directory:
+    description: "analyze and precheck: directory inside the workspace to run in (monorepos)."
+    required: false
+    default: "."
+  comment:
+    description: "report: true | false. Post or update the sticky PR comment."
+    required: false
+    default: "true"
+  badge-branch:
+    description: "badge: branch that holds history.json and badge.json. Never the default branch or a branch under .github/."
+    required: false
+    default: wouldfail-data
+  github-token:
+    description: "report and badge only: the workflow token, `github.token` in an expression. precheck and analyze never use a token."
+    required: false
+  run-nonce:
+    description: "report and badge only: the analyze job's `run-nonce` output. Only a results.json that carries it is used; anything else is NOT MEASURED."
+    required: false
+outputs:
+  verdict:
+    description: "analyze: pass | warn | fail | unmeasured | error (summary.verdict). Advisory: produced inside the PR's own job."
+  error-class:
+    description: "analyze: repo | environment | usage | internal when verdict is error, else empty."
+  score:
+    description: "analyze: caught / scored as a fraction 0-1, or empty when nothing was scored."
+  caught:
+    description: "analyze: mutants caught (killed or timed out)."
+  scored:
+    description: "analyze: mutants scored."
+  survived:
+    description: "analyze: mutants no test noticed."
+  tamper-errors:
+    description: "analyze: tamper findings at error severity."
+  tamper-warnings:
+    description: "analyze: tamper findings at warn severity."
+  report-path:
+    description: "analyze: `$RUNNER_TEMP/wouldfail/results.json` (expand it in a shell), or empty when nothing was measured."
+  run-nonce:
+    description: "precheck and analyze: the nonce written into results.json (`run.nonce`). Pass it to report and badge through a job output."
+runs:
+  using: node24
+  main: dist/index.mjs

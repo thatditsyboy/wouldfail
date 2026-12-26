@@ -1,0 +1,87 @@
+# The bench-corpus job (PLAN §6.3 Track B, TC-BEN-100, TC-BEN-119), enabled at Phase 3 from
+# bench/ci/bench-corpus.yml. Locked in .github/workflows/actions.lock (`node scripts/lock-actions.mjs`).
+# Every action below is SHA-pinned; checkout, setup-node and setup-python use the same pins as ci.yml.
+name: bench-corpus
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Phase gate (2-10); decides which BT rows are measured and gated"
+        required: true
+        type: choice
+        options: ["2", "3", "4", "5", "6", "7", "8", "9", "10"]
+      mode:
+        description: "gate blocks on a failing or missing due row; informational never blocks"
+        required: true
+        type: choice
+        options: ["gate", "informational"]
+  pull_request:
+    paths:
+      - "src/**"
+      - "python/**"
+      - "bin/**"
+      - "bench/ci/**"
+      - "bench/corpus/**"
+
+# REL-12: no default token scopes.
+permissions: {}
+
+concurrency:
+  group: bench-corpus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bench-corpus:
+    name: bench-corpus (BT-1..BT-18 on ubuntu-24.04)
+    # Not on pull requests while the repository is private; by hand it always runs.
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.visibility == 'public'
+    # R8 claims machine. The timing gate is the macOS reference run (bench/ci/README.md); here timing
+    # rows are recorded for claims and every other row gates.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      # Inputs reach the scripts through the environment only (never interpolated into run:).
+      INPUT_PHASE: ${{ inputs.phase }}
+      INPUT_MODE: ${{ inputs.mode }}
+      DEFAULT_PHASE: ${{ vars.BENCH_PHASE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install dev dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: BT report tests (synthetic reports and the harness wiring)
+        run: python3 -I -m unittest discover -s bench/ci/tests -v
+      - name: Measure the beat list
+        id: gate
+        env:
+          BENCH_PYTHON: python3.12
+        run: |
+          set -euo pipefail
+          phase="${INPUT_PHASE:-${DEFAULT_PHASE:-3}}"
+          mode="${INPUT_MODE:-informational}"
+          out="$RUNNER_TEMP/bench-results/$(date -u +%Y-%m-%d)-ph${phase}-ci-4vcpu"
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+          bash bench/ci/run-gate.sh --phase "$phase" --machine ci-4vcpu --mode "$mode" --out "$out"
+      - name: Report to the job summary
+        if: always() && steps.gate.outputs.out != ''
+        env:
+          OUT: ${{ steps.gate.outputs.out }}
+        run: |
+          if [ -f "$OUT/bt-report.md" ]; then cat "$OUT/bt-report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Keep the scorecard and raw logs (committed under bench/results/<date>/ by the gate owner)
+        if: always() && steps.gate.outputs.out != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-results
+          path: ${{ steps.gate.outputs.out }}
+          retention-days: 30

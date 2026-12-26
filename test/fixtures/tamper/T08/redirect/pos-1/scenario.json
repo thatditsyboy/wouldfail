@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-23"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.redirect error jest.config.js:3"
+    ]
+  }
+}

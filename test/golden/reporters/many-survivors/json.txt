@@ -1,0 +1,1668 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "wouldfail",
+    "version": "0.0.0"
+  },
+  "run": {
+    "range": {
+      "input": "main...feature",
+      "kind": "merge-base",
+      "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "defaultBranch": "main"
+    },
+    "mode": "gate",
+    "failOn": "fail",
+    "failOnUnmeasured": false,
+    "context": "cli",
+    "policySource": "worktree",
+    "seed": 42,
+    "thresholds": {
+      "warnBelow": 0.8,
+      "failBelow": 0.6,
+      "minMutants": 5,
+      "fileFloor": "warn"
+    },
+    "caps": {
+      "maxMutants": 50,
+      "maxMutantsPerLine": 2,
+      "budgetSec": 300
+    },
+    "concurrency": 2,
+    "packages": [
+      {
+        "root": ".",
+        "runner": "vitest",
+        "runnerVersion": "3.2.4",
+        "selection": "related"
+      }
+    ],
+    "node": "node 22.18.0",
+    "python": null,
+    "pythonVersion": null,
+    "platform": "darwin-arm64",
+    "candidates": 40,
+    "sampled": false,
+    "incomplete": false,
+    "canaries": {
+      "count": 2,
+      "passed": 2
+    },
+    "anomalies": 0,
+    "staleEquivalents": [],
+    "linesSampled": {
+      "mutated": 40,
+      "total": 40
+    },
+    "filesSampled": {
+      "sampled": 1,
+      "total": 1
+    },
+    "linesSkipped": {
+      "assertion": 0,
+      "import": 0,
+      "literal-constant": 0,
+      "logging": 0,
+      "type-only": 0
+    },
+    "notRunReason": null,
+    "startedAt": "2026-12-11T10:00:00.000Z",
+    "noBail": false,
+    "changedTests": [],
+    "nonce": null
+  },
+  "summary": {
+    "verdict": "fail",
+    "scoreVerdict": "fail",
+    "tamperVerdict": "warn",
+    "floorVerdict": "warn",
+    "score": 0,
+    "caught": 0,
+    "scored": 40,
+    "counts": {
+      "killed": 0,
+      "timeout": 0,
+      "survived": 40,
+      "uncovered": 0
+    },
+    "excluded": {
+      "invalid": 0,
+      "ignored": 0,
+      "equivalent": 0,
+      "notRun": 0
+    },
+    "tamper": {
+      "errors": 0,
+      "warnings": 8
+    },
+    "exitCode": 1,
+    "error": null
+  },
+  "files": [
+    {
+      "path": "src/retry.ts",
+      "role": "source",
+      "language": "ts",
+      "changedLines": 40,
+      "mutants": 40,
+      "caught": 0,
+      "scored": 40,
+      "floor": "warn",
+      "floorReason": "0/40 caught",
+      "noMutantReason": null,
+      "unmeasuredReason": null,
+      "unsampledLines": [],
+      "skippedLines": []
+    }
+  ],
+  "skipped": [],
+  "unmutated": [],
+  "notSampled": [],
+  "mutants": [
+    {
+      "id": "m1",
+      "fingerprint": "src/retry.ts#boundary#00000001",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 11,
+      "anchor": {
+        "line": 1,
+        "endLine": 1
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a0 < b) {",
+        "mutated": "if (a0 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m2",
+      "fingerprint": "src/retry.ts#boundary#00000002",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 2,
+      "column": 10,
+      "endLine": 2,
+      "endColumn": 11,
+      "anchor": {
+        "line": 2,
+        "endLine": 2
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a1 < b) {",
+        "mutated": "if (a1 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m3",
+      "fingerprint": "src/retry.ts#boundary#00000003",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 3,
+      "column": 10,
+      "endLine": 3,
+      "endColumn": 11,
+      "anchor": {
+        "line": 3,
+        "endLine": 3
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a2 < b) {",
+        "mutated": "if (a2 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m4",
+      "fingerprint": "src/retry.ts#boundary#00000004",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 4,
+      "column": 10,
+      "endLine": 4,
+      "endColumn": 11,
+      "anchor": {
+        "line": 4,
+        "endLine": 4
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a3 < b) {",
+        "mutated": "if (a3 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m5",
+      "fingerprint": "src/retry.ts#boundary#00000005",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 5,
+      "column": 10,
+      "endLine": 5,
+      "endColumn": 11,
+      "anchor": {
+        "line": 5,
+        "endLine": 5
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a4 < b) {",
+        "mutated": "if (a4 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m6",
+      "fingerprint": "src/retry.ts#boundary#00000006",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 6,
+      "column": 10,
+      "endLine": 6,
+      "endColumn": 11,
+      "anchor": {
+        "line": 6,
+        "endLine": 6
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a5 < b) {",
+        "mutated": "if (a5 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m7",
+      "fingerprint": "src/retry.ts#boundary#00000007",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 7,
+      "column": 10,
+      "endLine": 7,
+      "endColumn": 11,
+      "anchor": {
+        "line": 7,
+        "endLine": 7
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a6 < b) {",
+        "mutated": "if (a6 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m8",
+      "fingerprint": "src/retry.ts#boundary#00000008",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 8,
+      "column": 10,
+      "endLine": 8,
+      "endColumn": 11,
+      "anchor": {
+        "line": 8,
+        "endLine": 8
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a7 < b) {",
+        "mutated": "if (a7 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m9",
+      "fingerprint": "src/retry.ts#boundary#00000009",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 9,
+      "column": 10,
+      "endLine": 9,
+      "endColumn": 11,
+      "anchor": {
+        "line": 9,
+        "endLine": 9
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a8 < b) {",
+        "mutated": "if (a8 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m10",
+      "fingerprint": "src/retry.ts#boundary#0000000a",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 10,
+      "column": 10,
+      "endLine": 10,
+      "endColumn": 11,
+      "anchor": {
+        "line": 10,
+        "endLine": 10
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a9 < b) {",
+        "mutated": "if (a9 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m11",
+      "fingerprint": "src/retry.ts#boundary#0000000b",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 11,
+      "column": 10,
+      "endLine": 11,
+      "endColumn": 11,
+      "anchor": {
+        "line": 11,
+        "endLine": 11
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a10 < b) {",
+        "mutated": "if (a10 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m12",
+      "fingerprint": "src/retry.ts#boundary#0000000c",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 12,
+      "column": 10,
+      "endLine": 12,
+      "endColumn": 11,
+      "anchor": {
+        "line": 12,
+        "endLine": 12
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a11 < b) {",
+        "mutated": "if (a11 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m13",
+      "fingerprint": "src/retry.ts#boundary#0000000d",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 13,
+      "column": 10,
+      "endLine": 13,
+      "endColumn": 11,
+      "anchor": {
+        "line": 13,
+        "endLine": 13
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a12 < b) {",
+        "mutated": "if (a12 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m14",
+      "fingerprint": "src/retry.ts#boundary#0000000e",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 14,
+      "column": 10,
+      "endLine": 14,
+      "endColumn": 11,
+      "anchor": {
+        "line": 14,
+        "endLine": 14
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a13 < b) {",
+        "mutated": "if (a13 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m15",
+      "fingerprint": "src/retry.ts#boundary#0000000f",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 15,
+      "column": 10,
+      "endLine": 15,
+      "endColumn": 11,
+      "anchor": {
+        "line": 15,
+        "endLine": 15
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a14 < b) {",
+        "mutated": "if (a14 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m16",
+      "fingerprint": "src/retry.ts#boundary#00000010",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 16,
+      "column": 10,
+      "endLine": 16,
+      "endColumn": 11,
+      "anchor": {
+        "line": 16,
+        "endLine": 16
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a15 < b) {",
+        "mutated": "if (a15 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m17",
+      "fingerprint": "src/retry.ts#boundary#00000011",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 17,
+      "column": 10,
+      "endLine": 17,
+      "endColumn": 11,
+      "anchor": {
+        "line": 17,
+        "endLine": 17
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a16 < b) {",
+        "mutated": "if (a16 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m18",
+      "fingerprint": "src/retry.ts#boundary#00000012",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 18,
+      "column": 10,
+      "endLine": 18,
+      "endColumn": 11,
+      "anchor": {
+        "line": 18,
+        "endLine": 18
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a17 < b) {",
+        "mutated": "if (a17 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m19",
+      "fingerprint": "src/retry.ts#boundary#00000013",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 19,
+      "column": 10,
+      "endLine": 19,
+      "endColumn": 11,
+      "anchor": {
+        "line": 19,
+        "endLine": 19
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a18 < b) {",
+        "mutated": "if (a18 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m20",
+      "fingerprint": "src/retry.ts#boundary#00000014",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 20,
+      "column": 10,
+      "endLine": 20,
+      "endColumn": 11,
+      "anchor": {
+        "line": 20,
+        "endLine": 20
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a19 < b) {",
+        "mutated": "if (a19 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m21",
+      "fingerprint": "src/retry.ts#boundary#00000015",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 21,
+      "column": 10,
+      "endLine": 21,
+      "endColumn": 11,
+      "anchor": {
+        "line": 21,
+        "endLine": 21
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a20 < b) {",
+        "mutated": "if (a20 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m22",
+      "fingerprint": "src/retry.ts#boundary#00000016",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 22,
+      "column": 10,
+      "endLine": 22,
+      "endColumn": 11,
+      "anchor": {
+        "line": 22,
+        "endLine": 22
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a21 < b) {",
+        "mutated": "if (a21 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m23",
+      "fingerprint": "src/retry.ts#boundary#00000017",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 23,
+      "column": 10,
+      "endLine": 23,
+      "endColumn": 11,
+      "anchor": {
+        "line": 23,
+        "endLine": 23
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a22 < b) {",
+        "mutated": "if (a22 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m24",
+      "fingerprint": "src/retry.ts#boundary#00000018",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 24,
+      "column": 10,
+      "endLine": 24,
+      "endColumn": 11,
+      "anchor": {
+        "line": 24,
+        "endLine": 24
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a23 < b) {",
+        "mutated": "if (a23 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m25",
+      "fingerprint": "src/retry.ts#boundary#00000019",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 25,
+      "column": 10,
+      "endLine": 25,
+      "endColumn": 11,
+      "anchor": {
+        "line": 25,
+        "endLine": 25
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a24 < b) {",
+        "mutated": "if (a24 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m26",
+      "fingerprint": "src/retry.ts#boundary#0000001a",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 26,
+      "column": 10,
+      "endLine": 26,
+      "endColumn": 11,
+      "anchor": {
+        "line": 26,
+        "endLine": 26
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a25 < b) {",
+        "mutated": "if (a25 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m27",
+      "fingerprint": "src/retry.ts#boundary#0000001b",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 27,
+      "column": 10,
+      "endLine": 27,
+      "endColumn": 11,
+      "anchor": {
+        "line": 27,
+        "endLine": 27
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a26 < b) {",
+        "mutated": "if (a26 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m28",
+      "fingerprint": "src/retry.ts#boundary#0000001c",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 28,
+      "column": 10,
+      "endLine": 28,
+      "endColumn": 11,
+      "anchor": {
+        "line": 28,
+        "endLine": 28
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a27 < b) {",
+        "mutated": "if (a27 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m29",
+      "fingerprint": "src/retry.ts#boundary#0000001d",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 29,
+      "column": 10,
+      "endLine": 29,
+      "endColumn": 11,
+      "anchor": {
+        "line": 29,
+        "endLine": 29
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a28 < b) {",
+        "mutated": "if (a28 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m30",
+      "fingerprint": "src/retry.ts#boundary#0000001e",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 30,
+      "column": 10,
+      "endLine": 30,
+      "endColumn": 11,
+      "anchor": {
+        "line": 30,
+        "endLine": 30
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a29 < b) {",
+        "mutated": "if (a29 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m31",
+      "fingerprint": "src/retry.ts#boundary#0000001f",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 31,
+      "column": 10,
+      "endLine": 31,
+      "endColumn": 11,
+      "anchor": {
+        "line": 31,
+        "endLine": 31
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a30 < b) {",
+        "mutated": "if (a30 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m32",
+      "fingerprint": "src/retry.ts#boundary#00000020",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 32,
+      "column": 10,
+      "endLine": 32,
+      "endColumn": 11,
+      "anchor": {
+        "line": 32,
+        "endLine": 32
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a31 < b) {",
+        "mutated": "if (a31 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m33",
+      "fingerprint": "src/retry.ts#boundary#00000021",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 33,
+      "column": 10,
+      "endLine": 33,
+      "endColumn": 11,
+      "anchor": {
+        "line": 33,
+        "endLine": 33
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a32 < b) {",
+        "mutated": "if (a32 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m34",
+      "fingerprint": "src/retry.ts#boundary#00000022",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 34,
+      "column": 10,
+      "endLine": 34,
+      "endColumn": 11,
+      "anchor": {
+        "line": 34,
+        "endLine": 34
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a33 < b) {",
+        "mutated": "if (a33 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m35",
+      "fingerprint": "src/retry.ts#boundary#00000023",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 35,
+      "column": 10,
+      "endLine": 35,
+      "endColumn": 11,
+      "anchor": {
+        "line": 35,
+        "endLine": 35
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a34 < b) {",
+        "mutated": "if (a34 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m36",
+      "fingerprint": "src/retry.ts#boundary#00000024",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 36,
+      "column": 10,
+      "endLine": 36,
+      "endColumn": 11,
+      "anchor": {
+        "line": 36,
+        "endLine": 36
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a35 < b) {",
+        "mutated": "if (a35 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m37",
+      "fingerprint": "src/retry.ts#boundary#00000025",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 37,
+      "column": 10,
+      "endLine": 37,
+      "endColumn": 11,
+      "anchor": {
+        "line": 37,
+        "endLine": 37
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a36 < b) {",
+        "mutated": "if (a36 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m38",
+      "fingerprint": "src/retry.ts#boundary#00000026",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 38,
+      "column": 10,
+      "endLine": 38,
+      "endColumn": 11,
+      "anchor": {
+        "line": 38,
+        "endLine": 38
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a37 < b) {",
+        "mutated": "if (a37 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m39",
+      "fingerprint": "src/retry.ts#boundary#00000027",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 39,
+      "column": 10,
+      "endLine": 39,
+      "endColumn": 11,
+      "anchor": {
+        "line": 39,
+        "endLine": 39
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a38 < b) {",
+        "mutated": "if (a38 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    },
+    {
+      "id": "m40",
+      "fingerprint": "src/retry.ts#boundary#00000028",
+      "file": "src/retry.ts",
+      "package": ".",
+      "function": "nextDelay",
+      "line": 40,
+      "column": 10,
+      "endLine": 40,
+      "endColumn": 11,
+      "anchor": {
+        "line": 40,
+        "endLine": 40
+      },
+      "operator": "boundary",
+      "original": "<",
+      "replacement": "<=",
+      "lineText": {
+        "original": "if (a39 < b) {",
+        "mutated": "if (a39 <= b) {"
+      },
+      "status": "survived",
+      "statusReason": null,
+      "duplicateOf": null,
+      "tests": [
+        "src/retry.test.ts"
+      ],
+      "coveringTests": [],
+      "killedBy": null,
+      "failureMessage": null,
+      "coveringTestsTruncated": false,
+      "failingTests": null,
+      "failingTestsComplete": null,
+      "escalated": false
+    }
+  ],
+  "tamper": [
+    {
+      "rule": "T04",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 100,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T03",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 101,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T04",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 102,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T03",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 103,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T04",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 104,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T03",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 105,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T04",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 106,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    },
+    {
+      "rule": "T03",
+      "severity": "warn",
+      "file": "src/retry.test.ts",
+      "line": 107,
+      "span": "line",
+      "baseLine": null,
+      "message": "new test has no assertion",
+      "evidence": "it(\"handles large attempts\", () => {",
+      "fix": "assert the value the code returns"
+    }
+  ],
+  "timing": {
+    "totalMs": 1000,
+    "phases": {
+      "scope": 10,
+      "generate": 20,
+      "sandbox": 30,
+      "baseline": 40,
+      "mutants": 50,
+      "report": 1
+    },
+    "perMutantMs": {
+      "m1": 100,
+      "m2": 100,
+      "m3": 100,
+      "m4": 100,
+      "m5": 100,
+      "m6": 100,
+      "m7": 100,
+      "m8": 100,
+      "m9": 100,
+      "m10": 100,
+      "m11": 100,
+      "m12": 100,
+      "m13": 100,
+      "m14": 100,
+      "m15": 100,
+      "m16": 100,
+      "m17": 100,
+      "m18": 100,
+      "m19": 100,
+      "m20": 100,
+      "m21": 100,
+      "m22": 100,
+      "m23": 100,
+      "m24": 100,
+      "m25": 100,
+      "m26": 100,
+      "m27": 100,
+      "m28": 100,
+      "m29": 100,
+      "m30": 100,
+      "m31": 100,
+      "m32": 100,
+      "m33": 100,
+      "m34": 100,
+      "m35": 100,
+      "m36": 100,
+      "m37": 100,
+      "m38": 100,
+      "m39": 100,
+      "m40": 100
+    }
+  },
+  "notices": []
+}

@@ -1,0 +1,18 @@
+wouldfail 0.0.0 · main...feature · vitest · seed 42
+scope  1 source file(s) · 6 changed line(s) · 0 test file(s) (tamper only)
+base   tests pass on the unmodified code · canaries 2/2 passed
+
+PASS  test strength 4/5 (80%)
+      score pass (at or above 80%) · tamper pass · file floor pass
+We made 5 small breaks in the code this PR changed. Tests caught 4.
+
+Not noticed: code was broken and every test still passed (1)
+  src/retry.ts
+    survived  src/retry.ts:9:10   *  →  /   arithmetic   ran: src/retry.test.ts
+
+caught 4 · survived 1 · uncovered 0 · timeout 0 · excluded: invalid 0, ignored 0, equivalent 1, not run 0
+
+Next: add assertions that pin the exact behaviour of the lines above.
+      Agent-readable: wouldfail --format agent · Full report: wouldfail report-path
+
+PASS 4/5 (80%) · passes at 80%

@@ -1,0 +1,36 @@
+name: Tamper rule proposal
+description: Propose a new way to detect tests that were weakened, or a change to an existing rule.
+labels: [tamper-rule]
+body:
+  - type: textarea
+    id: pattern
+    attributes:
+      label: The weakening pattern
+      description: A before and after diff of a test or config change that weakens a check without saying so.
+      render: diff
+    validations:
+      required: true
+  - type: textarea
+    id: clean
+    attributes:
+      label: Clean changes that look similar
+      description: Refactors or legitimate edits the rule must not flag. A rule that warns on clean pull requests does not ship.
+    validations:
+      required: true
+  - type: input
+    id: existing
+    attributes:
+      label: Closest existing rule
+      description: T01 to T12, or none. The current rules are listed in docs/suppressing.md.
+    validations:
+      required: false
+  - type: dropdown
+    id: languages
+    attributes:
+      label: Languages
+      multiple: true
+      options:
+        - TypeScript or JavaScript
+        - Python
+    validations:
+      required: true

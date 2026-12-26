@@ -1,0 +1,12 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-812"
+    ],
+    "polarity": "neg",
+    "tamper": [],
+    "note": "testpaths widened and a stricter option: no test file drops out"
+  }
+}

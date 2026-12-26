@@ -1,0 +1,45 @@
+name: Bug report
+description: wouldfail crashed, printed something wrong, or behaved unlike its docs.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems go to a private advisory instead:
+        https://github.com/thatditsyboy/wouldfail/security/advisories/new
+
+        A surviving break you believe cannot change behaviour is a false positive: please use that form.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `npx wouldfail doctor --issue`
+      description: It holds versions and counts only, never paths, environment values or code. It works outside a repository and with a broken config too.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and what you saw. Include the error code (WF-E...) if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: A small repository or a few files that show the problem help most.
+    validations:
+      required: false
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options:
+        - CLI (local)
+        - GitHub Action
+        - Claude Code hook or plugin
+        - Codex hook
+        - Other
+    validations:
+      required: true

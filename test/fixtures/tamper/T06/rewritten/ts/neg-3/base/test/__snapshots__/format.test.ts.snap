@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`formats a row 1`] = `"1"`;
+
+exports[`gone 1`] = `"x"`;

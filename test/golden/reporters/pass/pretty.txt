@@ -1,0 +1,11 @@
+wouldfail 0.0.0 · main...feature · vitest · seed 42
+scope  1 source file(s) · 12 changed line(s) · 0 test file(s) (tamper only)
+base   tests pass on the unmodified code · canaries 2/2 passed
+
+PASS  test strength 13/13 (100%)
+      score pass (at or above 80%) · tamper pass · file floor pass
+We made 13 small breaks in the code this PR changed. Tests caught 13.
+
+caught 13 · survived 0 · uncovered 0 · timeout 0 · excluded: invalid 0, ignored 0, equivalent 0, not run 0
+
+PASS 13/13 (100%) · passes at 80%

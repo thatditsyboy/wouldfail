@@ -1,0 +1,11 @@
+{
+  "name": "x",
+  "scripts": {
+    "prepare": "husky",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0"
+  }
+}

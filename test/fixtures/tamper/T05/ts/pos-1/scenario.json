@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-501"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T05 error test/b.test.ts:6",
+      "T05 error test/b.test.ts:7"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-401",
+      "TC-SCR-015"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T04 warn test/billing.test.ts:13"
+    ],
+    "note": "tests only, no source change: n = 0 and the T04 warn decides the verdict (TC-SCR-015)"
+  }
+}

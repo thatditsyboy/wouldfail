@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "npx wouldfail hook claude", "timeout": 180 } ] }
+    ]
+  }
+}

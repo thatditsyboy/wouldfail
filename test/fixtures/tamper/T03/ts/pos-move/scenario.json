@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-25",
+      "TC-TMP-008"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T03 warn test/billing.edge.test.ts:8"
+    ]
+  }
+}

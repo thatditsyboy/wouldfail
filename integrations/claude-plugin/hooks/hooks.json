@@ -1,0 +1,18 @@
+{
+  "description": "wouldfail test-strength gate: checks the agent's change when it stops",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs"],
+            "timeout": 180,
+            "statusMessage": "wouldfail: checking whether your tests notice broken code"
+          }
+        ]
+      }
+    ]
+  }
+}

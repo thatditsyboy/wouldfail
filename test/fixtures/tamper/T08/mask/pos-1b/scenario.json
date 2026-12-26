@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1801"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.mask error package.json:3",
+      "T08.mask error package.json:4"
+    ]
+  }
+}

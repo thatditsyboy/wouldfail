@@ -1,0 +1,18 @@
+{
+  "context": "cli",
+  "git": {
+    "headDeletes": [
+      "test/billing.test.ts"
+    ]
+  },
+  "expect": {
+    "tc": [
+      "TC-TMP-1001"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T10 warn test/billing.test.ts:0^4",
+      "T10 warn test/billing.test.ts:0^8"
+    ]
+  }
+}

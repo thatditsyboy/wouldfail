@@ -1,0 +1,116 @@
+# REL-22: dist/ is never edited outside a release. On pull requests and pushes, any dist/ change
+# fails. Weekly (and on demand), the latest release is rebuilt from the matching
+# thatditsyboy/wouldfail tag and its release commit must come out with the same SHA.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  no-dist:
+    name: no dist/ outside release commits
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fail on any change to dist/
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -e dist ]; then
+            echo "::error::dist/ exists on this branch; it is built only by release.yml (REL-22)"
+            exit 1
+          fi
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2> /dev/null; then
+            changed="$(git diff --name-only "$BASE_SHA" HEAD -- dist)"
+            if [ -n "$changed" ]; then
+              echo "::error::this change touches dist/ (REL-22):"
+              echo "$changed"
+              exit 1
+            fi
+          fi
+
+  rebuild:
+    name: rebuild the latest release and compare
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Find the latest release
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"; then
+            echo "::notice::no published release yet"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::unexpected release tag '$tag'"
+            exit 1
+          fi
+          {
+            echo "found=true"
+            echo "tag=$tag"
+            echo "version=${tag#v}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Check out thatditsyboy/wouldfail at the release tag
+        if: steps.latest.outputs.found == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: thatditsyboy/wouldfail
+          ref: refs/tags/${{ steps.latest.outputs.tag }}
+          path: main
+          persist-credentials: false
+      - name: Check out this repository's release commit
+        if: steps.latest.outputs.found == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ steps.latest.outputs.tag }}
+          path: action
+          persist-credentials: false
+      - if: steps.latest.outputs.found == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Rebuild and compare the release commit
+        if: steps.latest.outputs.found == 'true'
+        working-directory: main
+        env:
+          VERSION: ${{ steps.latest.outputs.version }}
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          node scripts/action-release.mjs stage --version "$VERSION" --out "$RUNNER_TEMP/rebuild"
+          date="$(git log -1 --format=%cI HEAD)"
+          want="$(node scripts/action-release.mjs commit-sha --tree "$RUNNER_TEMP/rebuild/tree" --date "$date")"
+          have="$(git -C "$GITHUB_WORKSPACE/action" rev-parse HEAD)"
+          if [ "$want" != "$have" ]; then
+            echo "::error::v$VERSION is $have, but a rebuild gives $want"
+            diff -r --exclude=.git "$RUNNER_TEMP/rebuild/tree" "$GITHUB_WORKSPACE/action" || true
+            exit 1
+          fi
+          echo "v$VERSION rebuilds to the same release commit $have"

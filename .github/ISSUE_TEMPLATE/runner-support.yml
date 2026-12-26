@@ -1,0 +1,31 @@
+name: Runner or language support
+description: Ask for a test runner, language or harness wouldfail does not support yet.
+labels: [runner-support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Supported today: vitest and jest for TypeScript and JavaScript, pytest for Python, and any
+        other runner through `--cmd`. If your item is already a roadmap issue, add a 👍 there
+        instead: https://github.com/thatditsyboy/wouldfail/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap
+  - type: input
+    id: runner
+    attributes:
+      label: Runner, language or harness
+      placeholder: node:test, mocha, Go, Gemini CLI, ...
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: How your tests run today
+      description: The test command, the config file it reads, and how it reports results.
+    validations:
+      required: true
+  - type: textarea
+    id: cmd
+    attributes:
+      label: Did `--cmd` work for you?
+      description: If you tried `npx wouldfail --cmd "<your test command>"`, what happened.
+    validations:
+      required: false

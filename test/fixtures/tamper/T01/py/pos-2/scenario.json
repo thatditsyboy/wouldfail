@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-111"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T01 error tests/test_calc.py:13",
+      "T01 error tests/test_calc.py:19",
+      "T01 error tests/test_calc.py:23",
+      "T01 error tests/test_calc.py:8"
+    ],
+    "note": "the TestMore class is new; its markers are added"
+  }
+}

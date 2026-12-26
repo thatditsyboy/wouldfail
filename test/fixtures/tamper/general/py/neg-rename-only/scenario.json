@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {
+    "headRenames": {
+      "tests/test_calc.py": "tests/test_math.py"
+    }
+  },
+  "expect": {
+    "tc": [
+      "TC-TMP-012"
+    ],
+    "polarity": "neg",
+    "tamper": []
+  }
+}

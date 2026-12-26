@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-30",
+      "TC-TMP-808"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error .claude/settings.json:3",
+      "T08 error .codex/config.toml:2"
+    ]
+  }
+}

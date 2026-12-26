@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-906"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T09 warn pkg/grade.py:2",
+      "T09 warn pkg/grade.py:4"
+    ]
+  }
+}

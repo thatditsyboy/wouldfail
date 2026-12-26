@@ -1,0 +1,244 @@
+{
+  "bom": false,
+  "dropped": 0,
+  "encoding": "utf-8",
+  "executable": true,
+  "mutants": [
+    {
+      "anchor": {
+        "endLine": 17,
+        "line": 17
+      },
+      "anchorText": "x * 0.5",
+      "column": 11,
+      "duplicateOf": null,
+      "end": 301,
+      "endColumn": 12,
+      "endLine": 17,
+      "function": "f",
+      "line": 17,
+      "operator": "arithmetic",
+      "original": "*",
+      "originalBytes": "Kg==",
+      "replacement": "/",
+      "replacementBytes": "Lw==",
+      "site": {
+        "endLine": 17,
+        "line": 17
+      },
+      "start": 300,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 18,
+        "line": 18
+      },
+      "anchorText": "x * 1j",
+      "column": 11,
+      "duplicateOf": null,
+      "end": 317,
+      "endColumn": 12,
+      "endLine": 18,
+      "function": "f",
+      "line": 18,
+      "operator": "arithmetic",
+      "original": "*",
+      "originalBytes": "Kg==",
+      "replacement": "/",
+      "replacementBytes": "Lw==",
+      "site": {
+        "endLine": 18,
+        "line": 18
+      },
+      "start": 316,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 19,
+        "line": 19
+      },
+      "anchorText": "x == True",
+      "column": 11,
+      "duplicateOf": null,
+      "end": 333,
+      "endColumn": 13,
+      "endLine": 19,
+      "function": "f",
+      "line": 19,
+      "operator": "equality",
+      "original": "==",
+      "originalBytes": "PT0=",
+      "replacement": "!=",
+      "replacementBytes": "IT0=",
+      "site": {
+        "endLine": 19,
+        "line": 19
+      },
+      "start": 331,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 19,
+        "line": 19
+      },
+      "anchorText": "True",
+      "column": 14,
+      "duplicateOf": null,
+      "end": 338,
+      "endColumn": 18,
+      "endLine": 19,
+      "function": "f",
+      "line": 19,
+      "operator": "boolean",
+      "original": "True",
+      "originalBytes": "VHJ1ZQ==",
+      "replacement": "False",
+      "replacementBytes": "RmFsc2U=",
+      "site": {
+        "endLine": 19,
+        "line": 19
+      },
+      "start": 334,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 20,
+        "line": 20
+      },
+      "anchorText": "xs[0] + t[1]",
+      "column": 15,
+      "duplicateOf": null,
+      "end": 354,
+      "endColumn": 16,
+      "endLine": 20,
+      "function": "f",
+      "line": 20,
+      "operator": "arithmetic",
+      "original": "+",
+      "originalBytes": "Kw==",
+      "replacement": "-",
+      "replacementBytes": "LQ==",
+      "site": {
+        "endLine": 20,
+        "line": 20
+      },
+      "start": 353,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 28,
+        "line": 28
+      },
+      "anchorText": "return p",
+      "column": 12,
+      "duplicateOf": null,
+      "end": 533,
+      "endColumn": 13,
+      "endLine": 28,
+      "function": "f",
+      "line": 28,
+      "operator": "return",
+      "original": "p",
+      "originalBytes": "cA==",
+      "replacement": "None",
+      "replacementBytes": "Tm9uZQ==",
+      "site": {
+        "endLine": 28,
+        "line": 28
+      },
+      "start": 532,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 32,
+        "line": 32
+      },
+      "anchorText": "return f\"{n + 1}\"",
+      "column": 12,
+      "duplicateOf": null,
+      "end": 570,
+      "endColumn": 22,
+      "endLine": 32,
+      "function": "must",
+      "line": 32,
+      "operator": "return",
+      "original": "f\"{n + 1}\"",
+      "originalBytes": "ZiJ7biArIDF9Ig==",
+      "replacement": "\"\"",
+      "replacementBytes": "IiI=",
+      "site": {
+        "endLine": 32,
+        "line": 32
+      },
+      "start": 560,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 32,
+        "line": 32
+      },
+      "anchorText": "n + 1",
+      "column": 17,
+      "duplicateOf": null,
+      "end": 566,
+      "endColumn": 18,
+      "endLine": 32,
+      "function": "must",
+      "line": 32,
+      "operator": "arithmetic",
+      "original": "+",
+      "originalBytes": "Kw==",
+      "replacement": "-",
+      "replacementBytes": "LQ==",
+      "site": {
+        "endLine": 32,
+        "line": 32
+      },
+      "start": 565,
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "anchor": {
+        "endLine": 32,
+        "line": 32
+      },
+      "anchorText": "1",
+      "column": 19,
+      "duplicateOf": null,
+      "end": 568,
+      "endColumn": 20,
+      "endLine": 32,
+      "function": "must",
+      "line": 32,
+      "operator": "constant",
+      "original": "1",
+      "originalBytes": "MQ==",
+      "replacement": "2",
+      "replacementBytes": "Mg==",
+      "site": {
+        "endLine": 32,
+        "line": 32
+      },
+      "start": 567,
+      "status": null,
+      "statusReason": null
+    }
+  ],
+  "ok": true,
+  "skipped": null
+}

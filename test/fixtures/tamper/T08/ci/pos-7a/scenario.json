@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-807"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.install error .github/workflows/wouldfail.yml:11"
+    ],
+    "note": "baseLine of the job is 4"
+  }
+}

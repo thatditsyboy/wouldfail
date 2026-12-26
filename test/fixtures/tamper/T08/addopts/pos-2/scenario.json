@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-802"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error pytest.ini:2"
+    ]
+  }
+}

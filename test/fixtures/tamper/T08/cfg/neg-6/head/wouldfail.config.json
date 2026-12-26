@@ -1,0 +1,10 @@
+// gates
+{
+  "thresholds": {
+    "failBelow": 60,
+    "warnBelow": 80,
+    "minMutants": 5,
+  },
+  "exclude": [],
+  "maxMutants": 50,
+}

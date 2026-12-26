@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-802"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error jest.config.js:3^3"
+    ],
+    "note": "a removed threshold is reported at the head line of its old object"
+  }
+}

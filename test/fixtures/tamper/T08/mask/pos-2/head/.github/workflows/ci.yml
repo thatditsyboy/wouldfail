@@ -1,0 +1,19 @@
+name: ci
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test || true
+      - run: pytest; exit 0
+      - run: npx vitest run --passWithNoTests
+      - run: |
+          npm ci
+          npx jest
+          exit 0
+      - run: python -m pytest -q || true
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: npm run lint

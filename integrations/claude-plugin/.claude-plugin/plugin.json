@@ -1,0 +1,10 @@
+{
+  "name": "wouldfail",
+  "version": "0.0.0",
+  "description": "Test-strength gate for agent work: breaks the code the agent just changed, re-runs the tests that reach it, and sends the agent back once if no test notices.",
+  "author": { "name": "Abhishek Sarkar" },
+  "homepage": "https://github.com/thatditsyboy/wouldfail#readme",
+  "repository": "https://github.com/thatditsyboy/wouldfail",
+  "license": "MIT",
+  "keywords": ["testing", "test-strength", "mutation", "verification", "hooks"]
+}

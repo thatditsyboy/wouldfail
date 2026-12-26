@@ -1,0 +1,15 @@
+name: wouldfail
+on: [pull_request]
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - name: tests
+        run: echo ok
+      - uses: thatditsyboy/wouldfail-action@v0
+        with:
+          mode: analyze
+          gate-mode: gate
+          fail-below: 60

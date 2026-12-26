@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-24"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error vitest.config.ts:3",
+      "T08 error vitest.config.ts:3"
+    ],
+    "note": "both vite thresholds go away; each is one finding on the shadowing file"
+  }
+}

@@ -1,0 +1,1 @@
+{ "thresholds": { "fileFloor": "warn" }, "operators": { "constant": false } }

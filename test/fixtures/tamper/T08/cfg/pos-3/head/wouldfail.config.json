@@ -1,0 +1,6 @@
+{
+  "thresholds": { "failBelow": 40, "warnBelow": 80, "minMutants": 5 },
+  "exclude": ["src/**"],
+  "maxMutants": 50,
+  "cmd": "true"
+}

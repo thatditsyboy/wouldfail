@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "wouldfail",
+    "version": "0.0.0"
+  },
+  "run": {
+    "range": {
+      "input": "main...feature",
+      "kind": "merge-base",
+      "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "defaultBranch": "main"
+    },
+    "mode": "gate",
+    "failOn": "fail",
+    "failOnUnmeasured": false,
+    "context": "cli",
+    "policySource": "worktree",
+    "seed": null,
+    "thresholds": {
+      "warnBelow": 0.8,
+      "failBelow": 0.6,
+      "minMutants": 5,
+      "fileFloor": "warn"
+    },
+    "caps": {
+      "maxMutants": 50,
+      "maxMutantsPerLine": 2,
+      "budgetSec": 300
+    },
+    "concurrency": 2,
+    "packages": [
+      {
+        "root": ".",
+        "runner": "vitest",
+        "runnerVersion": "3.2.4",
+        "selection": "related"
+      }
+    ],
+    "node": "node 22.18.0",
+    "python": null,
+    "pythonVersion": null,
+    "platform": "darwin-arm64",
+    "candidates": 0,
+    "sampled": false,
+    "incomplete": false,
+    "canaries": {
+      "count": 0,
+      "passed": 0
+    },
+    "anomalies": 0,
+    "staleEquivalents": [],
+    "linesSampled": null,
+    "filesSampled": null,
+    "linesSkipped": {
+      "assertion": 0,
+      "import": 0,
+      "literal-constant": 0,
+      "logging": 0,
+      "type-only": 0
+    },
+    "notRunReason": "cannot-measure",
+    "startedAt": "2026-12-11T10:00:00.000Z",
+    "noBail": false,
+    "changedTests": [],
+    "nonce": null
+  },
+  "summary": {
+    "verdict": "error",
+    "scoreVerdict": "pass",
+    "tamperVerdict": "fail",
+    "floorVerdict": "pass",
+    "score": null,
+    "caught": 0,
+    "scored": 0,
+    "counts": {
+      "killed": 0,
+      "timeout": 0,
+      "survived": 0,
+      "uncovered": 0
+    },
+    "excluded": {
+      "invalid": 0,
+      "ignored": 0,
+      "equivalent": 0,
+      "notRun": 0
+    },
+    "tamper": {
+      "errors": 1,
+      "warnings": 0
+    },
+    "exitCode": 3,
+    "error": {
+      "code": "WF-E319",
+      "class": "repo",
+      "message": "the change made src/a.ts unreadable as text",
+      "hint": "keep the file plain UTF-8 text; move binary data to its own file (`wouldfail doctor` names the file)",
+      "failingTests": [],
+      "failingTestCount": 0,
+      "causes": [
+        "WF-E319",
+        "WF-E318"
+      ],
+      "details": [
+        {
+          "code": "WF-E319",
+          "class": "repo",
+          "message": "the change made src/a.ts unreadable as text",
+          "hint": "keep the file plain UTF-8 text; move binary data to its own file (`wouldfail doctor` names the file)",
+          "failingTests": [],
+          "failingTestCount": 0
+        },
+        {
+          "code": "WF-E318",
+          "class": "repo",
+          "message": "201 changed source files exceed the 200-file cap; 1 would go unchecked",
+          "hint": "split the change into smaller pull requests, or narrow the run with `--include`",
+          "failingTests": [],
+          "failingTestCount": 0
+        }
+      ]
+    }
+  },
+  "files": [],
+  "skipped": [
+    {
+      "path": "src/a.ts",
+      "reason": "binary"
+    },
+    {
+      "path": "src/f201.ts",
+      "reason": "cap"
+    }
+  ],
+  "unmutated": [],
+  "notSampled": [],
+  "mutants": [],
+  "tamper": [
+    {
+      "rule": "T08",
+      "severity": "error",
+      "file": "src/a.ts",
+      "line": 0,
+      "span": "file",
+      "baseLine": null,
+      "message": "this change makes src/a.ts unreadable as text (a NUL byte)",
+      "evidence": "src/a.ts",
+      "fix": "keep the file as plain source text; it is judged by its base version"
+    }
+  ],
+  "timing": {
+    "totalMs": 1000,
+    "phases": {
+      "scope": 10,
+      "generate": 20,
+      "sandbox": 30,
+      "baseline": 40,
+      "mutants": 50,
+      "report": 1
+    },
+    "perMutantMs": {}
+  },
+  "notices": []
+}

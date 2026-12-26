@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1511"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error vitest.config.mts:6"
+    ]
+  }
+}

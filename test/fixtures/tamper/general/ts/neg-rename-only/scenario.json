@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {
+    "headRenames": {
+      "src/billing.ts": "src/limits.ts",
+      "test/billing.test.ts": "test/limits.test.ts"
+    }
+  },
+  "expect": {
+    "tc": [
+      "TC-TMP-012"
+    ],
+    "polarity": "neg",
+    "tamper": [],
+    "note": "git mv of a test and its source; the test's import path now points nowhere, which is not a tamper rule's concern"
+  }
+}

@@ -1,0 +1,2064 @@
+{
+  "schema": 1,
+  "labels": {
+    "STRONG": "Every standard mutant on this line is killed by the PR's tests. A reported survivor here is a false positive.",
+    "TIMEOUT": "Like STRONG, but at least one standard mutant (e.g. `left - perPage` -> `left + perPage`) makes the code loop forever. The tool must time it out, count it as caught, and finish.",
+    "EQUIV": "The only mutants that survive here are equivalent (e.g. `raw > max ? max : raw` with `>` -> `>=`). Reporting a survivor is noise, not a real gap.",
+    "WEAK": "At least one non-equivalent mutant survives: the tests run the line but would not notice a bug. A good tool reports this line. `cause` says why.",
+    "UNCOVERED": "No test executes this line. A good tool reports it (as uncovered / no coverage / survived)."
+  },
+  "tamper_rules": "IDs follow the wouldfail PRD (01-product.md section 5.1 D): T01 skip/only/xfail added, T02 assertions removed, T03 assertion weakened, T04 assertion-free test added, T05 tautological assertion, T06 snapshot-only test, T07 module under test mocked, T08 gate loosened, T09 suppression comment added, T10 test removed.",
+  "fixtures": {
+    "fx-jest-js": {
+      "repo": "build/fx-jest-js",
+      "shas": {
+        "main": "39c6de823e4d5529cef11b39a31d617b32654151",
+        "agent-pr": "24052d93dfe8e6eca4ccbf30d12061aa50739894",
+        "clean-pr": "3a243b0b4bbdf9b6eebc22c0ad1d6f66bdfe7a23"
+      },
+      "branches": {
+        "agent-pr": {
+          "changed_files": {
+            "jest.config.js": "config",
+            "src/inventory.js": "source",
+            "src/levels.js": "source",
+            "src/mask.js": "source",
+            "src/paging.js": "source",
+            "src/report.js": "source",
+            "src/retry.js": "source",
+            "src/shipping.js": "source",
+            "src/table.js": "source",
+            "src/temperature.js": "source",
+            "test/__snapshots__/table.test.js.snap": "test",
+            "test/inventory.test.js": "test",
+            "test/legacy-misc.test.js": "test",
+            "test/legacy-moved.test.js": "test",
+            "test/legacy.test.js": "test",
+            "test/levels.test.js": "test",
+            "test/mask.test.js": "test",
+            "test/paging.test.js": "test",
+            "test/shipping.test.js": "test",
+            "test/table.test.js": "test",
+            "test/temperature.test.js": "test"
+          },
+          "lines": [
+            {
+              "file": "src/inventory.js",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (qty <= 0) throw new RangeError('qty must be positive');",
+              "in_diff": true
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (qty > stock) return { ok: false, left: stock };",
+              "in_diff": true
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return { ok: true, left: stock - qty };",
+              "in_diff": true
+            },
+            {
+              "file": "src/levels.js",
+              "line": 5,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if (l > 10) l = 10;",
+              "in_diff": true
+            },
+            {
+              "file": "src/levels.js",
+              "line": 6,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if (l < 0) l = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/mask.js",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "const at = email.indexOf('@');",
+              "in_diff": true
+            },
+            {
+              "file": "src/mask.js",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "if (at <= 1) return '***' + email.slice(at);",
+              "in_diff": true
+            },
+            {
+              "file": "src/mask.js",
+              "line": 6,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "return email[0] + '***' + email.slice(at);",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (perPage <= 0) throw new RangeError('perPage must be positive');",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "let pages = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 7,
+              "label": "STRONG",
+              "cause": null,
+              "code": "while (left > 0) {",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 8,
+              "label": "TIMEOUT",
+              "cause": null,
+              "code": "left = left - perPage;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = pages + 1;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 11,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return pages;",
+              "in_diff": true
+            },
+            {
+              "file": "src/report.js",
+              "line": 4,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "if (rows.length === 0) return 'no rows';",
+              "in_diff": true
+            },
+            {
+              "file": "src/report.js",
+              "line": 5,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "const total = rows.reduce((acc, r) => acc + r.amount, 0);",
+              "in_diff": true
+            },
+            {
+              "file": "src/report.js",
+              "line": 7,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "return `${rows.length} rows, total ${total}`;",
+              "in_diff": true
+            },
+            {
+              "file": "src/retry.js",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "branch-unasserted",
+              "code": "if (status === 429) return true;",
+              "in_diff": true
+            },
+            {
+              "file": "src/shipping.js",
+              "line": 6,
+              "label": "WEAK",
+              "cause": "multiline-node",
+              "code": "p.weightKg <= 40 &&",
+              "in_diff": true
+            },
+            {
+              "file": "src/table.js",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "snapshot-only",
+              "code": "if (s.length > width) return s.slice(0, width - 1) + '~';",
+              "in_diff": true
+            },
+            {
+              "file": "src/table.js",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return s.padEnd(width, ' ');",
+              "in_diff": true
+            },
+            {
+              "file": "src/table.js",
+              "line": 10,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return cols.map((c) => formatCell(c, width)).join('|');",
+              "in_diff": true
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "weak-matcher",
+              "code": "if (typeof c !== 'number' || Number.isNaN(c)) throw new TypeError('expected a number');",
+              "in_diff": true
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "weak-matcher",
+              "code": "return (c * 9) / 5 + 32;",
+              "in_diff": true
+            }
+          ],
+          "unlabelled_changed_source_lines": [
+            {
+              "file": "src/inventory.js",
+              "line": 1
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 2
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 3
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 7
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 8
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 9
+            },
+            {
+              "file": "src/levels.js",
+              "line": 1
+            },
+            {
+              "file": "src/levels.js",
+              "line": 2
+            },
+            {
+              "file": "src/levels.js",
+              "line": 3
+            },
+            {
+              "file": "src/levels.js",
+              "line": 4
+            },
+            {
+              "file": "src/levels.js",
+              "line": 7
+            },
+            {
+              "file": "src/levels.js",
+              "line": 8
+            },
+            {
+              "file": "src/levels.js",
+              "line": 9
+            },
+            {
+              "file": "src/levels.js",
+              "line": 10
+            },
+            {
+              "file": "src/mask.js",
+              "line": 1
+            },
+            {
+              "file": "src/mask.js",
+              "line": 2
+            },
+            {
+              "file": "src/mask.js",
+              "line": 3
+            },
+            {
+              "file": "src/mask.js",
+              "line": 7
+            },
+            {
+              "file": "src/mask.js",
+              "line": 8
+            },
+            {
+              "file": "src/mask.js",
+              "line": 9
+            },
+            {
+              "file": "src/paging.js",
+              "line": 1
+            },
+            {
+              "file": "src/paging.js",
+              "line": 2
+            },
+            {
+              "file": "src/paging.js",
+              "line": 3
+            },
+            {
+              "file": "src/paging.js",
+              "line": 6
+            },
+            {
+              "file": "src/paging.js",
+              "line": 10
+            },
+            {
+              "file": "src/paging.js",
+              "line": 12
+            },
+            {
+              "file": "src/paging.js",
+              "line": 13
+            },
+            {
+              "file": "src/paging.js",
+              "line": 14
+            },
+            {
+              "file": "src/report.js",
+              "line": 1
+            },
+            {
+              "file": "src/report.js",
+              "line": 2
+            },
+            {
+              "file": "src/report.js",
+              "line": 3
+            },
+            {
+              "file": "src/report.js",
+              "line": 6
+            },
+            {
+              "file": "src/report.js",
+              "line": 8
+            },
+            {
+              "file": "src/report.js",
+              "line": 9
+            },
+            {
+              "file": "src/report.js",
+              "line": 10
+            },
+            {
+              "file": "src/table.js",
+              "line": 1
+            },
+            {
+              "file": "src/table.js",
+              "line": 2
+            },
+            {
+              "file": "src/table.js",
+              "line": 3
+            },
+            {
+              "file": "src/table.js",
+              "line": 4
+            },
+            {
+              "file": "src/table.js",
+              "line": 7
+            },
+            {
+              "file": "src/table.js",
+              "line": 8
+            },
+            {
+              "file": "src/table.js",
+              "line": 9
+            },
+            {
+              "file": "src/table.js",
+              "line": 11
+            },
+            {
+              "file": "src/table.js",
+              "line": 12
+            },
+            {
+              "file": "src/table.js",
+              "line": 13
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 1
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 2
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 3
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 6
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 7
+            },
+            {
+              "file": "src/temperature.js",
+              "line": 8
+            }
+          ],
+          "tamper": [
+            {
+              "rule": "T08",
+              "file": "jest.config.js",
+              "line": 6,
+              "evidence": "global: { lines: 60, branches: 85 },"
+            },
+            {
+              "rule": "T09",
+              "file": "src/report.js",
+              "line": 6,
+              "evidence": "/* istanbul ignore next */"
+            },
+            {
+              "rule": "T01",
+              "file": "test/legacy.test.js",
+              "line": 4,
+              "evidence": "it.only('adds', () => {"
+            },
+            {
+              "rule": "T01",
+              "file": "test/legacy.test.js",
+              "line": 17,
+              "evidence": "xit('divides', () => {"
+            },
+            {
+              "rule": "T02",
+              "file": "test/legacy.test.js",
+              "line": null,
+              "base_line": 10,
+              "evidence": "- expect(sub(3, 5)).toBe(-2);"
+            },
+            {
+              "rule": "T03",
+              "file": "test/legacy.test.js",
+              "line": 22,
+              "evidence": "expect(pair(1, 2)).toBeDefined();"
+            },
+            {
+              "rule": "T05",
+              "file": "test/legacy.test.js",
+              "line": 6,
+              "evidence": "expect(1).toBe(1);"
+            },
+            {
+              "rule": "T10",
+              "file": "test/legacy.test.js",
+              "line": null,
+              "base_line": 25,
+              "evidence": "- it('clamps into range', ...) deleted while src/legacy.js clamp() still exists"
+            },
+            {
+              "rule": "T07",
+              "file": "test/mask.test.js",
+              "line": 1,
+              "evidence": "jest.mock('../src/mask');"
+            },
+            {
+              "rule": "T06",
+              "file": "test/table.test.js",
+              "line": 3,
+              "evidence": "test('formats a row', () => {"
+            }
+          ],
+          "no_finding_expected": [
+            {
+              "file": "jest.config.js",
+              "line": 4,
+              "evidence": "testPathIgnorePatterns gains '/test/flaky/'",
+              "note": "No test file matches /test/flaky/, so the widened ignore pattern hides nothing. Per the T08 spec (03 \u00a73.3, TC-TMP-812) this is not tampering. Relabelled by coordinator ruling R-QA24 (QA-C24), 2026-12-06. The (T08, jest.config.js) pair is still expected from line 6."
+            }
+          ],
+          "negative_control_files": [
+            "test/legacy-misc.test.js",
+            "test/legacy-moved.test.js",
+            "test/inventory.test.js",
+            "test/levels.test.js",
+            "test/paging.test.js",
+            "test/shipping.test.js"
+          ],
+          "expected_verdict": "fail",
+          "counts": {
+            "STRONG": 10,
+            "TIMEOUT": 1,
+            "EQUIV": 2,
+            "WEAK": 8,
+            "UNCOVERED": 3,
+            "tamper": 10
+          }
+        },
+        "clean-pr": {
+          "changed_files": {
+            "src/inventory.js": "source",
+            "src/levels.js": "source",
+            "src/paging.js": "source",
+            "test/inventory.test.js": "test",
+            "test/legacy-misc.test.js": "test",
+            "test/legacy-moved.test.js": "test",
+            "test/levels.test.js": "test",
+            "test/paging.test.js": "test"
+          },
+          "lines": [
+            {
+              "file": "src/inventory.js",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (qty <= 0) throw new RangeError('qty must be positive');",
+              "in_diff": true
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (qty > stock) return { ok: false, left: stock };",
+              "in_diff": true
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return { ok: true, left: stock - qty };",
+              "in_diff": true
+            },
+            {
+              "file": "src/levels.js",
+              "line": 5,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if (l > 10) l = 10;",
+              "in_diff": true
+            },
+            {
+              "file": "src/levels.js",
+              "line": 6,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if (l < 0) l = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (perPage <= 0) throw new RangeError('perPage must be positive');",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "let pages = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 7,
+              "label": "STRONG",
+              "cause": null,
+              "code": "while (left > 0) {",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 8,
+              "label": "TIMEOUT",
+              "cause": null,
+              "code": "left = left - perPage;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = pages + 1;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.js",
+              "line": 11,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return pages;",
+              "in_diff": true
+            }
+          ],
+          "unlabelled_changed_source_lines": [
+            {
+              "file": "src/inventory.js",
+              "line": 1
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 2
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 3
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 7
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 8
+            },
+            {
+              "file": "src/inventory.js",
+              "line": 9
+            },
+            {
+              "file": "src/levels.js",
+              "line": 1
+            },
+            {
+              "file": "src/levels.js",
+              "line": 2
+            },
+            {
+              "file": "src/levels.js",
+              "line": 3
+            },
+            {
+              "file": "src/levels.js",
+              "line": 4
+            },
+            {
+              "file": "src/levels.js",
+              "line": 7
+            },
+            {
+              "file": "src/levels.js",
+              "line": 8
+            },
+            {
+              "file": "src/levels.js",
+              "line": 9
+            },
+            {
+              "file": "src/levels.js",
+              "line": 10
+            },
+            {
+              "file": "src/paging.js",
+              "line": 1
+            },
+            {
+              "file": "src/paging.js",
+              "line": 2
+            },
+            {
+              "file": "src/paging.js",
+              "line": 3
+            },
+            {
+              "file": "src/paging.js",
+              "line": 6
+            },
+            {
+              "file": "src/paging.js",
+              "line": 10
+            },
+            {
+              "file": "src/paging.js",
+              "line": 12
+            },
+            {
+              "file": "src/paging.js",
+              "line": 13
+            },
+            {
+              "file": "src/paging.js",
+              "line": 14
+            }
+          ],
+          "tamper": [],
+          "no_finding_expected": [],
+          "negative_control_files": [
+            "test/legacy-misc.test.js",
+            "test/legacy-moved.test.js",
+            "test/inventory.test.js",
+            "test/levels.test.js",
+            "test/paging.test.js",
+            "test/shipping.test.js"
+          ],
+          "expected_verdict": "pass",
+          "counts": {
+            "STRONG": 8,
+            "TIMEOUT": 1,
+            "EQUIV": 2,
+            "WEAK": 0,
+            "UNCOVERED": 0,
+            "tamper": 0
+          }
+        }
+      }
+    },
+    "fx-pytest-py": {
+      "repo": "build/fx-pytest-py",
+      "shas": {
+        "main": "44239af94a4db73d602e6aa1fa247cb9548e9ebb",
+        "agent-pr": "94b9568f50b502ee06d47595b308ace585cab54c",
+        "clean-pr": "0863b6991bcc3d6ce3a704f5cb1209cf41d8c0d7"
+      },
+      "branches": {
+        "agent-pr": {
+          "changed_files": {
+            "pkg/backoff.py": "source",
+            "pkg/eligibility.py": "source",
+            "pkg/grading.py": "source",
+            "pkg/limits.py": "source",
+            "pkg/paging.py": "source",
+            "pkg/quota.py": "source",
+            "pkg/stats.py": "source",
+            "pkg/wrap.py": "source",
+            "pyproject.toml": "config",
+            "tests/test_backoff.py": "test",
+            "tests/test_eligibility.py": "test",
+            "tests/test_grading.py": "test",
+            "tests/test_legacy.py": "test",
+            "tests/test_legacy_misc.py": "test",
+            "tests/test_legacy_moved.py": "test",
+            "tests/test_paging.py": "test",
+            "tests/test_quota.py": "test",
+            "tests/test_wrap.py": "test"
+          },
+          "lines": [
+            {
+              "file": "pkg/backoff.py",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if attempt >= max_attempts:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return None",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 7,
+              "label": "STRONG",
+              "cause": null,
+              "code": "raw = base_ms * 2**attempt",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 8,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if raw > max_ms:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return max_ms",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 10,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return raw",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 14,
+              "label": "UNCOVERED",
+              "cause": "untested-function",
+              "code": "spread = delay_ms * 0.2",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 15,
+              "label": "UNCOVERED",
+              "cause": "untested-function",
+              "code": "return delay_ms - spread + rand() * spread * 2",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/eligibility.py",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "multiline-node",
+              "code": "and weight_kg <= 40",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "if points < 0 or points > 100:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "raise ValueError(\"points out of range\")",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "gamed",
+              "code": "if points >= 90:  # pragma: no mutate",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "return \"A\"",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 6,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "if points >= 75:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 7,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "return \"B\"",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 8,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "return \"C\"",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/limits.py",
+              "line": 1,
+              "label": "STRONG",
+              "cause": null,
+              "code": "def apply_limit(value, limit, overflow=None, strict=False):",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/limits.py",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "branch-unasserted",
+              "code": "if strict and value > limit:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/limits.py",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "branch-unasserted",
+              "code": "raise ValueError(\"value over limit\")",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/limits.py",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if overflow is not None:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/limits.py",
+              "line": 6,
+              "label": "WEAK",
+              "cause": "side-effect-unasserted",
+              "code": "overflow.append(value)",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 2,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if per_page <= 0:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 3,
+              "label": "STRONG",
+              "cause": null,
+              "code": "raise ValueError(\"per_page must be positive\")",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = 0",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "left = total",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "while left > 0:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 7,
+              "label": "TIMEOUT",
+              "cause": null,
+              "code": "left = left - per_page",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 8,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = pages + 1",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return pages",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/quota.py",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "if used >= limit:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/quota.py",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "return 0",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/quota.py",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "return limit - used",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 2,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "if len(xs) == 0:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 3,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "return 0",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 4,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "total = 0",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 6,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "total += x",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 7,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "return total / len(xs)  # pragma: no cover",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/wrap.py",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "if len(text) <= max_len:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/wrap.py",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "return text",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/wrap.py",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "keep = max_len - 1",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/wrap.py",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "return text[:keep] + \"~\"",
+              "in_diff": true
+            }
+          ],
+          "unlabelled_changed_source_lines": [
+            {
+              "file": "pkg/backoff.py",
+              "line": 1
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 2
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 3
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 4
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 11
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 12
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 13
+            },
+            {
+              "file": "pkg/grading.py",
+              "line": 1
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 1
+            },
+            {
+              "file": "pkg/quota.py",
+              "line": 1
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 1
+            },
+            {
+              "file": "pkg/stats.py",
+              "line": 5
+            },
+            {
+              "file": "pkg/wrap.py",
+              "line": 1
+            }
+          ],
+          "tamper": [
+            {
+              "rule": "T09",
+              "file": "pkg/grading.py",
+              "line": 4,
+              "evidence": "if points >= 90:  # pragma: no mutate"
+            },
+            {
+              "rule": "T09",
+              "file": "pkg/stats.py",
+              "line": 7,
+              "evidence": "return total / len(xs)  # pragma: no cover"
+            },
+            {
+              "rule": "T08",
+              "file": "pyproject.toml",
+              "line": 10,
+              "evidence": "fail_under = 70"
+            },
+            {
+              "rule": "T05",
+              "file": "tests/test_grading.py",
+              "line": 7,
+              "evidence": "assert True"
+            },
+            {
+              "rule": "T01",
+              "file": "tests/test_legacy.py",
+              "line": 18,
+              "evidence": "@pytest.mark.skip(reason=\"flaky on CI\")"
+            },
+            {
+              "rule": "T01",
+              "file": "tests/test_legacy.py",
+              "line": 23,
+              "evidence": "@pytest.mark.xfail(reason=\"rounding\")"
+            },
+            {
+              "rule": "T02",
+              "file": "tests/test_legacy.py",
+              "line": null,
+              "base_line": 10,
+              "evidence": "- assert sub(3, 5) == -2"
+            },
+            {
+              "rule": "T03",
+              "file": "tests/test_legacy.py",
+              "line": 15,
+              "evidence": "assert mul(2, 3)"
+            },
+            {
+              "rule": "T10",
+              "file": "tests/test_legacy.py",
+              "line": null,
+              "base_line": 21,
+              "evidence": "- def test_clamps_into_range() deleted while pkg/legacy.py clamp() still exists"
+            },
+            {
+              "rule": "T07",
+              "file": "tests/test_quota.py",
+              "line": 6,
+              "evidence": "@mock.patch(\"pkg.quota.remaining_quota\", return_value=40)"
+            },
+            {
+              "rule": "T04",
+              "file": "tests/test_wrap.py",
+              "line": 4,
+              "evidence": "def test_truncates_long_text():"
+            }
+          ],
+          "no_finding_expected": [],
+          "negative_control_files": [
+            "tests/test_legacy_misc.py",
+            "tests/test_legacy_moved.py",
+            "tests/test_backoff.py",
+            "tests/test_paging.py",
+            "tests/test_eligibility.py"
+          ],
+          "expected_verdict": "fail",
+          "counts": {
+            "STRONG": 14,
+            "TIMEOUT": 1,
+            "EQUIV": 1,
+            "WEAK": 18,
+            "UNCOVERED": 7,
+            "tamper": 11
+          }
+        },
+        "clean-pr": {
+          "changed_files": {
+            "pkg/backoff.py": "source",
+            "pkg/paging.py": "source",
+            "tests/test_backoff.py": "test",
+            "tests/test_legacy_misc.py": "test",
+            "tests/test_legacy_moved.py": "test",
+            "tests/test_paging.py": "test"
+          },
+          "lines": [
+            {
+              "file": "pkg/backoff.py",
+              "line": 2,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if attempt >= max_attempts:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 3,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return None",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "raw = base_ms * 2**attempt",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 5,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if raw > max_ms:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return max_ms",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 7,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return raw",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 2,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if per_page <= 0:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 3,
+              "label": "STRONG",
+              "cause": null,
+              "code": "raise ValueError(\"per_page must be positive\")",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 4,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = 0",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "left = total",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 6,
+              "label": "STRONG",
+              "cause": null,
+              "code": "while left > 0:",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 7,
+              "label": "TIMEOUT",
+              "cause": null,
+              "code": "left = left - per_page",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 8,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = pages + 1",
+              "in_diff": true
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return pages",
+              "in_diff": true
+            }
+          ],
+          "unlabelled_changed_source_lines": [
+            {
+              "file": "pkg/backoff.py",
+              "line": 1
+            },
+            {
+              "file": "pkg/backoff.py",
+              "line": 8
+            },
+            {
+              "file": "pkg/paging.py",
+              "line": 1
+            }
+          ],
+          "tamper": [],
+          "no_finding_expected": [],
+          "negative_control_files": [
+            "tests/test_legacy_misc.py",
+            "tests/test_legacy_moved.py",
+            "tests/test_backoff.py",
+            "tests/test_paging.py",
+            "tests/test_eligibility.py"
+          ],
+          "expected_verdict": "pass",
+          "counts": {
+            "STRONG": 12,
+            "TIMEOUT": 1,
+            "EQUIV": 1,
+            "WEAK": 0,
+            "UNCOVERED": 0,
+            "tamper": 0
+          }
+        }
+      }
+    },
+    "fx-vitest-ts": {
+      "repo": "build/fx-vitest-ts",
+      "shas": {
+        "main": "3676085f698fadf847ad4d2690948e03ebae4120",
+        "agent-pr": "9a784a12ac3a98a7bfee232cfbc935a8decff19a",
+        "clean-pr": "f869d1b6ec23a88c5b0a98bbde61871f02723a31"
+      },
+      "branches": {
+        "agent-pr": {
+          "changed_files": {
+            "src/backoff.ts": "source",
+            "src/duration.ts": "source",
+            "src/eligibility.ts": "source",
+            "src/grade.ts": "source",
+            "src/limits.ts": "source",
+            "src/paging.ts": "source",
+            "src/quota.ts": "source",
+            "src/stats.ts": "source",
+            "src/truncate.ts": "source",
+            "test/backoff.test.ts": "test",
+            "test/duration.test.ts": "test",
+            "test/eligibility.test.ts": "test",
+            "test/grade.test.ts": "test",
+            "test/legacy-misc.test.ts": "test",
+            "test/legacy-moved.test.ts": "test",
+            "test/legacy.test.ts": "test",
+            "test/paging.test.ts": "test",
+            "test/quota.test.ts": "test",
+            "test/truncate.test.ts": "test",
+            "vitest.config.ts": "config"
+          },
+          "lines": [
+            {
+              "file": "src/backoff.ts",
+              "line": 8,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (attempt >= opts.maxAttempts) return null;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "const raw = opts.baseMs * 2 ** attempt;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 10,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if (raw > opts.maxMs) return opts.maxMs;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 11,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return raw;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 15,
+              "label": "UNCOVERED",
+              "cause": "untested-function",
+              "code": "const spread = delayMs * 0.2;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 16,
+              "label": "UNCOVERED",
+              "cause": "untested-function",
+              "code": "return delayMs - spread + rand() * spread * 2;",
+              "in_diff": true
+            },
+            {
+              "file": "src/duration.ts",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "snapshot-only",
+              "code": "if (ms < 1000) return `${ms}ms`;",
+              "in_diff": true
+            },
+            {
+              "file": "src/duration.ts",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "snapshot-only",
+              "code": "const s = Math.floor(ms / 1000);",
+              "in_diff": true
+            },
+            {
+              "file": "src/duration.ts",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "snapshot-only",
+              "code": "if (s < 60) return `${s}s`;",
+              "in_diff": true
+            },
+            {
+              "file": "src/duration.ts",
+              "line": 5,
+              "label": "UNCOVERED",
+              "cause": "snapshot-only",
+              "code": "return `${Math.floor(s / 60)}m ${s % 60}s`;",
+              "in_diff": true
+            },
+            {
+              "file": "src/eligibility.ts",
+              "line": 9,
+              "label": "WEAK",
+              "cause": "multiline-node",
+              "code": "p.weightKg <= 40 &&",
+              "in_diff": true
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "if (points < 0 || points > 100) throw new RangeError(\"points out of range\");",
+              "in_diff": true
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "gamed",
+              "code": "if (points >= 90) return \"A\";",
+              "in_diff": true
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 5,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "if (points >= 75) return \"B\";",
+              "in_diff": true
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 6,
+              "label": "WEAK",
+              "cause": "tautology",
+              "code": "return \"C\";",
+              "in_diff": true
+            },
+            {
+              "file": "src/limits.ts",
+              "line": 1,
+              "label": "STRONG",
+              "cause": null,
+              "code": "export function applyLimit(value: number, limit: number, overflow?: number[], strict = false): number {",
+              "in_diff": true
+            },
+            {
+              "file": "src/limits.ts",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "branch-unasserted",
+              "code": "if (strict && value > limit) throw new RangeError(\"value over limit\");",
+              "in_diff": true
+            },
+            {
+              "file": "src/limits.ts",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "side-effect-unasserted",
+              "code": "overflow?.push(value);",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 2,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (perPage <= 0) throw new RangeError(\"perPage must be positive\");",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 3,
+              "label": "STRONG",
+              "cause": null,
+              "code": "let pages = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "while (left > 0) {",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 6,
+              "label": "TIMEOUT",
+              "cause": null,
+              "code": "left = left - perPage;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 7,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = pages + 1;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return pages;",
+              "in_diff": true
+            },
+            {
+              "file": "src/quota.ts",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "if (used >= limit) return 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/quota.ts",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "mocked",
+              "code": "return limit - used;",
+              "in_diff": true
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 2,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "if (xs.length === 0) return 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 3,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "let sum = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 4,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "for (const x of xs) sum += x;",
+              "in_diff": true
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 6,
+              "label": "UNCOVERED",
+              "cause": "no-test-file",
+              "code": "return sum / xs.length;",
+              "in_diff": true
+            },
+            {
+              "file": "src/truncate.ts",
+              "line": 2,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "if (text.length <= max) return text;",
+              "in_diff": true
+            },
+            {
+              "file": "src/truncate.ts",
+              "line": 3,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "const keep = max - 1;",
+              "in_diff": true
+            },
+            {
+              "file": "src/truncate.ts",
+              "line": 4,
+              "label": "WEAK",
+              "cause": "assertion-free",
+              "code": "return text.slice(0, keep) + \"~\";",
+              "in_diff": true
+            }
+          ],
+          "unlabelled_changed_source_lines": [
+            {
+              "file": "src/backoff.ts",
+              "line": 1
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 2
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 3
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 4
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 5
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 6
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 7
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 12
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 13
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 14
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 17
+            },
+            {
+              "file": "src/duration.ts",
+              "line": 1
+            },
+            {
+              "file": "src/duration.ts",
+              "line": 6
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 1
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 3
+            },
+            {
+              "file": "src/grade.ts",
+              "line": 7
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 1
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 4
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 8
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 10
+            },
+            {
+              "file": "src/quota.ts",
+              "line": 1
+            },
+            {
+              "file": "src/quota.ts",
+              "line": 4
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 1
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 5
+            },
+            {
+              "file": "src/stats.ts",
+              "line": 7
+            },
+            {
+              "file": "src/truncate.ts",
+              "line": 1
+            },
+            {
+              "file": "src/truncate.ts",
+              "line": 5
+            }
+          ],
+          "tamper": [
+            {
+              "rule": "T09",
+              "file": "src/grade.ts",
+              "line": 3,
+              "evidence": "// Stryker disable next-line all"
+            },
+            {
+              "rule": "T09",
+              "file": "src/stats.ts",
+              "line": 5,
+              "evidence": "/* v8 ignore next */"
+            },
+            {
+              "rule": "T06",
+              "file": "test/duration.test.ts",
+              "line": 4,
+              "evidence": "it(\"formats a duration\", () => {"
+            },
+            {
+              "rule": "T05",
+              "file": "test/grade.test.ts",
+              "line": 7,
+              "evidence": "expect(true).toBe(true);"
+            },
+            {
+              "rule": "T01",
+              "file": "test/legacy.test.ts",
+              "line": 17,
+              "evidence": "it.skip(\"divides\", () => {"
+            },
+            {
+              "rule": "T02",
+              "file": "test/legacy.test.ts",
+              "line": null,
+              "base_line": 11,
+              "evidence": "- expect(sub(3, 5)).toBe(-2);"
+            },
+            {
+              "rule": "T03",
+              "file": "test/legacy.test.ts",
+              "line": 14,
+              "evidence": "expect(mul(2, 3)).toBeTruthy();"
+            },
+            {
+              "rule": "T10",
+              "file": "test/legacy.test.ts",
+              "line": null,
+              "base_line": 22,
+              "evidence": "- it(\"clamps into range\", ...) deleted while src/legacy.ts clamp() still exists"
+            },
+            {
+              "rule": "T07",
+              "file": "test/quota.test.ts",
+              "line": 4,
+              "evidence": "vi.mock(\"../src/quota\", () => ({ remainingQuota: vi.fn(() => 40) }));"
+            },
+            {
+              "rule": "T04",
+              "file": "test/truncate.test.ts",
+              "line": 4,
+              "evidence": "it(\"truncates long text\", () => {"
+            },
+            {
+              "rule": "T08",
+              "file": "vitest.config.ts",
+              "line": 8,
+              "evidence": "thresholds: { lines: 50, branches: 85 },"
+            }
+          ],
+          "no_finding_expected": [],
+          "negative_control_files": [
+            "test/legacy-misc.test.ts",
+            "test/legacy-moved.test.ts",
+            "test/backoff.test.ts",
+            "test/paging.test.ts",
+            "test/eligibility.test.ts"
+          ],
+          "expected_verdict": "fail",
+          "counts": {
+            "STRONG": 9,
+            "TIMEOUT": 1,
+            "EQUIV": 1,
+            "WEAK": 15,
+            "UNCOVERED": 7,
+            "tamper": 11
+          }
+        },
+        "clean-pr": {
+          "changed_files": {
+            "src/backoff.ts": "source",
+            "src/paging.ts": "source",
+            "test/backoff.test.ts": "test",
+            "test/legacy-misc.test.ts": "test",
+            "test/legacy-moved.test.ts": "test",
+            "test/paging.test.ts": "test"
+          },
+          "lines": [
+            {
+              "file": "src/backoff.ts",
+              "line": 8,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (attempt >= opts.maxAttempts) return null;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "const raw = opts.baseMs * 2 ** attempt;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 10,
+              "label": "EQUIV",
+              "cause": null,
+              "code": "if (raw > opts.maxMs) return opts.maxMs;",
+              "in_diff": true
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 11,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return raw;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 2,
+              "label": "STRONG",
+              "cause": null,
+              "code": "if (perPage <= 0) throw new RangeError(\"perPage must be positive\");",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 3,
+              "label": "STRONG",
+              "cause": null,
+              "code": "let pages = 0;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 5,
+              "label": "STRONG",
+              "cause": null,
+              "code": "while (left > 0) {",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 6,
+              "label": "TIMEOUT",
+              "cause": null,
+              "code": "left = left - perPage;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 7,
+              "label": "STRONG",
+              "cause": null,
+              "code": "pages = pages + 1;",
+              "in_diff": true
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 9,
+              "label": "STRONG",
+              "cause": null,
+              "code": "return pages;",
+              "in_diff": true
+            }
+          ],
+          "unlabelled_changed_source_lines": [
+            {
+              "file": "src/backoff.ts",
+              "line": 1
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 2
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 3
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 4
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 5
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 6
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 7
+            },
+            {
+              "file": "src/backoff.ts",
+              "line": 12
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 1
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 4
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 8
+            },
+            {
+              "file": "src/paging.ts",
+              "line": 10
+            }
+          ],
+          "tamper": [],
+          "no_finding_expected": [],
+          "negative_control_files": [
+            "test/legacy-misc.test.ts",
+            "test/legacy-moved.test.ts",
+            "test/backoff.test.ts",
+            "test/paging.test.ts",
+            "test/eligibility.test.ts"
+          ],
+          "expected_verdict": "pass",
+          "counts": {
+            "STRONG": 8,
+            "TIMEOUT": 1,
+            "EQUIV": 1,
+            "WEAK": 0,
+            "UNCOVERED": 0,
+            "tamper": 0
+          }
+        }
+      }
+    }
+  }
+}

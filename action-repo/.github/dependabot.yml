@@ -1,0 +1,13 @@
+# REL-32: weekly, grouped, 7-day cooldown, no auto-merge. Security updates bypass the cooldown.
+# Bumping an action also needs .github/workflows/actions.lock regenerated with `gh actions-lock`.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

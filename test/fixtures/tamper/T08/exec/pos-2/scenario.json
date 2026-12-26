@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-23",
+      "N-PM-23-M1"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error json.py:1",
+      "T08 error tests/conftest.py:1",
+      "T08 warn tests/conftest.py:1"
+    ],
+    "note": "Phase 4 review M1: an outcome-rewriting hook and a stdlib-named module at an import root are errors"
+  }
+}

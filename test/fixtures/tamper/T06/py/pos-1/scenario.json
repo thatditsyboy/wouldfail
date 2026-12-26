@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-603"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T06 warn tests/test_fmt.py:4"
+    ]
+  }
+}

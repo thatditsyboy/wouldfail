@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1901"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T06.rewritten warn test/__snapshots__/format.test.ts.snap:3"
+    ]
+  }
+}

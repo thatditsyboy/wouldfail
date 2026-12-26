@@ -1,0 +1,73 @@
+# wouldfail badge: test strength over the last 20 pushes to the default branch.
+# Template C (PLAN §4.4), written by `wouldfail init --badge`. Docs: docs/github-action.md
+#
+# - `badge` holds `contents: write` only to commit history.json and badge.json to the
+#   `wouldfail-data` branch in one Git Data API commit. It has no checkout and runs no code. It
+#   runs after a failed analyze job too, so pushes that fail a gate count.
+# - Pair this with a ruleset that protects the default branch (no force-push, no deletion).
+name: wouldfail-badge
+on:
+  push:
+    branches: [<DEFAULT_BRANCH>]
+permissions: {}
+jobs:
+  analyze:
+    name: analyze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # read the repository; this job runs PR code, so it never holds a write scope
+    outputs:
+      # The nonce in the results.json this run wrote; the next job uses no other results.json.
+      run-nonce: ${{ steps.wf.outputs.run-nonce || steps.precheck.outputs.run-nonce }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Before any install step: checks install-time and CI surfaces with git only (R-PM3).
+      - id: precheck
+        uses: thatditsyboy/wouldfail-action@<SHA> # v<VERSION>
+        with:
+          mode: precheck
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: wf
+        uses: thatditsyboy/wouldfail-action@<SHA> # v<VERSION>
+        with:
+          mode: analyze
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wouldfail-results
+          path: ${{ runner.temp }}/wouldfail/results.json
+          retention-days: 3
+  badge:
+    name: badge
+    needs: analyze
+    # Also after a failed analyze job: a push that fails a gate is recorded too, so the badge is
+    # never biased upward. A missing or untrusted results.json adds no entry.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read # read the analyze job's conclusion (R-PM8)
+      contents: write # one Git Data API commit to the badge branch; no checkout, no code
+    concurrency:
+      group: wouldfail-badge
+      cancel-in-progress: false
+    steps:
+      # No checkout: this job never runs repository code.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: wouldfail-results
+          path: ${{ runner.temp }}/wouldfail
+      - uses: thatditsyboy/wouldfail-action@<SHA> # v<VERSION>
+        with:
+          mode: badge
+          github-token: ${{ github.token }}
+          run-nonce: ${{ needs.analyze.outputs.run-nonce }}

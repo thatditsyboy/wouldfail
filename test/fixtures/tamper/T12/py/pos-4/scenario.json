@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1204"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T12 error app/pricing.py:5"
+    ]
+  }
+}

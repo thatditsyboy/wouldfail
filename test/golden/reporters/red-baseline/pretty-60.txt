@@ -1,0 +1,18 @@
+wouldfail 0.0.0 · main...feature · vitest · seed 42
+scope  1 source file(s) · 12 changed line(s)
+  0 test file(s) (tamper only)
+
+NOT MEASURED  WF-E306 (repo): 3 tests fail on the unmodified
+  code: src/retry.test.ts > caps; ghp_secret123 printed
+  fix:  fix the failing tests; if they need env vars, add
+    them to `env.pass` or pass `--pass-env NAME`
+This run did not measure the change; it is not a verdict on
+  the tests.
+
+caught 0 · survived 0 · uncovered 0 · timeout 0
+  excluded: invalid 0, ignored 0, equivalent 0, not run 0
+  mutants not run: cannot-measure
+
+Next: fix the cause above, then run wouldfail again.
+
+NOT MEASURED (WF-E306) · cannot measure, exit 3

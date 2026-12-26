@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "test": "vitest run || true",
+    "test:unit": "vitest run src/a"
+  }
+}

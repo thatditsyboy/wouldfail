@@ -1,0 +1,47 @@
+[
+  {
+    "file": "PLAN.md",
+    "sha256": "96dc67a079a1f4f42f2146599cafb9e29a7a8bccfbd41e9d219c2c2a20eeccea",
+    "reason": "Name history in the one-page summary: records why the product was renamed."
+  },
+  {
+    "file": "PLAN.md",
+    "sha256": "a2f5952c3ef23d541d6c22b871f5408bf3af94f253a32b258516618ef6140cdd",
+    "reason": "Decision M-24 itself, which defines this rule."
+  },
+  {
+    "file": "PLAN.md",
+    "sha256": "a22972661193393d9eba19029a129cfe3f92651c31cda21d1455dd6ded2bcd55",
+    "reason": "Quality gate Q21 itself, which defines this rule."
+  },
+  {
+    "file": "bench/corpus/harness/hooks.sh",
+    "sha256": "a6e7c43fae0e1883114d968b160f58cc364a2125e5b257e1d634a76a7f49f148",
+    "reason": "Head-to-head hook run: invokes the competitor's installed binary, which carries the old name."
+  },
+  {
+    "file": "bench/corpus/harness/real_defu.sh",
+    "sha256": "751cc68f433765d5a0be613cce13f7b17f9af8dff5f4322f40056cd070f0c5b4",
+    "reason": "Head-to-head run on unjs/defu: invokes the competitor's installed binary by its path."
+  },
+  {
+    "file": "bench/corpus/harness/run_tool.sh",
+    "sha256": "953e8f790858467c1687cfa92bee1fa6630fef685f1ac0bf3a8b916ba40a9391",
+    "reason": "Head-to-head run (JSON output): invokes the competitor's installed binary by its path."
+  },
+  {
+    "file": "bench/corpus/harness/run_tool.sh",
+    "sha256": "acb6f245b30340c0e512ae68d7fb346f6012ea92e76ffa32c89053cf55a92955",
+    "reason": "Head-to-head run (markdown output): invokes the competitor's installed binary by its path."
+  },
+  {
+    "file": "bench/corpus/run.sh",
+    "sha256": "484a5670859e445a78d114834dc52e119ad32a326593370f9c1e0e2037627bd5",
+    "reason": "Clones the competitor's repo at a pinned commit into a directory named after its slug."
+  },
+  {
+    "file": "bench/corpus/run.sh",
+    "sha256": "87a1a70e046a400312579227fc3c84e2fd1b3830f79356807607764e53acced3",
+    "reason": "Installs the competitor from that clone directory, whose name carries the old name."
+  }
+]

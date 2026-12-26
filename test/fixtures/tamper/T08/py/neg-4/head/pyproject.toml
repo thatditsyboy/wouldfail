@@ -1,0 +1,3 @@
+# coverage
+[tool.coverage.report]
+fail_under   =   95

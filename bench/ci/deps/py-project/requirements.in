@@ -1,0 +1,3 @@
+# Runner deps for fx-pytest-py (pytest 8.4.2 on Python 3.12, as in bench/corpus/run.sh).
+# Regenerate: uv pip compile bench/ci/deps/py-project/requirements.in --generate-hashes --python-version 3.12 --exclude-newer 2026-12-06T23:59:59Z -o bench/ci/deps/py-project/requirements.txt
+pytest==8.4.2

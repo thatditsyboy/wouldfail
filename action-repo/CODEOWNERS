@@ -1,0 +1,8 @@
+# REL-22, REL-41: the owner reviews every change to the Action's metadata, its release output and
+# its workflows. dist/ only ever appears on release commits made by the release workflow.
+*                       @thatditsyboy
+/action.yml             @thatditsyboy
+/dist/                  @thatditsyboy
+/.github/               @thatditsyboy
+/CODEOWNERS             @thatditsyboy
+/SECURITY.md            @thatditsyboy

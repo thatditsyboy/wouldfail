@@ -1,0 +1,10 @@
+{
+  "name": "bench-ci-deps-vitest",
+  "private": true,
+  "description": "Runner deps for fx-vitest-ts, the runner subset of bench/corpus/run.sh deps (no competitor tools).",
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

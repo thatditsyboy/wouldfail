@@ -1,0 +1,25 @@
+# REL-32: weekly, grouped, 7-day cooldown, no auto-merge. Security updates bypass the cooldown.
+# While the repository is private the limit is 0: every update pull request would run ci.yml on the
+# account's minutes. Remove both limits when it goes public (launch/checklist.md).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+    groups:
+      dev-tooling:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

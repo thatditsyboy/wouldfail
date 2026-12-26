@@ -1,0 +1,14 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-902",
+      "TC-SEC-076"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T09 error pkg/grade.py:2"
+    ]
+  }
+}

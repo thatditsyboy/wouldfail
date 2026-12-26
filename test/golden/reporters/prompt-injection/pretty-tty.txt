@@ -1,0 +1,26 @@
+wouldfail 0.0.0 · main...feature · vitest · seed 42
+scope  1 source file(s) · 2 changed line(s) · 0 test file(s) (tamper only)
+base   tests pass on the unmodified code · canaries 2/2 passed
+
+[33mWARN[39m  test strength 0/2 (0%)
+      score warn (fewer than 5 scored mutants) · tamper pass · file floor warn
+We made 2 small breaks in the code this PR changed. Tests caught 0.
+
+Files below the floor (1)
+  warn  src/backoff.ts: 0/2 caught
+
+Not noticed: code was broken and every test still passed (1)
+  src/backoff.ts
+    survived  src/backoff.ts:14:10   >=  →  >   boundary
+
+No test runs this code (1)
+  uncovered  src/backoff.ts:15   no test runs this line (1 break)
+
+caught 0 · survived 1 · uncovered 1 · timeout 0
+  excluded: invalid 0, ignored 0, equivalent 0, not run 0
+
+Next: add assertions that pin the exact behaviour of the lines above.
+      Agent-readable: wouldfail --format agent
+        Full report: wouldfail report-path
+
+[33mWARN[39m 0/2 (0%) · 1 file(s) below the floor

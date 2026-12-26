@@ -1,0 +1,8 @@
+{
+  "name": "wouldfail-ci-claude-code",
+  "private": true,
+  "description": "The Claude Code version that validates the plugin in CI (docs/agents/sources.md). Not shipped.",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.352"
+  }
+}

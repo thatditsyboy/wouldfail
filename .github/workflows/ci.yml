@@ -1,0 +1,506 @@
+name: ci
+
+# While the repository is private, a push or a pull request runs only pr-fast, the supply chain checks,
+# the old-Node refusal, the validators and the Python 3.12 leg. The other jobs show as skipped: they
+# are "not run", not passed, although GitHub reports a skipped job as successful. Run them by hand
+# with "Run workflow". `visibility == 'public'` skips when the event carries no repository;
+# `!private` would run.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      linux:
+        description: Linux jobs to run (each leg is a full test run)
+        type: choice
+        default: none
+        options: [none, node-floor, ubuntu-24.04, ubuntu-24.04-arm, python, all]
+      macos:
+        description: Also run the four macOS legs, at about ten times the price per minute?
+        type: choice
+        default: "no"
+        options: ["no", "yes"]
+
+# REL-12: no default token scopes; each job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  pr-fast:
+    name: pr-fast (lint, typecheck, tests, quality checks)
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    # Estimated: about 100 minutes on the 2-core runner of a private repository, less on 4 public cores.
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install dev dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: Lint and format (Biome)
+        run: npm run lint
+      - name: Typecheck (TypeScript 7)
+        run: npm run typecheck
+      - name: Typecheck (TypeScript 5.9)
+        run: npm run typecheck:ts59
+      - name: Test runners the execution tests drive (no lifecycle scripts)
+        run: node scripts/test-deps.mjs
+      # The Python runner code (src/runners/pytest-*.ts, run-pytest.ts) is under the runners
+      # coverage floor, so the floor is measured with a pytest the Python tests can find.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned pytest (hash-checked)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes --no-deps \
+            -r python/tests/requirements/pytest-8.4.2.txt
+      - name: Unit, integration, property and e2e tests with the coverage floor (Q5)
+        env:
+          WOULDFAIL_TEST_PYTEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+          WOULDFAIL_TEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+          # An oracle made immutable with sudo chattr +i: only this job runs that cell.
+          WOULDFAIL_TEST_CHATTR: "1"
+        # One worker per core: vitest would keep one core free, and many tests only wait for a run.
+        run: VITEST_MAX_WORKERS="$(node -p "os.availableParallelism()")" npm run test:coverage
+      - name: Build
+        run: npm run build
+      # TC-SEC-055, the Linux half. With -t a skipped test does not fail the run, so the step itself
+      # checks that both tests ran and passed. They run as the runner user inside the namespace.
+      - name: Hook makes no network attempt (Linux, empty network namespace)
+        run: |
+          out="$RUNNER_TEMP/netns.json"
+          sudo unshare -n -- sudo -u "$(id -un)" env PATH="$PATH" HOME="$HOME" CI=true WOULDFAIL_TEST_NETNS=1 \
+            node_modules/.bin/vitest run test/e2e/hook-bin.test.ts -t "no network under unshare -n" \
+            --reporter=verbose --reporter=json --outputFile.json="$out"
+          node scripts/check-ran.mjs "$out" 2 "no network under unshare -n"
+      - name: Study and bench tooling tests (Python stdlib, no network)
+        run: npm run test:py
+      - name: Dependencies, size and install scripts (Q2, Q9)
+        run: |
+          npm run check:deps
+          npm run check:size
+      - name: Startup budget (Q9)
+        run: npm run check:startup
+      - name: Old-name grep (Q21)
+        run: npm run check:names
+      - name: Module boundaries and source rules (Q1, 02 §5.2)
+        run: |
+          npm run check:boundaries
+          npm run check:source
+      - name: Generated docs and schemas match their sources (Q11, Q12)
+        run: npm run check:generated
+      - name: Workflow pins and permissions (REL-10, REL-12)
+        run: npm run check:actions
+      - name: Pull request title (Q13)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/check-commits.mjs --title-env PR_TITLE
+      - name: Changeset for src/ and python/ (Q13)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/check-changeset.mjs --base "origin/${BASE_REF}"
+
+  # REL-10, REL-11, REL-33: supply-chain checks on every pull request. The tools are downloaded as
+  # pinned release binaries and checked against the SHA-256 recorded by GitHub for that asset, so
+  # no third-party action runs here. Bumping a tool means updating its version and checksum.
+  # REL-10's workflow lockfile is checked twice: offline by `check-actions` (every SHA pin equals
+  # its locked commit) and online by `lock-actions --verify` with the pinned gh-actions-lock
+  # extension (tags that moved, impostor commits).
+  security:
+    name: supply chain (zizmor, actionlint, npm signatures, OSV-Scanner)
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      ZIZMOR_VERSION: 1.33.1
+      ZIZMOR_SHA256: 3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+      OSV_SCANNER_VERSION: 2.7.1
+      OSV_SCANNER_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install pinned zizmor, actionlint and OSV-Scanner (checksum verified)
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/wf-tools"
+          mkdir -p "$bin"
+          cd "$RUNNER_TEMP"
+          gh_dl="https://github.com"
+          curl -fsSLo zizmor.tar.gz \
+            "$gh_dl/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSLo actionlint.tar.gz \
+            "$gh_dl/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLo osv-scanner \
+            "$gh_dl/google/osv-scanner/releases/download/v${OSV_SCANNER_VERSION}/osv-scanner_linux_amd64"
+          echo "${ZIZMOR_SHA256}  zizmor.tar.gz" | sha256sum -c -
+          echo "${ACTIONLINT_SHA256}  actionlint.tar.gz" | sha256sum -c -
+          echo "${OSV_SCANNER_SHA256}  osv-scanner" | sha256sum -c -
+          tar -xzf zizmor.tar.gz -C "$bin" zizmor
+          tar -xzf actionlint.tar.gz -C "$bin" actionlint
+          install -m 0755 osv-scanner "$bin/osv-scanner"
+      - name: Workflow pins, permissions and lockfile coverage (local rules)
+        run: node scripts/check-actions.mjs
+      - name: Workflow lockfile verified online (gh-actions-lock, pinned)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          node scripts/lock-actions.mjs --verify
+      - name: Render the workflow templates as init writes them
+        run: node scripts/render-templates.mjs "$RUNNER_TEMP/wf-templates"
+      - name: zizmor (no ignores) over .github/, the action repo and the rendered templates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t templates < <(find "$RUNNER_TEMP/wf-templates" -type f -name '*.yml' | sort)
+          "$RUNNER_TEMP/wf-tools/zizmor" --persona regular --format plain .github/ action-repo/.github/ "${templates[@]}"
+      - name: actionlint over workflows, the action repo and the rendered templates
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find .github/workflows action-repo/.github/workflows "$RUNNER_TEMP/wf-templates" -type f \( -name '*.yml' -o -name '*.yaml' \) | sort)
+          "$RUNNER_TEMP/wf-tools/actionlint" -color "${files[@]}"
+      - name: Install dev dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: npm registry signatures and attestations
+        run: npm audit signatures
+      - name: OSV-Scanner on package-lock.json and the pinned Claude Code
+        run: |
+          "$RUNNER_TEMP/wf-tools/osv-scanner" scan source --lockfile=package-lock.json \
+            --lockfile=.github/tools/claude-code/package-lock.json
+
+  node-floor:
+    name: tests on the Node floor (22.18.0)
+    if: >-
+      (github.event_name != 'workflow_dispatch' && github.event.repository.visibility == 'public')
+      || inputs.linux == 'node-floor' || inputs.linux == 'all'
+    runs-on: ubuntu-24.04
+    # Estimated: about 95 minutes on 2 cores.
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.18.0
+      - run: npm ci --ignore-scripts
+      # As in pr-fast: with CI set, a test whose runner or pytest is missing fails instead of skipping.
+      - name: Test runners the execution tests drive (no lifecycle scripts)
+        run: node scripts/test-deps.mjs
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned pytest (hash-checked)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes --no-deps \
+            -r python/tests/requirements/pytest-8.4.2.txt
+      - name: Unit, golden, integration and e2e tests
+        env:
+          WOULDFAIL_TEST_PYTEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+          WOULDFAIL_TEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+        # One worker per core: vitest would keep one core free, and many tests only wait for a run.
+        run: VITEST_MAX_WORKERS="$(node -p "os.availableParallelism()")" npm test
+      - run: npm run build
+      - run: npm run check:startup
+
+  # TC-XPL-001 and TC-XPL-005 (Q8): the suite on every supported OS and Node line. pr-fast
+  # (ubuntu-24.04, Node 24) and node-floor (ubuntu-24.04, 22.18.0) already cover two cells. Windows
+  # is not supported (R28): its leg is non-blocking and checks the refusal (TC-XPL-007). A run by hand
+  # takes only the images it asks for: the others become "none", which `exclude` drops.
+  platforms:
+    name: platforms (${{ matrix.os }}, Node ${{ matrix.node }})
+    if: >-
+      (github.event_name != 'workflow_dispatch' && github.event.repository.visibility == 'public')
+      || inputs.linux == 'ubuntu-24.04' || inputs.linux == 'ubuntu-24.04-arm' || inputs.linux == 'all'
+      || inputs.macos == 'yes'
+    runs-on: ${{ matrix.os }}
+    # Estimated: about 95 minutes on 2 cores.
+    timeout-minutes: 180
+    continue-on-error: ${{ matrix.os == 'windows-2025' }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ${{ (github.event_name != 'workflow_dispatch' || inputs.linux == 'ubuntu-24.04' || inputs.linux == 'all') && 'ubuntu-24.04' || 'none' }}
+          - ${{ (github.event_name != 'workflow_dispatch' || inputs.linux == 'ubuntu-24.04-arm' || inputs.linux == 'all') && 'ubuntu-24.04-arm' || 'none' }}
+          - ${{ (github.event_name != 'workflow_dispatch' || inputs.macos == 'yes') && 'macos-15' || 'none' }}
+          - ${{ github.event_name != 'workflow_dispatch' && 'windows-2025' || 'none' }}
+        node: ["22.18.0", "22", "24", "26"]
+        exclude:
+          - os: none
+          - os: ubuntu-24.04
+            node: "22.18.0"
+          - os: ubuntu-24.04
+            node: "24"
+          - os: windows-2025
+            node: "22.18.0"
+          - os: windows-2025
+            node: "22"
+          - os: windows-2025
+            node: "26"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Install dev dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: Test runners the execution tests drive (no lifecycle scripts)
+        run: node scripts/test-deps.mjs
+      # No pytest on Windows: wouldfail refuses to run there (R28), so its Python runs cannot be
+      # tested, and the venv layout differs (Scripts, not bin). The Python tests fail by name in that
+      # leg, which is non-blocking.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: runner.os != 'Windows'
+        with:
+          python-version: "3.12"
+      - name: Install pinned pytest (hash-checked)
+        if: runner.os != 'Windows'
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes --no-deps \
+            -r python/tests/requirements/pytest-8.4.2.txt
+      - name: Unit, golden, integration and e2e tests
+        # On Windows the results are reported, and the refusal check below still runs.
+        continue-on-error: ${{ matrix.os == 'windows-2025' }}
+        env:
+          WOULDFAIL_TEST_PYTEST_PYTHONS: ${{ runner.os != 'Windows' && format('{0}/venv/bin/python', runner.temp) || '' }}
+          WOULDFAIL_TEST_PYTHONS: ${{ runner.os != 'Windows' && format('{0}/venv/bin/python', runner.temp) || '' }}
+        # One worker per core: vitest would keep one core free, and many tests only wait for a run.
+        shell: bash
+        run: VITEST_MAX_WORKERS="$(node -p "os.availableParallelism()")" npm test
+      - name: Build and startup budget
+        run: |
+          npm run build
+          npm run check:startup
+      - name: Windows is refused with WF-E315 and a WSL hint (TC-XPL-007)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set +e
+          node bin/wouldfail.cjs 2> stderr.txt
+          code=$?
+          set -e
+          cat stderr.txt
+          test "$code" -eq 3
+          grep -q "WF-E315" stderr.txt
+
+  preamble-old-node:
+    name: preamble refuses Node ${{ matrix.node }} (R6)
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22.17.1"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Record the old Node binary
+        id: old-node
+        run: echo "path=$(command -v node)" >> "$GITHUB_OUTPUT"
+      - name: Below the floor, --version exits 3 with WF-E304
+        run: |
+          set +e
+          node bin/wouldfail.cjs --version 2> stderr.txt
+          code=$?
+          set -e
+          cat stderr.txt
+          test "$code" -eq 3
+          grep -q "^wouldfail: error WF-E304: Node >=22.18 required, found v" stderr.txt
+      - name: Below the floor, hook mode allows the stop and exits 0
+        run: |
+          out=$(node bin/wouldfail.cjs hook claude)
+          echo "$out"
+          echo "$out" | grep -q '"systemMessage"'
+      # The richer e2e test runs under a supported Node and spawns the old binary recorded above.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install dev dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: test/e2e/bin.test.ts against the real old Node binary
+        env:
+          WOULDFAIL_OLD_NODE_BINS: ${{ steps.old-node.outputs.path }}
+        run: npx vitest run test/e2e/bin.test.ts
+
+  # TC-XPL-003 (Python 3.10-3.14) and the TC-SEL-016 pytest contract matrix (7.4, 8.x, 9.x). Pins are
+  # hash-locked. This leg gates Python coverage at 90% (PLAN §6.3 row 4) and lints the shipped Python;
+  # python-helper-others runs the other versions.
+  python-helper:
+    name: python helper (3.12, pytest 8.4.2)
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    # Estimated: about 15 minutes on 2 cores.
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Helper tests without pytest (the helper itself is stdlib only)
+        run: python -m unittest discover -s python/tests
+      - name: Install pinned pytest (hash-checked)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes --no-deps \
+            -r "python/tests/requirements/pytest-8.4.2.txt"
+      - name: Helper and plugin tests with coverage (90% floor)
+        working-directory: python
+        env:
+          COVERAGE_CORE: sysmon
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -m coverage run --branch \
+            --include=wouldfail_helper.py,wouldfail_pytest.py -m unittest discover -s tests -v
+          "$RUNNER_TEMP/venv/bin/python" -m coverage report -m --fail-under=90
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: wouldfail end to end on pytest projects (TC-XPL-003, Phase 4 E2E rows)
+        env:
+          WOULDFAIL_TEST_PYTEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+          WOULDFAIL_TEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+        run: >-
+          npx vitest run test/integration/py-run.test.ts test/integration/py-run-refusals.test.ts
+          test/integration/py-canary.test.ts test/e2e/py-signals.test.ts test/integration/bench-scope.test.ts
+      - name: mypy --strict and ruff on the shipped Python (TC-MUT-075)
+        run: |
+          python -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/python" -m pip install --require-hashes --no-deps \
+            -r python/tests/requirements/lint.txt
+          "$RUNNER_TEMP/lint/bin/python" -m mypy --strict --python-version 3.10 \
+            python/wouldfail_helper.py python/wouldfail_pytest.py
+          "$RUNNER_TEMP/lint/bin/python" -m ruff check --select E,F,W,B,UP,SIM \
+            --target-version py310 --line-length 110 python/wouldfail_helper.py python/wouldfail_pytest.py
+
+  python-helper-others:
+    name: python helper (${{ matrix.python }}, pytest ${{ matrix.pytest }})
+    if: >-
+      (github.event_name != 'workflow_dispatch' && github.event.repository.visibility == 'public')
+      || inputs.linux == 'python' || inputs.linux == 'all'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.13", "3.14"]
+        pytest: ["8.4.2"]
+        include:
+          - python: "3.10"
+            pytest: "7.4.4"
+          - python: "3.14"
+            pytest: "9.2.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Helper tests without pytest (the helper itself is stdlib only)
+        run: python -m unittest discover -s python/tests
+      - name: Install pinned pytest (hash-checked)
+        env:
+          PYTEST: ${{ matrix.pytest }}
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes --no-deps \
+            -r "python/tests/requirements/pytest-${PYTEST}.txt"
+      - name: Helper and plugin tests
+        run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s python/tests -v'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: wouldfail end to end on pytest projects (TC-XPL-003, Phase 4 E2E rows)
+        env:
+          WOULDFAIL_TEST_PYTEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+          WOULDFAIL_TEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+        run: >-
+          npx vitest run test/integration/py-run.test.ts test/integration/py-run-refusals.test.ts
+          test/integration/py-canary.test.ts test/e2e/py-signals.test.ts test/integration/bench-scope.test.ts
+
+  agent-integrations:
+    # TC-DST-008 and TC-DST-013 (PLAN §6.3 row 8): the official validators on the Claude Code
+    # plugin, the root marketplace file and both Agent Skills. Both tools are pinned exactly (the
+    # Claude Code version and the agentskills commit recorded in docs/agents/sources.md); this job
+    # needs network only to install them. Version bumps are reviewed like any other pin.
+    name: agent integrations (plugin and skill validators)
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the pinned validators (no lifecycle scripts)
+        run: |
+          npm ci --prefix .github/tools/claude-code --ignore-scripts --no-audit --no-fund
+          # `claude` itself is put in place by an install script, which stays off: use the platform
+          # package's binary directly.
+          echo "$PWD/.github/tools/claude-code/node_modules/@anthropic-ai/claude-code-linux-x64" >> "$GITHUB_PATH"
+          python -m venv "$RUNNER_TEMP/skills"
+          "$RUNNER_TEMP/skills/bin/python" -m pip install \
+            "git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+      - name: claude plugin validate (plugin and marketplace, strict)
+        run: |
+          claude plugin validate integrations/claude-plugin --strict
+          claude plugin validate . --strict
+      - name: skills-ref validate (standalone skill and plugin skill)
+        run: |
+          "$RUNNER_TEMP/skills/bin/skills-ref" validate integrations/skill/wouldfail
+          "$RUNNER_TEMP/skills/bin/skills-ref" validate integrations/claude-plugin/skills/check

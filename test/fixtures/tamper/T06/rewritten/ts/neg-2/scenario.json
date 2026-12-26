@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {
+    "headDeletes": [
+      "src/format.ts",
+      "test/format.test.ts",
+      "test/__snapshots__/format.test.ts.snap"
+    ]
+  },
+  "expect": {
+    "tc": [
+      "TC-TMP-1903"
+    ],
+    "polarity": "neg",
+    "tamper": []
+  }
+}

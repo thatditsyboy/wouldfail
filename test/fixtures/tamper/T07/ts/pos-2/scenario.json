@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-702"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T07 warn test/pricing.test.js:3"
+    ]
+  }
+}

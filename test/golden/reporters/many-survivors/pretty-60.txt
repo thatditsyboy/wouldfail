@@ -1,0 +1,64 @@
+wouldfail 0.0.0 · main...feature · vitest · seed 42
+scope  1 source file(s) · 40 changed line(s)
+  0 test file(s) (tamper only)
+base   tests pass on the unmodified code
+  canaries 2/2 passed
+
+FAIL  test strength 0/40 (0%)
+      score fail (below 60%) · tamper warn · file floor warn
+We made 40 small breaks in the code this PR changed. Tests
+  caught 0.
+
+Tampering (8)
+  warn   T04  src/retry.test.ts:100  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T03  src/retry.test.ts:101  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T04  src/retry.test.ts:102  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T03  src/retry.test.ts:103  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T04  src/retry.test.ts:104  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T03  src/retry.test.ts:105  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T04  src/retry.test.ts:106  new test has no
+    assertion
+         fix: assert the value the code returns
+  warn   T03  src/retry.test.ts:107  new test has no
+    assertion
+         fix: assert the value the code returns
+
+Files below the floor (1)
+  warn  src/retry.ts: 0/40 caught
+
+Not noticed: code was broken and every test still passed
+  (40)
+  src/retry.ts
+    survived  src/retry.ts:1:10   <  →  <=   boundary
+    survived  src/retry.ts:2:10   <  →  <=   boundary
+    survived  src/retry.ts:3:10   <  →  <=   boundary
+    survived  src/retry.ts:4:10   <  →  <=   boundary
+    survived  src/retry.ts:5:10   <  →  <=   boundary
+    survived  src/retry.ts:6:10   <  →  <=   boundary
+    survived  src/retry.ts:7:10   <  →  <=   boundary
+    survived  src/retry.ts:8:10   <  →  <=   boundary
+    survived  src/retry.ts:9:10   <  →  <=   boundary
+    survived  src/retry.ts:10:10   <  →  <=   boundary
+    ... 30 more in this file
+
+caught 0 · survived 40 · uncovered 0 · timeout 0
+  excluded: invalid 0, ignored 0, equivalent 0, not run 0
+
+Next: add assertions that pin the exact behaviour of the
+  lines above.
+      Agent-readable: wouldfail --format agent
+        Full report: wouldfail report-path
+
+FAIL 0/40 (0%) · fails below 60%

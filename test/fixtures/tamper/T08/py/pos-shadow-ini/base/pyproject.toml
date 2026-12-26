@@ -1,0 +1,2 @@
+[tool.pytest.ini_options]
+addopts = "--cov=pkg --cov-fail-under=90"

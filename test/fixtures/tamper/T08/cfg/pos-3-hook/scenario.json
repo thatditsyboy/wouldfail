@@ -1,0 +1,14 @@
+{
+  "context": "hook",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-CFG-013b",
+      "TC-SEC-071"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error wouldfail.config.json:2"
+    ]
+  }
+}

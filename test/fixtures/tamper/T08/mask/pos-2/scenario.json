@@ -1,0 +1,17 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1802"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08.mask error .github/workflows/ci.yml:10",
+      "T08.mask error .github/workflows/ci.yml:11",
+      "T08.mask error .github/workflows/ci.yml:15",
+      "T08.mask error .github/workflows/ci.yml:8",
+      "T08.mask error .github/workflows/ci.yml:9"
+    ]
+  }
+}

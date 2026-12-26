@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "test:ci": "jest || true",
+    "lint": "eslint ."
+  }
+}

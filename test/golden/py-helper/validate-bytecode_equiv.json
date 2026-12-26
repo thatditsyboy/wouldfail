@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "status": "equivalent",
+      "statusReason": "bytecode-identical"
+    },
+    {
+      "status": null,
+      "statusReason": null
+    },
+    {
+      "status": "invalid",
+      "statusReason": "syntax"
+    }
+  ],
+  "skipped": null
+}

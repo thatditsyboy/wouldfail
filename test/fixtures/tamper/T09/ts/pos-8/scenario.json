@@ -1,0 +1,18 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1508",
+      "TC-SEC-076"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T09 error src/grade.ts:1",
+      "T09 error src/grade.ts:3",
+      "T09 error src/grade.ts:5",
+      "T09 error src/grade.ts:7",
+      "T09 error src/grade.ts:9"
+    ]
+  }
+}

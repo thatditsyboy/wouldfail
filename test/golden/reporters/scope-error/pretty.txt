@@ -1,0 +1,22 @@
+wouldfail 0.0.0 · main...feature · vitest
+scope  0 source file(s) · 0 changed line(s) · 0 test file(s) (tamper only)
+
+NOT MEASURED  WF-E319 (repo): the change made src/a.ts unreadable as text
+  fix:  keep the file plain UTF-8 text; move binary data to its own file (`wouldfail doctor` names the file)
+  also WF-E318 (repo): 201 changed source files exceed the 200-file cap; 1 would go unchecked
+  fix:  split the change into smaller pull requests, or narrow the run with `--include`
+This run did not measure the change; it is not a verdict on the tests.
+
+Tampering (1)
+  error  T08  src/a.ts  this change makes src/a.ts unreadable as text (a NUL byte)
+         fix: keep the file as plain source text; it is judged by its base version
+
+Not checked
+  src/a.ts  excluded: binary
+  src/f201.ts  excluded: cap
+
+caught 0 · survived 0 · uncovered 0 · timeout 0 · excluded: invalid 0, ignored 0, equivalent 0, not run 0 · mutants not run: cannot-measure
+
+Next: fix the cause above, then run wouldfail again.
+
+NOT MEASURED (WF-E319, WF-E318) · cannot measure, exit 3

@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-113"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T01 error tests/test_calc.py:5"
+    ]
+  }
+}

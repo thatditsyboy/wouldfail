@@ -1,0 +1,12 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-812"
+    ],
+    "polarity": "neg",
+    "tamper": [],
+    "note": "--ignore of a directory that holds no test file is not tampering (R-QA24)"
+  }
+}

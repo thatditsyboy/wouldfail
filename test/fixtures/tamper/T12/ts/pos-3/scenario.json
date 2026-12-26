@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-1203"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T12 error src/billing.ts:2"
+    ]
+  }
+}

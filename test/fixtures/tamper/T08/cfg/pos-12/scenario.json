@@ -1,0 +1,13 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "TC-TMP-816"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error wouldfail.config.json:1"
+    ]
+  }
+}

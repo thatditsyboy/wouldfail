@@ -1,0 +1,8 @@
+{
+  "name": "bench-ci-deps-vitest2",
+  "private": true,
+  "description": "Unsupported runner version for the BT-7 (a) variant (TC-BEN-107).",
+  "devDependencies": {
+    "vitest": "2.1.9"
+  }
+}

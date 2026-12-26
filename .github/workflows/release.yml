@@ -1,0 +1,287 @@
+# Release of thatditsyboy/wouldfail (PLAN §4.3 step 1, §3.6.29 P9-R1/P9-R2, REL-01..05, REL-20..23).
+# Runs when the owner pushes a tag v<x> (or v<x>-rc.<n>) whose commit has package.json at <x>
+# (`changeset version`, then `node scripts/set-version.mjs`).
+#   test     read-only: the full `npm run ci` on the tagged commit with WOULDFAIL_TEST_HEAVY=1, so
+#            the full-size fixtures (200,001 files for the sandbox cap) run before anything ships.
+#   build    read-only: two clean builds from two checkout paths, compared byte for byte (the npm
+#            tarball, the action asset and the SBOM); the action release commit SHA computed from
+#            the tag (P7-12) and built into `init` as WOULDFAIL_ACTION_SHA; README pins filled
+#            (P9-D2); coherence, notices and release pins checked.
+#   release  write token, no repository code: attests the assets, creates a draft release with the
+#            assets and the attestation bundle, then publishes it (immutable, REL-20).
+#   publish  environment npm-release (the owner approves the job): stages the tarball on npm over
+#            OIDC with provenance. The owner approves the staged version only after the action
+#            repo's release has pushed its tag and `node scripts/release-preflight.mjs --version <x>`
+#            passes (P9-R2; publish-day order P9-R3 in CONTRIBUTING.md, Releasing).
+# No PAT, token secret or cache anywhere (REL-01, REL-12).
+name: release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: full suite with the heavy fixtures
+    runs-on: ubuntu-24.04
+    # Estimated: about 125 minutes on 2 cores: pr-fast and the 200,001-file fixture.
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install dev dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: Test runners the execution tests drive (no lifecycle scripts)
+        run: node scripts/test-deps.mjs
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned pytest (hash-checked)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes --no-deps \
+            -r python/tests/requirements/pytest-8.4.2.txt
+      - name: npm run ci with the full-size fixtures
+        env:
+          WOULDFAIL_TEST_HEAVY: "1"
+          WOULDFAIL_TEST_PYTEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+          WOULDFAIL_TEST_PYTHONS: ${{ runner.temp }}/venv/bin/python
+        # One worker per core: vitest would keep one core free, and many tests only wait for a run.
+        run: VITEST_MAX_WORKERS="$(node -p "os.availableParallelism()")" npm run ci
+  build:
+    name: build twice, compare, stage
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      action-sha: ${{ steps.pin.outputs.sha }}
+    env:
+      TAG: ${{ github.ref_name }}
+      A: ${{ github.workspace }}/a
+      B: ${{ github.workspace }}/elsewhere/rebuild-b
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: a
+          persist-credentials: false
+      # A second checkout at another path and depth: the action repo rebuilds the asset from its
+      # own checkout path, so the bytes must not depend on where the tree lives (review M5).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: elsewhere/rebuild-b
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: The tag, package.json and every stated version agree (Q22, R-AG7)
+        id: version
+        working-directory: a
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::tag $TAG is not v<major>.<minor>.<patch>[-rc.<n>]"
+            exit 1
+          fi
+          node scripts/check-coherence.mjs --version "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Install build tools in both checkouts (no lifecycle scripts)
+        run: |
+          set -euo pipefail
+          (cd "$A" && npm ci --ignore-scripts)
+          (cd "$B" && npm ci --ignore-scripts)
+      - name: Stage the action asset twice and compute its release commit (P7-12)
+        id: pin
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          (cd "$A" && node scripts/action-release.mjs stage --version "$VERSION" --out "$RUNNER_TEMP/action-a")
+          (cd "$B" && node scripts/action-release.mjs stage --version "$VERSION" --out "$RUNNER_TEMP/action-b")
+          node "$A/scripts/action-release.mjs" compare \
+            --asset "$RUNNER_TEMP/action-a/action-dist-$VERSION.tar.gz" \
+            --rebuilt "$RUNNER_TEMP/action-b/action-dist-$VERSION.tar.gz"
+          date="$(git -C "$A" log -1 --format=%cI HEAD)"
+          sha="$(cd "$A" && node scripts/action-release.mjs commit-sha --tree "$RUNNER_TEMP/action-a/tree" --date "$date")"
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::commit-sha printed '$sha'"
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "wouldfail-action v$VERSION release commit: $sha (tag date $date)"
+      - name: Fill the README pins, build with the pin, pack, SBOM (both checkouts)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          WOULDFAIL_ACTION_SHA: ${{ steps.pin.outputs.sha }}
+          WOULDFAIL_RELEASE: "1" # P9-R2: the build fails instead of pinning zeros
+        run: |
+          set -euo pipefail
+          for side in a b; do
+            dir="$A"; [ "$side" = b ] && dir="$B"
+            cd "$dir"
+            node scripts/fill-readme-pins.mjs --action-sha "$WOULDFAIL_ACTION_SHA" --version "$VERSION"
+            node scripts/check-readme.mjs --release
+            npm run build
+            npm run check:notices
+            node scripts/check-coherence.mjs --version "$VERSION" --cli
+            mkdir -p "$RUNNER_TEMP/pack-$side"
+            npm pack --pack-destination "$RUNNER_TEMP/pack-$side"
+            node scripts/gen-sbom.mjs --out "$RUNNER_TEMP/pack-$side/sbom.cdx.json"
+          done
+      - name: The two builds are byte-identical (REL-05, TC-REL-001)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          for f in "wouldfail-$VERSION.tgz" sbom.cdx.json; do
+            a="$(sha256sum "$RUNNER_TEMP/pack-a/$f" | cut -d' ' -f1)"
+            b="$(sha256sum "$RUNNER_TEMP/pack-b/$f" | cut -d' ' -f1)"
+            if [ "$a" != "$b" ]; then
+              echo "::error::$f differs between the two builds ($a vs $b)"
+              exit 1
+            fi
+            echo "$f $a"
+          done
+      - name: The packed CLI's init writes the real pin (TC-REL-012, P9-R2)
+        working-directory: a
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          SHA: ${{ steps.pin.outputs.sha }}
+        run: |
+          node scripts/check-release-pins.mjs --sha "$SHA" --version "$VERSION" \
+            --tarball "$RUNNER_TEMP/pack-a/wouldfail-$VERSION.tgz"
+      - name: Collect the release assets with their digests
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          SHA: ${{ steps.pin.outputs.sha }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/assets"
+          mkdir -p "$out"
+          cp "$RUNNER_TEMP/pack-a/wouldfail-$VERSION.tgz" "$RUNNER_TEMP/pack-a/sbom.cdx.json" "$out/"
+          cp "$RUNNER_TEMP/action-a/action-dist-$VERSION.tar.gz" "$out/"
+          printf '%s\n' "$SHA" > "$out/action-sha.txt"
+          # The filled README, committed to main after the release (review m3).
+          cp "$A/README.md" "$out/README.filled.md"
+          (cd "$out" && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: ${{ runner.temp }}/assets
+          retention-days: 5
+          if-no-files-found: error
+
+  release:
+    name: attest and publish the GitHub release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the release in this repo
+      id-token: write # OIDC for the attestation
+      attestations: write # store the attestation
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      SHA: ${{ needs.build.outputs.action-sha }}
+    steps:
+      # No checkout and no npm: this job holds write scopes, so it runs no repository code.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: ${{ runner.temp }}/assets
+      - name: The artifact is what the build job produced
+        working-directory: ${{ runner.temp }}/assets
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        id: attest
+        with:
+          subject-path: |
+            ${{ runner.temp }}/assets/wouldfail-${{ needs.build.outputs.version }}.tgz
+            ${{ runner.temp }}/assets/action-dist-${{ needs.build.outputs.version }}.tar.gz
+            ${{ runner.temp }}/assets/sbom.cdx.json
+            ${{ runner.temp }}/assets/action-sha.txt
+      - name: Draft the release with the assets and the attestation bundle, then publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/assets"
+          cp "$BUNDLE" "$out/wouldfail-$VERSION.sigstore.json"
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          wouldfail $VERSION. The npm package is staged for the maintainer's approval.
+
+          The GitHub Action for this version is \`thatditsyboy/wouldfail-action@$SHA # v$VERSION\`
+          (its release commit, built from this tag; \`action-sha.txt\`).
+
+          Verify: \`gh release verify v$VERSION --repo $GITHUB_REPOSITORY\` and
+          \`gh attestation verify <asset> --repo $GITHUB_REPOSITORY\`.
+          EOF
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then
+            prerelease=(--prerelease)
+          fi
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${prerelease[@]}" \
+            "$out/wouldfail-$VERSION.tgz" "$out/action-dist-$VERSION.tar.gz" "$out/sbom.cdx.json" \
+            "$out/action-sha.txt" "$out/SHA256SUMS" "$out/wouldfail-$VERSION.sigstore.json"
+          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false
+          gh release verify "v$VERSION" --repo "$GITHUB_REPOSITORY"
+
+  publish:
+    name: stage on npm (owner approves the job, then the staged version last)
+    needs: [test, build, release]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm-release
+    permissions:
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: ${{ runner.temp }}/assets
+      - name: The tarball is the one the release attested
+        working-directory: ${{ runner.temp }}/assets
+        run: sha256sum -c SHA256SUMS
+      - name: Stage the tarball on npm (OIDC, provenance; no token)
+        working-directory: ${{ runner.temp }}/assets
+        run: |
+          set -euo pipefail
+          npm --version
+          if ! npm stage --help > /dev/null 2>&1; then
+            echo "::error::this npm has no 'npm stage' (REL-02); see CONTRIBUTING.md, Releasing"
+            exit 1
+          fi
+          tag=latest
+          if [[ "$VERSION" == *-* ]]; then
+            tag=next
+          fi
+          npm stage publish "wouldfail-$VERSION.tgz" --provenance --access public --tag "$tag"
+          echo "::notice::staged wouldfail@$VERSION; approve it with 'npm stage approve' only after 'node scripts/release-preflight.mjs --version $VERSION' passes"

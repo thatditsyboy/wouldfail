@@ -1,0 +1,3 @@
+[tool.wouldfail]
+maxMutants = 10
+skipCalls = ["metrics.*"]

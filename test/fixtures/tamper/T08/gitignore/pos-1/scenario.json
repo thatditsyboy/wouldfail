@@ -1,0 +1,15 @@
+{
+  "context": "cli",
+  "git": {},
+  "expect": {
+    "tc": [
+      "N-PM-33"
+    ],
+    "polarity": "pos",
+    "tamper": [
+      "T08 error .gitignore:2"
+    ],
+    "range": "main",
+    "note": "a working-tree range: the ignored untracked source is hidden by the change"
+  }
+}

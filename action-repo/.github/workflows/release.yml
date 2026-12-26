@@ -1,0 +1,269 @@
+# Release of thatditsyboy/wouldfail-action (PLAN §4.3, blocker 5, §3.6.29 P9-R1/P9-R2). Run by
+# hand after the matching thatditsyboy/wouldfail release is published:
+#   rebuild (read-only, no approval needed):
+#     1. download action-dist-<version>.tar.gz and action-sha.txt from that release and verify
+#        both attestations;
+#     2. check out thatditsyboy/wouldfail at the tag, rebuild independently, require byte equality;
+#     3. check version coherence (Q22);
+#     4. compute the release commit (scripts/action-release.mjs) and require it to equal the SHA
+#        the npm package pins (action-sha.txt), before anything is written (P9-R2).
+#   release (environment action-release, write scopes, no repository code and no npm):
+#     5. recreate that commit with plain git from the verified asset and require the same SHA;
+#     6. attest dist/index.mjs, push tag v<version>, create a DRAFT release with the attestation
+#        bundle attached (Scorecard Signed-Releases, review M3);
+#   7. the owner publishes the draft (ticking "Publish this Action to the GitHub Marketplace"),
+#      then approves move-v0, which moves the floating v0 tag for non-breaking releases.
+# No PAT, deploy key or secret: only this repo's GITHUB_TOKEN and OIDC. No caches (REL-12).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "wouldfail version, without the leading v (for example 0.1.0)"
+        required: true
+        type: string
+      breaking:
+        description: "This release breaks Action inputs or outputs, so v0 must not move"
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    name: verify, rebuild, compare, compute the release commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+      date: ${{ steps.commit.outputs.date }}
+      asset-sha256: ${{ steps.commit.outputs.asset-sha256 }}
+    env:
+      VERSION: ${{ inputs.version }}
+      MAIN_REPO: thatditsyboy/wouldfail
+    steps:
+      - name: Check the version input
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::version must look like 0.1.0 or 0.1.0-rc.1"
+            exit 1
+          fi
+      - name: Download the action asset and the pinned SHA from the main repo's release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download "v$VERSION" --repo "$MAIN_REPO" \
+            --pattern "action-dist-$VERSION.tar.gz" --pattern action-sha.txt --dir "$RUNNER_TEMP/asset"
+      - name: Verify the main release and the assets' attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release verify "v$VERSION" --repo "$MAIN_REPO"
+          for f in "action-dist-$VERSION.tar.gz" action-sha.txt; do
+            gh attestation verify "$RUNNER_TEMP/asset/$f" \
+              --repo thatditsyboy/wouldfail \
+              --signer-workflow thatditsyboy/wouldfail/.github/workflows/release.yml \
+              --deny-self-hosted-runners
+          done
+      - name: Check out thatditsyboy/wouldfail at the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: thatditsyboy/wouldfail
+          ref: refs/tags/v${{ inputs.version }}
+          path: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install build tools (no lifecycle scripts)
+        working-directory: main
+        run: npm ci --ignore-scripts
+      - name: Rebuild the action bundle from the tag
+        working-directory: main
+        run: node scripts/action-release.mjs stage --version "$VERSION" --out "$RUNNER_TEMP/rebuild"
+      - name: Require the rebuild to equal the attested asset byte for byte (REL-22)
+        working-directory: main
+        run: |
+          node scripts/action-release.mjs compare \
+            --asset "$RUNNER_TEMP/asset/action-dist-$VERSION.tar.gz" \
+            --rebuilt "$RUNNER_TEMP/rebuild/action-dist-$VERSION.tar.gz"
+      - name: Version coherence (Q22)
+        working-directory: main
+        run: node scripts/check-coherence.mjs --version "$VERSION"
+      - name: Compute the release commit; it must be the one the npm package pins (P9-R2)
+        id: commit
+        working-directory: main
+        run: |
+          set -euo pipefail
+          date="$(git log -1 --format=%cI HEAD)"
+          sha="$(node scripts/action-release.mjs commit-sha --tree "$RUNNER_TEMP/rebuild/tree" --date "$date")"
+          pinned="$(tr -d '[:space:]' < "$RUNNER_TEMP/asset/action-sha.txt")"
+          if [ "$sha" != "$pinned" ]; then
+            echo "::error::the release commit is $sha, but the npm package pins $pinned"
+            exit 1
+          fi
+          {
+            echo "sha=$sha"
+            echo "date=$date"
+            echo "asset-sha256=$(sha256sum "$RUNNER_TEMP/asset/action-dist-$VERSION.tar.gz" | cut -d' ' -f1)"
+          } >> "$GITHUB_OUTPUT"
+          echo "release commit for v$VERSION: $sha (date $date)"
+
+  release:
+    name: commit, attest, tag, draft
+    needs: rebuild
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: action-release
+    permissions:
+      contents: write # push the release tag and create the draft release in this repo only
+      id-token: write # OIDC for the dist/index.mjs attestation
+      attestations: write # store that attestation
+    outputs:
+      sha: ${{ needs.rebuild.outputs.sha }}
+    env:
+      VERSION: ${{ inputs.version }}
+      MAIN_REPO: thatditsyboy/wouldfail
+      SHA: ${{ needs.rebuild.outputs.sha }}
+      TAG_DATE: ${{ needs.rebuild.outputs.date }}
+      ASSET_SHA256: ${{ needs.rebuild.outputs.asset-sha256 }}
+    steps:
+      # This job holds write scopes, so it runs no repository code: no checkout, no npm, only git
+      # on the asset the rebuild job verified (review M4).
+      - name: Download the verified asset again and check its digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download "v$VERSION" --repo "$MAIN_REPO" \
+            --pattern "action-dist-$VERSION.tar.gz" --dir "$RUNNER_TEMP/asset"
+          echo "$ASSET_SHA256  $RUNNER_TEMP/asset/action-dist-$VERSION.tar.gz" | sha256sum -c -
+      - name: Recreate the release commit with plain git; it must have the computed SHA
+        run: |
+          set -euo pipefail
+          tree="$RUNNER_TEMP/tree"
+          mkdir -p "$tree"
+          tar -xzf "$RUNNER_TEMP/asset/action-dist-$VERSION.tar.gz" -C "$tree"
+          when="$(date -u -d "$TAG_DATE" +%s) +0000"
+          bot='github-actions[bot]'
+          mail='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null HOME="$RUNNER_TEMP" LC_ALL=C TZ=UTC
+          export GIT_AUTHOR_NAME="$bot" GIT_AUTHOR_EMAIL="$mail" GIT_AUTHOR_DATE="$when"
+          export GIT_COMMITTER_NAME="$bot" GIT_COMMITTER_EMAIL="$mail" GIT_COMMITTER_DATE="$when"
+          git init -q --object-format=sha1 "$tree"
+          git -C "$tree" -c core.autocrlf=false -c core.fileMode=false add -A
+          made="$(git -C "$tree" commit-tree --no-gpg-sign "$(git -C "$tree" write-tree)" -m "v$VERSION")"
+          if [ "$made" != "$SHA" ]; then
+            echo "::error::plain git gives $made, the rebuild computed $SHA"
+            exit 1
+          fi
+      - name: Attest dist/index.mjs
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/tree/dist/index.mjs
+      - name: Push tag v<version> to the release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          if existing="$(git ls-remote --exit-code --tags "$remote" "refs/tags/v$VERSION")"; then
+            # A re-run after a later step failed: the same commit is fine, anything else is not.
+            if [ "${existing%%[[:space:]]*}" = "$SHA" ]; then
+              echo "tag v$VERSION already points to $SHA (re-run)"
+              exit 0
+            fi
+            echo "::error::tag v$VERSION already exists at ${existing%%[[:space:]]*}, not $SHA"
+            exit 1
+          fi
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git -C "$RUNNER_TEMP/tree" push "$remote" "$SHA:refs/tags/v$VERSION"
+      - name: Create the draft release with the attestation bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cp "$BUNDLE" "$RUNNER_TEMP/index.mjs.sigstore.json"
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Release commit \`$SHA\`, built from [thatditsyboy/wouldfail v$VERSION](https://github.com/$MAIN_REPO/releases/tag/v$VERSION).
+
+          \`\`\`yaml
+          - uses: ${GITHUB_REPOSITORY}@$SHA # v$VERSION
+          \`\`\`
+
+          Verify: \`gh release verify v$VERSION --repo ${GITHUB_REPOSITORY}\` and
+          \`gh attestation verify dist/index.mjs --repo ${GITHUB_REPOSITORY}\`.
+          EOF
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then
+            prerelease=(--prerelease)
+          fi
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${prerelease[@]}" \
+            "$RUNNER_TEMP/index.mjs.sigstore.json"
+
+  move-v0:
+    name: move the floating v0 tag (approve after publishing the draft)
+    needs: release
+    if: ${{ !inputs.breaking }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: action-release
+    permissions:
+      contents: write # move the v0 tag ref in this repo
+    env:
+      VERSION: ${{ inputs.version }}
+      SHA: ${{ needs.release.outputs.sha }}
+    steps:
+      - name: Require a published, immutable release, then move v0 forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/${GITHUB_REPOSITORY}"
+          if [[ ! "$VERSION" =~ ^0\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::notice::v$VERSION is not a 0.x final release; v0 stays where it is"
+            exit 0
+          fi
+          if ! release="$(gh api "$repo/releases/tags/v$VERSION")"; then
+            echo "::error::release v$VERSION is still a draft; publish it, then re-run this job"
+            exit 1
+          fi
+          if [ "$(jq -r .immutable <<< "$release")" != true ]; then
+            echo "::error::release v$VERSION is not immutable; enable immutable releases (REL-20)"
+            exit 1
+          fi
+          if [ "$(gh api "$repo/commits/v$VERSION" --jq .sha)" != "$SHA" ]; then
+            echo "::error::tag v$VERSION does not point to the release commit $SHA"
+            exit 1
+          fi
+          if current="$(gh api "$repo/git/ref/tags/v0" --jq .object.sha 2> /dev/null)"; then
+            previous="$(gh api "$repo/git/commits/$current" --jq .message | head -n 1)"
+            newest="$(printf '%s\n%s\n' "${previous#v}" "$VERSION" | sort -V | tail -n 1)"
+            if [ "$newest" != "$VERSION" ]; then
+              echo "::notice::v0 is at $previous, newer than v$VERSION; not moved"
+              exit 0
+            fi
+            gh api -X PATCH "$repo/git/refs/tags/v0" -f sha="$SHA" -F force=true > /dev/null
+          else
+            gh api -X POST "$repo/git/refs" -f ref=refs/tags/v0 -f sha="$SHA" > /dev/null
+          fi
+          echo "v0 -> $SHA (v$VERSION)"
