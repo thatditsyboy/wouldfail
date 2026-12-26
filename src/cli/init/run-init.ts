@@ -171,12 +171,28 @@ function installCommand(install: InstallPlan): string {
   return install.argv.join(" ");
 }
 
+/** package.json's version until the first release sets a real one. */
+const UNPUBLISHED_VERSION = "0.0.0";
+const UNPUBLISHED_FIX =
+  "do not install a package with that name; see https://github.com/thatditsyboy/wouldfail#try-it";
+
 /** Runs the package manager (the only network use, R24), or says why it did not. */
 function runInstall(plan: InitPlan, options: InitOptions, deps: InitDeps): string[] {
   if (options.agents.length === 0) {
     return [];
   }
   const install = plan.install;
+  // Before the first release the name on npm is not ours, so init never installs or suggests it.
+  if (deps.version === UNPUBLISHED_VERSION && (install === null || install.existing === null)) {
+    if (options.dryRun || options.noInstall || install === null) {
+      return [`wouldfail is not on npm yet, so nothing was installed. ${UNPUBLISHED_FIX}`];
+    }
+    throw new WouldfailError(
+      "WF-E201",
+      "wouldfail is not on npm yet, so init cannot install it; nothing was written",
+      UNPUBLISHED_FIX,
+    );
+  }
   const spec = `wouldfail@${deps.version}`;
   if (install === null) {
     return [

@@ -1,6 +1,6 @@
 // `wouldfail init --agent` (03 §1.5, §1.7, R24, R-AG5, R-AG8, SEC-58, SEC-59, W-36, OQ-08, OQ-09,
 // TC-INI-006..012, 024, 026, 027). The package manager child is faked; no test uses the network.
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CODEX_NOTE } from "../../../src/cli/init/agent-files.ts";
 import { ROADMAP_URL } from "../../../src/cli/init/agents.ts";
 import { installArgv, planInstall } from "../../../src/cli/init/install.ts";
@@ -11,6 +11,12 @@ import { VERSION } from "../../../src/core/version.ts";
 import { FR103, FR103_BLOCK } from "../../harness/diagnostics.ts";
 import { parseFrontmatter, stringField } from "../../harness/frontmatter.ts";
 import { createFixture, type Fixture, repoFile } from "./init-fixture.ts";
+
+// These cases are about a released version; init-unpublished.test.ts covers 0.0.0.
+vi.mock("../../../src/core/version.ts", async (original) => ({
+  ...(await original<typeof import("../../../src/core/version.ts")>()),
+  VERSION: "0.1.0",
+}));
 
 const LOCAL = ".claude/settings.local.json";
 const PROJECT = ".claude/settings.json";
