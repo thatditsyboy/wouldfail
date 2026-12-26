@@ -47,11 +47,38 @@ yourself would.
   such a file through a name put together while the program runs is not seen, so logic moved
   there that way is not measured, and the result can be a PASS.
 
-- **What the gate guarantees.** Every attempt to get around wouldfail that is written into files
-  that can reach a commit (tracked files, and untracked files that are not ignored) either fails
-  the gate or shows up as a named finding, in the CLI, in the Action and in the agent hook. This
-  includes skip and ignore comments, loosened thresholds or tamper severities, config edits,
-  `.gitattributes` changes, and content that would make a source file look generated or binary.
+- **What the gate covers.** wouldfail is built to catch weak tests and the ordinary ways of
+  getting a green check without earning it. It has rules for skip and ignore comments, loosened
+  thresholds or tamper severities, edits to the test runner's config, `.gitattributes` changes,
+  and content that would make a source file look generated or binary, in files that can reach a
+  commit (a tracked file, or an untracked file that is not ignored), in the CLI, in the Action and
+  in the agent hook. The rules do not see every way of doing these things, and some ways give a
+  PASS with no warning. The limits we know are listed here, and
+  there may be others. A PASS is evidence, not proof: a test suite written on purpose to deceive
+  wouldfail can still get one.
+- **A test suite can be written to cheat by keeping notes.** To check your tests, wouldfail runs
+  them many times, each time with one small break in the code. A suite can be written on purpose
+  to leave notes in one run and read them in another, and to use them to look as if it caught the
+  breaks. Such a suite can get a full PASS while it protects nothing. This affects all three
+  runners: vitest, jest and pytest. It affects the CLI, the agent hook and the Action.
+
+  Nothing in the result has to look wrong: every canary can pass. It is not a matter of luck
+  either. The suite we wrote to test this got a full PASS every time we ran it with several
+  workers and with one, on all three runners. Running with one worker does not protect you, and
+  neither does running wouldfail again.
+
+  The notes can be kept anywhere your user account can write or connect to and wouldfail does not
+  reset, such as a fixed folder, a background process or the network. Runs that are active at the
+  same time can also reach each other's temporary folders. `--isolate-home` gives each run an
+  empty home folder, but it closes only that one place.
+
+  wouldfail has no rule that names such a test.
+
+  What you can do: read new and changed tests as you would read any other code. Look closely at a
+  test that writes outside its own temporary folder, starts a background process, uses the network
+  without a clear reason, or behaves differently depending on something it stored earlier. An
+  honest test rarely needs that. If a note survives in a place that wouldfail does reset between
+  runs, that is a bug: please report it.
 - **The agent hook is best-effort; the Action is the gate.** In hook mode wouldfail reads the base
   and the policy from the default branch it resolves itself (remote-tracking refs first), and it
   ignores ranges, policy flags, config paths and environment variables that would move them. An
@@ -168,7 +195,7 @@ yourself would.
   Functions and lambdas passed in such a call are ordinary code and get breaks, and so does a
   value assigned inside one with Python's `:=`.
 - **A shared token is a shared identity.** An agent that holds a person's own GitHub token is
-  indistinguishable from that person (R-QA25): whatever that person can approve or merge, the
+  indistinguishable from that person: whatever that person can approve or merge, the
   agent can too. Give agents their own identity and keep them out of CODEOWNERS.
 - **Git LFS files** are compared as working-tree bytes against the committed pointer, because
   wouldfail never runs git filter drivers. They usually show up as binary and are skipped.
@@ -178,28 +205,30 @@ yourself would.
   session plus orphans of any process group the run used. A test that starts a process which
   clears its environment, leaves the session (`setsid`) and detaches, all before the first sample,
   is not seen; on macOS, whose `ps` reports no session id, detaching alone within that second is
-  enough. Such a process keeps running as you after wouldfail exits. It cannot change the result,
-  because every run's results are read and checked before the next one starts.
+  enough. Such a process keeps running as you after wouldfail exits. An ordinary leftover process
+  does not change results that have already been read. A process started on purpose to carry
+  notes from one run to another is part of the notes limit above.
 - **Tests run as you, next to the run's own files.** A test can see its sandbox root (`cwd/..`),
   which holds only its private temp, cache and home directories and that run's proof files, and it
   can list the system temp directory, where the other workers' sandboxes and wouldfail's control
   directory (results files, under random names, mode `0700`) live under the same user. No child
-  environment variable names the control directory. A test that finds and rewrites another
-  worker's results file can only lower the score: a survivor must list every selected test that
-  passed at baseline, and the canary runs fail the run if tests behave differently under
-  wouldfail.
+  environment variable names the control directory. Tests in runs that are active at the same time
+  can therefore find each other's files, and a suite written to use that can raise its score (see
+  the notes limit above). wouldfail checks each results file before it uses it, but this is not a
+  wall between processes of the same user. If you find a way for a test to change wouldfail's own
+  results, please report it.
 - **A test that cheats at random can slip past the canaries.** wouldfail mixes canary runs (edits
   that change nothing a test should notice) into the mutant runs. Each canary runs the tests of a
   partner mutant of the same pool; the pool's runs are shuffled, with one canary and its partner
-  in the last quarter, in random order (PE-43). After a pool has drained, two more canaries run at
-  once (one with a single worker), and in Python one more runs after everything (P4-D17). A test
-  that behaves differently on some runs fails a canary and the run cannot pass. It slips through
-  only if it happens to behave on every canary run. A pool of k mutants has max(2, min(6, k), 2 +
-  min(10, floor(k / 10))) canaries (PE-44), plus the 2 after it in TS/JS or 3 in Python (the
+  in the last quarter, in random order. After a pool has drained, two more canaries run at
+  once (one with a single worker), and in Python one more runs after everything. A test
+  that behaves differently at random on some runs fails a canary and the run cannot pass. It
+  slips through only if it happens to behave on every canary run. A pool of k mutants has max(2, min(6, k), 2 +
+  min(10, floor(k / 10))) canaries, plus the 2 after it in TS/JS or 3 in Python (the
   serial phase adds more when there are confirmations), so the chance that a test cheating on a
   random share of runs gets past them all, with two or more workers, is:
 
-  | Mutants | Cheats on 1 run in 10 | 1 in 5 | 2 in 5 |
+  | Mutants run | Cheats on 1 run in 10 | 1 in 5 | 2 in 5 |
   | --- | --- | --- | --- |
   | 10 (8 canaries in TS/JS, 9 in Python) | 43%, 39% | 17%, 13% | 2%, 1% |
   | 50 (9 canaries in TS/JS, 10 in Python) | 39%, 35% | 13%, 11% | 1%, 0.6% |
@@ -207,52 +236,15 @@ yourself would.
 
   The gain is small: a test that cheats on 1 run in 10 raises the score by at most about a tenth
   of the mutants it lets through, and it must also give the same result twice in a row in the
-  baseline, which runs every test twice before any mutant. A test that cheats on purpose rather
-  than at random does better than this table; the odds for the best known attacks are below. A
+  baseline, which runs every test twice before any mutant. This table is only about tests that
+  behave differently at random. A suite that cheats on purpose and keeps notes can pass every time
+  (see the notes limit above). A
   test that can tell a canary from a mutant by what the code does is not caught this way. A
   denser canary rate (one per 5 mutants) is an option for v0.1.x. A test that turns hostile only
-  near the end of a run, while other runs are live, can fake several kills and often escape
-  (see the end-of-pool cheat under the table below): the end canaries run after the last mutant,
+  near the end of a run, while other runs are live, can fake several kills and often escape: the end canaries run after the last mutant,
   when no other run is live. Someone who knows the change can also recognise those end
   canaries, because they are the runs after the last mutant; the canaries placed among the
   mutants do not depend on hiding this.
-- **A test that keeps notes between runs can game which runs it fails.** Each canary runs the
-  test files of a mutant from the same batch, so its command line is one a mutant also has, and
-  it comes before or after that mutant with even odds. But wouldfail picks the test files that
-  reach each break, and a test can see that list. A test that saves notes somewhere wouldfail
-  does not reset can choose which runs to fail, and so fake kills. The table gives the chance
-  that the best such cheat we found works in one try; it also covers the end-of-pool cheat
-  described below it. It is the best attack we found, not a proven limit, so the true odds can be
-  higher. It assumes the test keeps its notes somewhere wouldfail does not reset, that every
-  mutant has its own test list, and that a test reaches every mutant.
-
-  | Mutants run | Catches nothing, shown as PASS | Catches nothing, shown as WARN or better | Just under the FAIL line, shown as PASS |
-  | --- | --- | --- | --- |
-  | 5 | 6% | 13% | 25% |
-  | 8 | 3% | 10% | 25% |
-  | 10 | 5% | 14% | 36% |
-  | 20 | 7% | 18% | 49% |
-  | 50 | 5% | 14% | 52% |
-
-  When only one mutant can carry the text canary, that mutant is always one of the canaries'
-  partners, so its tests always meet a canary, and a test that can tell it apart from the edit
-  stays honest there and faces one canary fewer on the others. The figures above include this:
-  it adds up to 4 points to a row. With several mutants that can carry it, the test cannot tell
-  which one was drawn, and the odds are no higher than with one.
-
-  A suite just under the FAIL line needs only one more fake kill to reach WARN, which passes at
-  the default setting; that works 50 to 96% of the time. A caught try fails the gate
-  (WF-E312), but every push is a new draw, so trying again and again raises the chance. Running
-  the selection inside the test runner, so the command line never names the tests, would make
-  this much harder, though not impossible; it is not part of v0.1.0.
-
-  A simpler cheat only counts runs and keeps no notes about which test files ran: it stays honest
-  at first, turns hostile near the end of a pool while other runs are still alive, and is honest
-  again once they have finished. The table's figures are at least as high as what we found for
-  it. A suite that catches nothing gains little this way: 11% at most to reach WARN, with 5
-  mutants and one shared list. If all tests share one test list, a suite just under the FAIL line
-  reaches WARN 37 to 77% of the time. A test that also keeps notes about which test files ran
-  does better; the table and the 50 to 96% above cover that case.
 - **A test can tell a baseline run from the rest.** Mutant, canary, startup and confirmation runs
   all look the same to a test, but a jest test can see that the pristine baseline was started with
   a different command line (it runs every related test, in parallel); the canaries do not depend
@@ -263,7 +255,7 @@ yourself would.
   happens in about 0.3% of runs for each file a test measures. In such a run the test can fail a
   mutant run without being caught, which fakes one kill. For a change with 24 breaks this averages
   under 0.1 faked kills per check; two at once, enough to move a result just under the FAIL line
-  to WARN, happens in about 0.3% of checks. It cannot bring a suite that catches nothing to PASS.
+  to WARN, happens in about 0.3% of checks. On its own, this cannot bring a suite that catches nothing to PASS.
   These figures are worked out from the padding range and the edit sizes we measured; 60 real
   runs of the size attack (20 each on vitest, jest and pytest) faked no kill.
 - **A test that checks part of its own source text can fake kills.** A text canary rewrites
