@@ -67,7 +67,7 @@ The docs describe the coming 0.1.0 release, so where they say `npx wouldfail`, u
 ## How it decides
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["Lines the PR changed"] --> B["Tests pass on<br/>the untouched code?"]
   B -- "no, or flaky" --> N["NOT MEASURED"]
   B -- yes --> C["Break one line<br/>in a copy"]
