@@ -1,5 +1,8 @@
 # wouldfail for coding agents
 
+> [!NOTE]
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+
 Coding agents write code and the tests that grade it. wouldfail tells the agent, in its own loop,
 which breaks in its change no test noticed, and asks it to fix the tests before it stops. This
 page covers the setup for each agent, how the hook decides to send the agent back, and the
@@ -17,10 +20,6 @@ message the agent reads, which is also what `wouldfail --format agent` prints.
 <!-- TC-DOCS-013: a harness is called "supported" only with >=5 recorded sessions on its current
 minor, with version and date, from eval/harness/*.json. Fill each cell from those records at
 release. The Codex hook is not documented until the live check O7 passes in v0.1.x (OD-3). -->
-
-| Harness | Recorded sessions |
-| --- | --- |
-| Claude Code | {{EVAL:claude-code}} |
 
 Hooks enforce: the agent cannot stop until it has seen the result once. The skill and the
 AGENTS.md block are instructions to run `npx --no -- wouldfail --format agent` before saying a task

@@ -1,5 +1,8 @@
 # Security and verifying a release
 
+> [!NOTE]
+> This page describes the 0.1.0 release, which isn't out yet. Until then, [run wouldfail from source](../README.md#try-it) and don't install a `wouldfail` package from npm.
+
 How to check that the wouldfail you installed is the one built from this repository, and how its
 CI setup compares with similar tools. To report a vulnerability, or for the threat model and the
 known limits, see [SECURITY.md](../SECURITY.md).
@@ -111,10 +114,8 @@ Action pin, which is why the fill step comes before the build.
 
 ## Scorecard
 
-{{BADGE:scorecard}}
-
-OpenSSF Scorecard runs weekly on both repositories (`.github/workflows/scorecard.yml`), and the
-results are public at
+OpenSSF Scorecard is set up in `.github/workflows/scorecard.yml` and will run weekly from the release
+on. The results will be public at
 [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/thatditsyboy/wouldfail).
 
 ## Timestamped benchmark pins
@@ -139,17 +140,11 @@ How each tool's documented CI setup handles the three things that matter most wh
 runs tests: what token the test job holds, whether actions are pinned to full commit SHAs, and
 where the pull request's tests run. Each row is dated. A competitor row is filled only after we
 read that tool's current docs and workflow templates on the date shown; if a row is wrong, please
-open an issue or a pull request.
+open an issue or a pull request. No other tool has been checked yet, so the table has one row.
 
 | Tool | Checked | Token in the job that runs PR tests | Actions pinned to commit SHAs | Where PR tests run | Release provenance |
 | --- | --- | --- | --- | --- | --- |
-| wouldfail | every release (`npm run check:actions` enforces the pins and permissions in CI) | `contents: read`, no token passed to the Action; the comment is posted by a separate job (`pull-requests: write`, `actions: read`) that never checks out or runs PR code | every action in the templates `init` writes, including wouldfail's own Action, pinned to a full SHA | only in the read-only `analyze` job; never `pull_request_target`; fork PRs get a summary and annotations, no comment | npm provenance, attested immutable GitHub releases, SBOM, byte-identical double build |
-| [StrykerJS](https://stryker-mutator.io) | {{SECCMP:stryker:date}} | {{SECCMP:stryker:token}} | {{SECCMP:stryker:pinning}} | {{SECCMP:stryker:where}} | {{SECCMP:stryker:provenance}} |
-| [mutagate](https://github.com/keyboardsamurai/mutagate) | {{SECCMP:mutagate:date}} | {{SECCMP:mutagate:token}} | {{SECCMP:mutagate:pinning}} | {{SECCMP:mutagate:where}} | {{SECCMP:mutagate:provenance}} |
-| [tautest](https://github.com/canblmz1/tautest) | {{SECCMP:tautest:date}} | {{SECCMP:tautest:token}} | {{SECCMP:tautest:pinning}} | {{SECCMP:tautest:where}} | {{SECCMP:tautest:provenance}} |
-| [killdiff](https://github.com/flipcyde101/killdiff) | {{SECCMP:killdiff:date}} | {{SECCMP:killdiff:token}} | {{SECCMP:killdiff:pinning}} | {{SECCMP:killdiff:where}} | {{SECCMP:killdiff:provenance}} |
-| [testguard](https://github.com/SiluPanda/testguard) | {{SECCMP:testguard:date}} | {{SECCMP:testguard:token}} | {{SECCMP:testguard:pinning}} | {{SECCMP:testguard:where}} | {{SECCMP:testguard:provenance}} |
-| [tejgokani/bitecheck](https://github.com/tejgokani/bitecheck) | {{SECCMP:tejgokani:date}} | {{SECCMP:tejgokani:token}} | {{SECCMP:tejgokani:pinning}} | {{SECCMP:tejgokani:where}} | {{SECCMP:tejgokani:provenance}} |
+| wouldfail (planned release setup) | every release (`npm run check:actions` enforces the pins and permissions in CI) | `contents: read`, no token passed to the Action; the comment is posted by a separate job (`pull-requests: write`, `actions: read`) that never checks out or runs PR code | every action in the templates `init` writes, including wouldfail's own Action, pinned to a full SHA | only in the read-only `analyze` job; never `pull_request_target`; fork PRs get a summary and annotations, no comment | npm provenance, attested immutable GitHub releases, SBOM, byte-identical double build |
 
 A cell that could not be checked says "not documented". This table compares setups, not tools:
 every tool above, wouldfail included, runs your tests with your permissions on the runner.

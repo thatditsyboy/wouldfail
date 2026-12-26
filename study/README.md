@@ -1,5 +1,8 @@
 # Study
 
+> [!WARNING]
+> The code here is an early version, not the one the study will use. Its isolation is incomplete. Don't run it on code you don't trust.
+
 Pre-registration, sampling frame, results and the two-rater audit for the launch study (PLAN §2.2, Track S). The method is [plan/study/protocol.md](../plan/study/protocol.md). The pre-registration is published with a third-party timestamp before any result exists (B4, TC-DOCS-020). No data here yet.
 
 ## Tooling (Python stdlib, 3.9+; tests: `npm run test:py`, or `python3 -I -m unittest discover -s study/tests`)

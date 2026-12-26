@@ -257,7 +257,7 @@ Vote with a 👍 on the [roadmap issues](https://github.com/thatditsyboy/wouldfa
 
 ## The study
 
-A pre-registered study of tests in merged pull requests is under way. The [registered plan](plan/study/preregistration-2026-12-18.md) and its [timestamp proof](plan/study/preregistration-2026-12-18.md.ots) are in this repo.
+A pre-registered study of tests in merged pull requests is under way. The [registered plan](plan/study/preregistration-2026-12-18.md) and its [timestamp proof](plan/study/preregistration-2026-12-18.md.ots) are in this repo. The plan has since been changed by dated, timestamped amendments, which will be published here.
 
 ## Related tools and credits
 
