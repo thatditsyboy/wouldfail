@@ -18,6 +18,10 @@
 > [!WARNING]
 > **Pre-release.** The `wouldfail` package on npm is only our placeholder: `npx wouldfail --demo` and `npx wouldfail` just say it isn't released yet. [Run it from source](#try-it) for now.
 
+| macOS | Linux | Windows |
+|---|---|---|
+| ✅ **Works today.** We build and test on Apple silicon. | 🔧 **In progress.** Most of our tests pass, some still fail. | ⏳ **Not yet.** It stops with a clear message; WSL is untested. |
+
 ![Terminal output of the bundled demo. Verdict FAIL: tests caught 2 of 14 small breaks. Two tampering warnings, then a list of broken lines that no test noticed.](docs/assets/demo.svg)
 
 Real output from the bundled demo, long lines shortened. [Static image](docs/assets/demo.png) · [Text transcript](docs/demo-transcript.md)
@@ -42,7 +46,7 @@ It also reads the test diff for the quieter trick: a new `.skip`, a deleted asse
 
 ## Try it
 
-You need Node 22.18+, npm and git 2.30+, on macOS or Linux.
+You need Node 22.18+, npm and git 2.30+, on a Mac. On Linux it should run too, but expect rough edges for now.
 
 ```sh
 git clone https://github.com/thatditsyboy/wouldfail.git
@@ -188,7 +192,9 @@ Updated 2026-12-26. This table changes as the work does.
 | Tamper rules T01 to T12 | ✅ Built, severities being settled |
 | Command line and reports | ✅ Built |
 | Action and Claude Code hook | 🔧 Built, end-to-end runs still to do |
-| Linux test run | 🔧 First full run found test failures; fixes in progress |
+| macOS support | ✅ Built and tested here |
+| Linux support | 🔧 First full run found test failures; fixes in progress |
+| Windows support | ⏳ Not started; it stops with `WF-E315` |
 | Slow runs miscounted as catches | 🔧 Being fixed, blocks the beta |
 | Time limits for `--cmd` | 🔧 Being fixed, blocks the beta |
 | npm name | ✅ Reserved, placeholder only |
