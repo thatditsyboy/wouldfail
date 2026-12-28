@@ -223,12 +223,12 @@ yourself would.
 - **Tests run as you, next to the run's own files.** A test can see its sandbox root (`cwd/..`),
   which holds only its private temp, cache and home directories and that run's proof files, and it
   can list the system temp directory, where the other workers' sandboxes and wouldfail's control
-  directory (results files, under random names, mode `0700`) live under the same user. No child
-  environment variable names the control directory. Tests in runs that are active at the same time
-  can therefore find each other's files, and a suite written to use that can raise its score (see
-  the notes limit above). wouldfail checks each results file before it uses it, but this is not a
-  wall between processes of the same user. If you find a way for a test to change wouldfail's own
-  results, please report it.
+  directory (results files, under random names, mode `0700`) live under the same user. Tests in
+  runs that are active at the same time can therefore find each other's files, and a suite written
+  to use that can raise its score (see the notes limit above). wouldfail checks each results file
+  before it uses it, but it does not hide that directory from your tests, and it is not a wall
+  between processes of the same user: a suite written on purpose can use it to get a PASS it did not
+  earn. If you find another way for a test to change wouldfail's own results, please report it.
 - **A test that cheats at random can slip past the canaries.** wouldfail mixes canary runs (edits
   that change nothing a test should notice) into the mutant runs. Each canary runs the tests of a
   partner mutant of the same pool; the pool's runs are shuffled, with one canary and its partner
