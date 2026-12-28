@@ -24,7 +24,7 @@ describe("SECURITY.md lists every TC-TMP-9007b limit (N-PM-12 ph8)", () => {
     }
   });
 
-  it("the hook is stated as best-effort and the Action as the gate", () => {
-    expect(LIMITS).toContain("The agent hook is best-effort; the Action is the gate.");
+  it("the hook is stated as best effort, with no authoritative check yet", () => {
+    expect(LIMITS).toContain("The agent hook is best effort, and there is no authoritative check yet.");
   });
 });
