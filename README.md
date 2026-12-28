@@ -264,7 +264,16 @@ Vote with a 👍 on the [roadmap issues](https://github.com/thatditsyboy/wouldfa
 
 ## The study
 
-A pre-registered study of tests in merged pull requests is under way. The [registered plan](plan/study/preregistration-2026-12-18.md) and its [timestamp proof](plan/study/preregistration-2026-12-18.md.ots) are in this repo. The plan has since been changed by dated, timestamped amendments, which will be published here.
+A pre-registered study of tests in merged pull requests is under way. The [registered plan](plan/study/preregistration-2026-12-18.md) and its [timestamp proof](plan/study/preregistration-2026-12-18.md.ots) are in this repo. [Addendum A](plan/study/addendum-A-2026-12-25.md) ([proof](plan/study/addendum-A-2026-12-25.md.ots)) holds the checksums of the frozen lists the study draws from.
+
+The plan has since been changed by four dated amendments, among other things in its sample size, its run dates and the way other people's code is isolated. Addendum A mentions them. They exist and are timestamped, all before the study's random seed existed, but they will be published here only after the last run, or if the study is given up. The reason: some of them describe that isolation in detail, and the runs are still ahead. Until then, their checksums are here, so that anyone can check later that nothing was changed:
+
+| Amendment | SHA-256 |
+| --- | --- |
+| 1, 2026-12-22 | `be1f55dbf1e5d0039a534e18ee75935ac4e116fa56a75ae379fb36496213d54c` |
+| 2, 2026-12-22 | `0102e2d2426342be76edf800917780e7d711558b26e7754ffceb8e55844261f4` |
+| 3, 2026-12-23 | `1965c3e409fb87c8ba2c3cc76740b32c5d487cba18bc3cb47f60e6b434e3af2f` |
+| 4, 2026-12-23 | `fd89b9c9c293147635cea38d12c6041f6ceb446e8b743f95e8a0c9edffc6b3a1` |
 
 ## Related tools and credits
 
