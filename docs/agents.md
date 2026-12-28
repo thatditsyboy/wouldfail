@@ -106,8 +106,9 @@ When the agent tries to stop, the hook checks what changed since the default bra
   lowering its timeout in a tracked settings file is a `T08` finding.
 
 Notices for you (not the agent) go to Claude Code as a system message, and always into `<git-dir>/wouldfail/last-report.json`. The hook is best effort against an agent with
-full shell access, which can move git refs or rewrite gitignored files; the Action on the pull
-request is the authoritative check. See [SECURITY.md](../SECURITY.md#known-limits).
+full shell access, which can move git refs or rewrite gitignored files. There is no
+authoritative check yet. Whoever runs wouldfail can change the result, so do not use it as your
+only check. The GitHub Action is not published. See [SECURITY.md](../SECURITY.md#known-limits).
 
 ## The message
 

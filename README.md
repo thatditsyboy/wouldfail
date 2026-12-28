@@ -20,7 +20,7 @@
 
 | macOS | Linux | Windows |
 |---|---|---|
-| ✅ **Works today.** We build and test on Apple silicon. | 🔧 **In progress.** Most of our tests pass, some still fail. | ⏳ **Not yet.** It stops with a clear message; WSL is untested. |
+| ✅ **Works today.** Built and tested on macOS 27.2 on Apple silicon (M2). Intel Macs are not tested. | 🔧 **In progress.** One full run on GitHub's Linux machines, Dec 26: 4,154 tests passed, 21 failed. Not tested there since. | ⏳ **Not yet.** It stops with a clear message; WSL is untested. |
 
 ![Terminal output of the bundled demo. Verdict FAIL: tests caught 2 of 14 small breaks. Two tampering warnings, then a list of broken lines that no test noticed.](docs/assets/demo.svg)
 
@@ -184,7 +184,7 @@ jobs:
 
 ## Where things stand
 
-Updated 2026-12-26. This table changes as the work does.
+Updated 2026-12-28. This table changes as the work does.
 
 | Part | State |
 |---|---|
@@ -192,8 +192,8 @@ Updated 2026-12-26. This table changes as the work does.
 | Tamper rules T01 to T12 | ✅ Built, severities being settled |
 | Command line and reports | ✅ Built |
 | Action and Claude Code hook | 🔧 Built, end-to-end runs still to do |
-| macOS support | ✅ Built and tested here |
-| Linux support | 🔧 First full run found test failures; fixes in progress |
+| macOS support | ✅ Built and tested on macOS 27.2 on Apple silicon (M2); Intel Macs not tested |
+| Linux support | 🔧 One full run on GitHub's Linux machines, Dec 26: 4,154 tests passed, 21 failed. Not tested there since; fixes in progress |
 | Windows support | ⏳ Not started; it stops with `WF-E315` |
 | Slow runs miscounted as catches | 🔧 Being fixed, blocks the beta |
 | Time limits for `--cmd` | 🔧 Being fixed, blocks the beta |
@@ -210,8 +210,8 @@ Updated 2026-12-26. This table changes as the work does.
 - **It is not a sandbox.** Your tests run with your permissions, in a copy of your repo. Run untrusted code only where you'd run its tests anyway.
 - **Some survivors are equivalent.** A few breaks don't change behaviour. wouldfail labels the patterns it knows and shows the rest, and you mark others by fingerprint.
 - **A slow suite makes it slow.** It runs the tests that reach each line, under a time budget, but the floor is your own test time. Unfinished breaks are reported as not run, never as caught.
-- **The hook is best effort.** An agent with full shell access can work around a local hook (git refs, gitignored files, wouldfail's own state). The Action on the PR is the authoritative gate.
-- **The Action is authoritative only if workflow changes need review.** A PR can edit its own workflow file. Require code-owner review for `.github/workflows/`; its outputs and annotations are advisory, and the required check is the `analyze` job itself.
+- **No authoritative check yet.** Whoever runs wouldfail can change the result, so do not use it as your only check. The hook is best effort: an agent with full shell access can work around a local hook (git refs, gitignored files, wouldfail's own state). The GitHub Action is not published.
+- **Once the Action is published, it needs reviewed workflow changes.** A PR can edit its own workflow file. Require code-owner review for `.github/workflows/`; its outputs and annotations are advisory, and the required check is the `analyze` job itself.
 - **TS breaks are not type-checked.** A break that wouldn't compile can show up as a survivor. Tell us when it happens.
 - **Few languages.** TS/JS with vitest or jest, Python with pytest, or any runner through `--cmd`. No Go, Rust, JVM or native Windows yet.
 - **Flaky or red suites can't be measured.** That's by design: a result on top of flaky tests would be noise.

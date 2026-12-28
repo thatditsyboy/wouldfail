@@ -34,8 +34,8 @@ design document is `plan/02-architecture.md`.
    test catches it; if every test passes, no test noticed. Canary runs are mixed into the same
    queue (see below).
 7. **Tamper check.** The diff of the tests and config is checked for weakened tests (`T01` to
-   `T12`, see [suppressing](suppressing.md#tamper-rules)). In the GitHub Action this also runs in
-   a `precheck` step before any install step.
+   `T12`, see [suppressing](suppressing.md#tamper-rules)). In the GitHub Action, once it is published, this
+   also runs in a `precheck` step before any install step.
 8. **Verdict.** Score, per-file floor and tamper findings combine into one verdict, printed in the
    format you asked for (see [reading the report](reading-the-report.md)).
 

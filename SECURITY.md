@@ -88,12 +88,13 @@ yourself would.
   without a clear reason, or behaves differently depending on something it stored earlier. An
   honest test rarely needs that. If a note survives in a place that wouldfail does reset between
   runs, that is a bug: please report it.
-- **The agent hook is best-effort; the Action is the gate.** In hook mode wouldfail reads the base
-  and the policy from the default branch it resolves itself (remote-tracking refs first), and it
+- **The agent hook is best effort, and there is no authoritative check yet.** Whoever runs
+  wouldfail can change the result, so do not use it as your only check. The GitHub Action is not
+  published. In hook mode wouldfail reads the base and the policy from the default branch it
+  resolves itself (remote-tracking refs first), and it
   ignores ranges, policy flags, config paths and environment variables that would move them. An
   agent with full shell access can still move git refs or commit to the default branch. Treat the
-  hook as fast feedback for the agent; the required check on the pull request (the `analyze` job
-  of the Action, reading policy from the base ref) is the authoritative gate.
+  hook as fast feedback for the agent.
 - **A second spelling of a repository path on macOS.** wouldfail compares paths by the file
   system's own spelling, so `REPO/` for `repo/` or a different Unicode form of a name counts as the
   same folder. macOS also reaches every file under `/System/Volumes/Data/...`, and that alias is
@@ -131,8 +132,8 @@ yourself would.
   - a test can reach the check that runs it: it can kill the wouldfail process (the next Stop
     blocks once with a NOT MEASURED message, and the one after runs the check again), and on
     Linux a same-user test can write into the hook's stdout through `/proc/<pid>/fd/1` before the
-    answer is written, which makes the harness drop the answer. Neither reaches the pull request,
-    where the Action checks the change again. A test cannot open Node's debugger in a wouldfail
+    answer is written, which makes the harness drop the answer. Nothing checks the change again
+    on a second machine until the Action is published. A test cannot open Node's debugger in a wouldfail
     process: every wouldfail process ignores SIGUSR1 from its first line, the processes wouldfail
     starts with its own Node get `--disable-sigusr1`, `--inspect` and `--debug` flags are
     stripped from every child's NODE_OPTIONS, and wouldfail refuses to run with the debugger on.
@@ -151,7 +152,8 @@ yourself would.
     sampled before any line gets a second mutant, and the lines left unsampled are named per file
     in the JSON report.
 
-  None of these changes reach the pull request, so the Action still checks the result.
+  None of these changes reach the pull request, but until the Action is published nothing checks
+  the result there.
 - **Code from the change that runs outside wouldfail's own test processes can forge results or
   force NOT MEASURED.** The analyze step clears `$RUNNER_TEMP/wouldfail/` before it starts,
   writes its own `results.json` on every way it ends, and binds it to a nonce it writes only after
@@ -175,7 +177,7 @@ yourself would.
   (`WF-E331`). We read the code of vitest up to 5.1.2 for this. With a newer one, "off" only means
   that the calls we know were taken over: if it reads cached modules in another way, or renamed the
   setting, a run could be measured with the cache on.
-- **The Action is authoritative only if workflow changes need review.** On `pull_request` events
+- **Once the Action is published, it needs reviewed workflow changes.** On `pull_request` events
   GitHub runs the pull request's own copy of the workflow file, so a pull request can remove or
   replace the wouldfail steps, and then no finding is produced at all. Make workflow changes
   reviewable: add `.github/workflows/` to CODEOWNERS and turn on "Require review from Code Owners"
