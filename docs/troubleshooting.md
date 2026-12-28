@@ -73,8 +73,8 @@ There is then no test runner in `node_modules` for wouldfail to find or to run, 
 v0.1.0 does not support that. `init`, `doctor` and a run all stop with this code, and `init`
 writes nothing, so no hook is installed that would let every Stop through. `init --agent` stops
 this way even in a Python-only project or a workspace root, because the hook runs
-`node_modules/.bin/wouldfail`; `init` without `--agent` goes on there, and the CLI and the
-Action still check the change. The fix is one line:
+`node_modules/.bin/wouldfail`; `init` without `--agent` goes on there, and the CLI still checks
+the change. The fix is one line:
 `nodeLinker: node-modules` in .yarnrc.yml, then `yarn install` (pnpm: remove `symlink: false`
 from pnpm-workspace.yaml, then `pnpm install`).
 

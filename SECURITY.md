@@ -120,7 +120,8 @@ yourself would.
     other lock leaves the state unwritable, and then every Stop is allowed with a NOT MEASURED
     notice. That covers locks an ordinary user can make (a deny ACL, a file or link in the
     folder's place, or a folder in the state file's) and ones only root can make or undo
-    (`schg`, Linux `chattr +i`, a read-only mount). The Action in CI is the check that counts. An
+    (`schg`, Linux `chattr +i`, a read-only mount). Nothing checks the result on a second machine
+    until the Action is published. An
     agent that rewrites the state and the report together, or sets its round counter to the cap,
     can still get its stop allowed. Forced fingerprints are never read from hook state, so they
     cannot crowd out other lines.

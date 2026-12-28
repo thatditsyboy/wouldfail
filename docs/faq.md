@@ -28,11 +28,12 @@ only to the GitHub API of the repository it runs in.
 **Which languages and runners?** TypeScript and JavaScript with vitest or jest, and Python with
 pytest, on Node 22.18 or newer, macOS or Linux.
 
-**Can an agent turn it off from inside its own pull request?** Not silently. Policy comes from the
-default branch, and every waiver or loosening in the change is shown as a finding
-([suppressing](suppressing.md#inventory)). In GitHub Actions this holds when the `analyze` job is a
-required check and workflow changes need code-owner review, because a pull request can edit its
-own workflow. The local hook is best effort. A test can still be written on purpose to fool it,
+**Can an agent turn it off from inside its own pull request?** wouldfail has rules for the
+ordinary ways and shows them as findings ([suppressing](suppressing.md#inventory)), but not for
+every way; see the known limits. Policy comes from the default branch. Once the GitHub Action is
+published, this holds there only when the `analyze` job is a required check and workflow changes
+need code-owner review, because a pull request can edit its own workflow. The local hook is best
+effort. A test can still be written on purpose to fool it,
 for example by keeping a record of correct outputs between runs somewhere wouldfail doesn't reset.
 That can be a full PASS with every canary passing, in the Action as well as locally; see the known
 limits in the [README](../README.md#known-limits).

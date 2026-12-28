@@ -85,8 +85,10 @@ can loosen the gate without a row here fails the build.
 
 Best-effort, documented limits (TC-TMP-9007b, `SECURITY.md`): the gitignored
 `.claude/settings.local.json`, the hook state under `<git-dir>/wouldfail/`, git refs moved by
-hand, and gitignored paths such as `node_modules` and virtualenvs. The Action on the pull request is
-the authoritative gate, and only when changes to `.github/workflows/**` need a code owner's review.
+hand, and gitignored paths such as `node_modules` and virtualenvs. There is no authoritative check
+yet. Whoever runs wouldfail can change the result, so do not use it as your only check. The GitHub
+Action is not published; once it is, it counts only when changes to `.github/workflows/**` need a
+code owner's review.
 
 **Known limitation.** An agent acting with a person's own token is indistinguishable from that
 person, so the v0.1.x override label cannot tell them apart.
